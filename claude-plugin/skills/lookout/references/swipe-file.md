@@ -1,6 +1,6 @@
 # The swipe file
 
-Fifteen emails that work, and why. Don't copy the words. Work out why each one lands, then build that same feeling out of this reader's world. The companies, people and numbers in them are made up.
+Sixteen emails that work, and why. Don't copy the words. Work out why each one lands, then build that same feeling out of this reader's world. The companies, people and numbers in them are made up.
 
 **Why these work**
 
@@ -31,6 +31,7 @@ Fifteen emails that work, and why. Don't copy the words. Work out why each one l
 | 13. The Quick Note | a customer has a result you can say in one breath |
 | 14. The Running Joke | one joke from their world can carry the whole email |
 | 15. The Poke | there's no customer to point to, and the question is enough |
+| 16. The Already Covered | they already have a way to do this, and it runs out at one certain spot |
 
 Never bend a problem to fit. Never use two that feel the same in one set, like The Deli Line and The Poke.
 
@@ -60,7 +61,7 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 
 #### 2. The Scene
 
-> Subject: Who picks the logger?
+> Subject: picking the logger
 >
 > Josh,
 >
@@ -134,7 +135,7 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 
 #### 6. The Thing They're Proud Of
 
-> Subject: the short rib grilled cheese
+> Subject: grilled cheese orders
 >
 > Hi Maria,
 >
@@ -190,7 +191,7 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 
 #### 9. The Suspicious Number
 
-> Subject: After the last show
+> Subject: after the show
 >
 > Hi Sam,
 >
@@ -212,7 +213,7 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 
 #### 10. The New Thing
 
-> Subject: The walk to the back wall
+> Subject: back wall walk
 >
 > Hi Chris,
 >
@@ -234,7 +235,7 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 
 #### 11. The Joke On Us
 
-> Subject: the person who leaves
+> Subject: when someone leaves
 >
 > Dan,
 >
@@ -262,17 +263,19 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 >
 > Saw Harborline brought in 1,800 people.
 >
-> Not sure if you're seeing this: HR usually answers plan questions one at a time. People appreciate it. It's also a bit like being the only person who knows how the office printer works.
+> Not sure if you're seeing this: HR usually answers plan questions one at a time. People appreciate it.
 >
-> Are you weighing extra help vs. giving people a way to find answers themselves?
+> With people in six offices, how are you making sure each one gets an answer before it's time to pick a plan?
 >
-> Northfield's people find most answers themselves now, without HR writing another guide. Open to hearing how?
+> Northfield's three-person HR team brought in an online tool, and questions dropped by half, without writing another guide.
 >
-> Either way, may the printer behave.
+> Open to hearing how?
+>
+> Either way, hope the new folks settle in fast.
 
-**Why it works:** They see somebody like them on the other side of it. The customer is the hero, and the product waits for a reply.
+**Why it works:** It gives them credit for how they do it today, then asks about the one part they may not have pictured yet. They see somebody like them on the other side of it. There's no joke, so nothing gets in the way.
 
-**Take this:** "Not sure if," so it's clearly a guess. Two sensible choices. A real customer who's close in size, shape or industry. If they aren't close, use a different email. Leave out the seller's name and the product.
+**Take this:** in this order. What changed, in one line. "Not sure if you're seeing this," how people usually handle it, and a few words of credit. One poke the bear question, "how are you making sure..." or "how are you keeping...", pointed at the spot where that gets hard. A real customer who was in a similar spot, what they brought in and what's different now, with the likely no answered with "no" or "without." "Open to hearing how?" Then "Either way," and one warm, plain line about what they've got going on. No joke anywhere. Every word about the customer has to be true. If no customer had the same problem, use a different email. Leave out the seller's name and the product's name.
 
 #### 13. The Quick Note
 
@@ -298,9 +301,9 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 >
 > Want to see the declassified version? If they've cracked it already, this email will self-destruct.
 
-**Why it works:** One joke from the reader's world runs from the subject to the last line, so the whole thing feels written for them.
+**Why it works:** One joke from the reader's world runs from the opening to the last line, so the whole thing feels written for them.
 
-**Take this:** the joke has to show up in the subject, the opening, the line about who we are, and the last line. If it only shows up once, it's a different email. Never bolt it on at the end. Use this one once in a set, at most.
+**Take this:** the joke has to show up in the opening, the line about who we are, and the last line. If it only shows up once, it's a different email. Never bolt it on at the end. Use this one once in a set, at most.
 
 #### 15. The Poke
 
@@ -311,3 +314,23 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 **Why it works:** One neutral question does all the work, and it's still a fair question if they've got it handled.
 
 **Take this:** "How are you" plus a job they already have to do, then "no" or "without" and the thing that gets in the way. Ask about today, never about what they'll do next. End with "If" and a smile. 50 words or under, one paragraph, one question. Leave out who we are and what we sell.
+
+#### 16. The Already Covered
+
+> Subject: plan questions
+>
+> Hi Dana,
+>
+> Saw Harborline brought in 1,800 people. That makes you their primary care provider for plan questions.
+>
+> You probably have a guide and sessions. How are you handling the person who's read it and still asks, "Which one did you pick?"
+>
+> Northfield's two-person team had sessions too. Then an online tool helped each person pick, and questions dropped by half.
+>
+> No need to start over.
+>
+> Want a quick look, or are you already "covered"? Sorry, I couldn't resist.
+
+**Why it works:** "We already have something" gets said in the second line, before they can think it. The question points at the one spot where any guide runs out, so nobody did anything wrong. The wordplay is made of their own words, and it's sitting on lines that already have a job.
+
+**Take this:** in this order. What changed, plus one light line in their own trade's words that says what it means for them. "You probably have..." and the usual way people in this job do it. "How are you handling..." and one real person that way doesn't quite reach. A real customer who had the same setup, and what happened next. "No need to start over," or one short line like it. Then an easy no with one word from their world in quotes, and "Sorry, I couldn't resist." Make up new wordplay every time. If a good one doesn't come, end on a plain easy no and leave the apology out. With no customer who fits, use one plain line on what the seller makes, and never hint at a customer.

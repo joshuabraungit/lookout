@@ -39,7 +39,7 @@ const good = [
   {
     "problem": "too many live meetings",
     "bit": "Broadway run",
-    "subject": "Eight shows a week",
+    "subject": "eight shows weekly",
     "body": "Dana - explaining benefits to 1,800 new people can feel like a Broadway run. Same show, eight times a week, and row three always asks about dental.\n\nHow are you reaching the Harborline folks without your team losing their voices?\n\nWe're the understudy who's always ready. People watch whenever, without raising a hand.\n\nNorthfield's two-person HR team got back over 200 hours a year.\n\nWant a front row seat? If your team's enjoying the run, break a leg.\n\nSam"
   }
 ];

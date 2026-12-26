@@ -40,9 +40,9 @@ Save right after anything changes. Leave out phone numbers, anything private abo
 
 ## Start here
 
-Lookout is an app. The first time somebody uses it, make the app right away, the way [references/app.md](references/app.md) says. It finds the companies, checks the facts and writes the emails in there, so don't search for anything first.
+Lookout is an app. The first time somebody uses it, make the app right away, the way [references/app.md](references/app.md) says. It works out the signals, finds the companies and writes the emails in there, so don't search for anything first.
 
-- **Don't ask anything before you make it.** If they gave you their website, how they sign their emails, or who to skip, put those in. If they didn't, the app asks.
+- **Don't ask anything before you make it.** If they gave you their website, or who to skip, put that in. If they didn't, the app asks.
 - **They already have the app?** Give them its link. Don't make another one.
 - **Do it in the chat instead,** starting with "First time in the chat" below, when they ask for that, when they use Outlook and want to send from here, or when you can't make the app. If you can't make it, say so in one line, and go straight to finding accounts.
 
@@ -116,7 +116,7 @@ If it can't be sent, don't try another way. Leave the note in Claude and say the
 
 - **"Check again"** or "who should I contact?" Find new accounts now.
 - **"Send these from my email"** or "what's due?" Read [references/sending.md](references/sending.md) and follow it.
-- **"Put these in an app"** or "update my Lookout app." Read [references/app.md](references/app.md) and follow it.
+- **"Make me the app"** or "update my Lookout app." Read [references/app.md](references/app.md) and follow it.
 - **A change,** like "make it funnier" or "different person." Redo it and show just that part.
 - **"This one got a reply"** or "save this email." Save it to their notebook under **Emails that got a reply**: which swipe file email it was, the problem, the job of the person it went to, the words with names and companies taken out, and why you think it worked. Look there first next time that problem comes up. Say it's saved in one line.
 - **An email of their own** that worked. Save it the same way.

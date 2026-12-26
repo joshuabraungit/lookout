@@ -2,7 +2,7 @@
 
 **Know who to reach out to this week, and why.**
 
-Lookout finds companies that might be in the market for what you sell. It looks for signals: a new leader, a merger, a team hiring fast. Something just changed, and it gives you a real reason to reach out. Then it finds the right people and writes the emails. You read each one and tap send.
+Type in your website. Lookout reads it, and your customer stories, and works out the signals that fit what **you** sell. Then it finds companies where one of those just happened, and writes the cold emails, one problem in each. You copy the ones you like.
 
 It's free and open source, for good. No trial and no paid version. You run it in your own accounts, and there's no Lookout server in the middle. Made by [Josh Braun](https://joshbraun.com).
 
@@ -14,29 +14,26 @@ No keys, no hosting. It runs in your own Claude account.
 2. Paste `joshuabraungit/lookout`. Then open **Lookout** in the list and add it.
 3. Start a new chat and say, "Lookout, my website is yourcompany.com."
 
-That's it. Claude makes a private app in your own account. Open it, tap **Find companies**, and you get the company, why now, who to reach and the emails. Nothing goes out until you say so.
+That's it. Claude makes a private app in your own account. Open it, type in your website and tap **Find companies**.
 
 **New to this?** The [step-by-step tutorial](https://joshbraun.com/lookout/start/) has a picture for every step.
 
-**Got Apollo, ZoomInfo, Clay or Lusha?** [Connect it](https://joshbraun.com/lookout/start/#data) before you run it. Lookout finds the companies and the people. Your data provider helps it find the right person and adds their work email. It asks before it uses your credits. No data provider? Skip it. Everything else works the same.
-
-The emails work with Gmail, Outlook or anything else, and you don't have to connect anything. The Monday run needs a paid Claude plan, and uses some of it.
+You don't have to connect anything. The emails paste into Gmail, Outlook or whatever you use. New companies every Monday need a paid Claude plan, and use some of it.
 
 **Can't add plugins?** Copy [this file](claude-skill/lookout/SKILL.md) into a Claude chat with web search on, and add your website. You get the accounts and the emails, ready to copy.
 
 ## The app
 
-- **It opens on today's emails,** one at a time. Send it, change it or skip it.
-- **You start in practice mode.** Every email goes to you until you turn on real sending.
-- **You okay every email.** Nothing goes out until you tap send.
-- **It checks its facts twice.** The second look runs while you read, and it tells you what it couldn't confirm.
-- **It finds their email.** Got Lusha connected? Tap once. With Apollo, ZoomInfo or Clay, say "Find the emails for my app" in the chat. No data provider? Type it in.
-- **It looks for a reply first.** If they wrote back, the rest of their emails stop.
+- **Signals made for what you sell.** It reads your site and customer stories first, then shows you up to six things it'll look for, strongest first. Take out any that don't fit.
+- **One to three flames.** Three means start here. It goes by how strong the signal is, how fresh it is, and how well the company fits.
+- **Every company says what changed,** in plain words, with a dated link. It checks the news a second time.
+- **One problem per email.** It picks the person who'd feel the news most, finds up to three separate problems on their desk, and writes one email for each. Each one uses a different template from the [swipe file](rules/email-rules.md), and none is over 80 words.
+- **Watch your own accounts.** Paste a list or upload a spreadsheet, and see which ones have something going on.
 - **On a computer,** "Install as app" gives it its own window.
 
-Sending works with Gmail for now. On Outlook or anything else, copy and paste. It uses your own Claude plan. To get the newest version later, say, "Update my Lookout app." Your companies stay.
+It never sends anything. It uses your own Claude plan. To get the newest version later, say, "Update my Lookout app."
 
-**Rather do it in the chat?** Say, "Lookout, do it in the chat." You get the same thing in one long reply, ready to copy.
+**Rather do it in the chat?** Say, "Lookout, do it in the chat." You get the companies, the people and the emails in one long reply.
 
 ## Send from the chat (optional)
 
@@ -79,14 +76,14 @@ A thin week gets a short note. It never pads the list. If something big happens 
 2. **Checks every day:** job posts, news, SEC filings, earnings calls, company websites, and what companies say about new laws, for new accounts and for the ones you upload.
 3. **Ranks what it finds.** Fresh beats old. Signals that stack beat one big one. An account you've seen only comes back if something new happened. The math is in [`lib/score.js`](lib/score.js), in plain sight.
 4. **Opens every source again** before an account makes your list. No link, no signal.
-5. **Writes three or four emails**, each with its own problem, sent to the person who lives with it. They're modeled on a [swipe file of 15 emails](rules/email-rules.md) that works, and a second reader checks each one before you see it.
+5. **Writes three or four emails**, each with its own problem, sent to the person who lives with it. They're modeled on a [swipe file of 16 emails](rules/email-rules.md) that works, and a second reader checks each one before you see it.
 6. **Learns.** Reply "not a fit" or "stop showing me banks" and it remembers.
 
 It also posts to Slack, HubSpot, Salesforce or any webhook, has a small API, and plugs into Claude so you can ask, "Who should I contact today?"
 
 ## What it never does
 
-- Email a prospect on its own. In Claude, you okay each email first. The team version has no way to email a prospect at all. It only writes to people on your own team.
+- Email a prospect on its own. The app has no way to send. In the chat, you okay each email first. The team version has no way to email a prospect at all. It only writes to people on your own team.
 - Scrape LinkedIn. It gives you a link, and you do the looking.
 - Make up a trigger, a number or a name.
 - Show your accounts to anyone else. There's no shared server.
