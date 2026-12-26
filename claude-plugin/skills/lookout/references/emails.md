@@ -1,6 +1,6 @@
 # How to write the emails
 
-Plan the whole set for a person up front, so each problem has its template. Write only the first email until they say yes to the account. Then write the rest the same way.
+Plan the whole set for a person up front, so each problem has its template. Write the whole set before you show the account.
 
 Read all of this first. Then write one account's emails, check them, and only then start the next.
 

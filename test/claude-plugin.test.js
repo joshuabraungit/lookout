@@ -32,13 +32,20 @@ test('the plugin and its listing agree, and every file it points to is there', (
   for (const [, f] of skill.matchAll(/\]\((references\/[^)]+)\)/g)) assert.ok(read(`claude-plugin/skills/lookout/${f}`).length > 500);
 });
 
-test('it never sends, and never follows up without a yes', () => {
+test('it never sends to a prospect', () => {
   assert.match(skill, /Never send anything to a prospect/);
-  assert.match(skill, /No follow-ups without a yes/);
 });
 
-test('it saves contact credits for a yes', () => {
-  for (const f of ['claude-plugin/skills/lookout/references/finding.md', 'claude-skill/lookout/SKILL.md']) assert.match(read(f), /Contact tools cost credits, so save them for a yes/);
+test('it goes straight to the accounts, with nothing to answer first', () => {
+  for (const f of ['claude-plugin/skills/lookout/SKILL.md', 'claude-plugin/skills/lookout/references/finding.md', 'claude-skill/lookout/SKILL.md']) assert.doesNotMatch(read(f), /Yes, skip, or change it|What was going on right before each one bought/);
+  for (const f of ['claude-plugin/skills/lookout/SKILL.md', 'claude-skill/lookout/SKILL.md']) {
+    assert.match(read(f), /Show every account in one reply/);
+    assert.match(read(f), /## (Step 8\. )?Check every Monday/);
+  }
+});
+
+test('it asks once before it uses contact credits', () => {
+  for (const f of ['claude-plugin/skills/lookout/references/finding.md', 'claude-skill/lookout/SKILL.md']) assert.match(read(f), /Contact tools cost credits, so ask once/);
 });
 
 test('it does the homework instead of handing it back', () => {

@@ -12,9 +12,9 @@ No keys, no hosting. It runs in your own Claude account.
 
 1. Open [Plugins](https://claude.ai/plugins) in Claude. (If yours says Customize, click that, then Plugins.) Click **Add**, then **Add marketplace**.
 2. Paste `joshuabraungit/lookout`. Then open **Lookout** in the list and add it.
-3. Start a new chat and say, "Lookout, my website is yourcompany.com."
+3. Start a new chat and say, "Lookout, my website is yourcompany.com. Find me new accounts every Monday."
 
-It shows you one account at a time: why now, who to reach, and the first email. Copy it into whatever you use for email and hit send. The next ones are ready when they're due. If somebody writes back, tell it and it stops. It never sends anything to anyone but you.
+That's it. You get the company, why now, who to reach and the emails, all in one go. Every Monday, you get new ones. Copy the emails into whatever you use for email and hit send. It never sends anything to anyone but you.
 
 **New to this?** The [step-by-step tutorial](https://joshbraun.com/lookout/start/) has a picture for every step.
 

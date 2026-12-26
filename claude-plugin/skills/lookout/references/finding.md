@@ -4,7 +4,7 @@
 
 A signal is a question you can answer yes or no from a public page with a date on it. Write five or six for this seller, plus one or two that mean **stay away**.
 
-Use what was going on right before their own customers bought. Go in this order: what the seller tells you about recent customers, then their case studies, then your best guess. Say which ones are guesses.
+Use what was going on right before their own customers bought. Go in this order: what the seller has told you about recent customers, then their case studies, then your best guess.
 
 **Make each one specific.** "Raised money" fits everybody, so it helps nobody. Ask yourself: would this be just as useful to a company that sells something else? If yes, sharpen it.
 
@@ -26,29 +26,18 @@ Kinds that are worth knowing about. Use them for ideas, and sharpen any you pick
 
 Look past the obvious ones. A job post often says the problem out loud ("build this from scratch," "take over a messy process"), and so does a word that keeps coming up on an earnings call. Quote only words you read on the page.
 
-**Stay away signals** are the reasons this week is a bad week, like "Did they just cut the sales team?" or "Did they just sign with somebody else for this?" Being a customer already is always one. One yes here takes the company off the list, however good the rest looks. Name it under "Left off the list."
+**Stay away signals** are the reasons this week is a bad week, like "Did they just cut the sales team?" or "Did they just sign with somebody else for this?" Being a customer already is always one. One yes here takes the company off the list, however good the rest looks.
 
-### Ask about real customers, once
+### Don't stop to ask
 
-Show the signals before you search, along with your guess about who they sell to:
+Pick the signals yourself and go look. Don't show the list first, don't ask them to approve it, and don't ask about their customers.
 
-> **Here's what I'll watch for:**
->
-> 1. ...
->
-> **I'll stay away if:** ...
->
-> Want these sharper? Think of your last three customers. **What was going on right before each one bought?** One line each is plenty. Or say "go" and I'll use these.
-
-Then wait. It's one stop, and they can skip it. Don't stop at all if they've already told you, if they said to just go, or if nobody's there to answer.
-
-When they answer:
+If they tell you anything about recent customers on their own, use it:
 
 - Listen for the event, not the need. "They needed training" is a need. "They hired six reps and the VP was new" is an event.
-- If an answer has no event in it, ask one short follow-up: "What happened that week that made it come up?" Ask once, then work with what you have.
 - Something that came up with two or more customers is your strongest signal.
-- If it couldn't show up on a public page, look for the closest thing that could. If there isn't one, drop it and say so.
-- Say what changed in the list, in a line or two, and start looking.
+
+If they ask what you're watching for, tell them in plain words, and change whatever they want changed.
 
 ## Check the pockets
 
@@ -81,6 +70,8 @@ Count only jobs posted in the last 60 days. If a page shows no date, say "open a
 
 ### Do the homework before you show it
 
+Use what you learn here to pick accounts and write better emails. Only the size gets shown.
+
 The seller should never have to look up something you could have found. For every company that's about to make the list, find these two things first. These lookups are on top of your searches for signals, so use up to four per company.
 
 **1. How big they are.** Try in this order, and stop when you have it: their About or careers page, the last paragraph of a recent press release, their annual report, then a news story or company profile. "About 1,200 people" is fine. If two sources disagree, use the newer one.
@@ -112,10 +103,12 @@ Then:
 
 Name the person only if a page you opened, or a search result from the company itself, shows them in that role now. With no name, give the title and what to look for. Never guess an email from a pattern.
 
-**Contact tools cost credits, so save them for a yes.** If one is connected, like Apollo, ZoomInfo, Clay or Lusha:
+**Contact tools cost credits, so ask once.** If one is connected, like Apollo, ZoomInfo, Clay or Lusha:
 
-- Don't use it while you're finding, checking or ranking accounts.
-- Once they say yes to an account, look up that one person's work email. If you only had a title, use it to find the person first.
-- Before the first lookup, ask once: "I can look up emails with {tool}. It may use your credits. Okay?" Remember the answer.
+- Don't use it while you're finding, checking or ranking accounts. Use it only for the people who made the list.
+- The first time, show the list, then ask in one line: "I can look up their work emails with {tool}. It may use your credits. Okay?" Remember the answer and don't ask again.
+- Once they've said okay, look up the first person at each account and show the address with their name.
 - One person per account, and one lookup each. Don't add anybody to a list, a sequence or a CRM.
-- If it has no email for them, say so and move on.
+- If it has no email for them, say so in a few words and move on.
+
+**No contact tool connected?** The first time only, add one line under the list: "Want their work emails too? If you use Apollo, ZoomInfo, Clay or Lusha, here's how to connect it: joshbraun.com/lookout/start#data." Don't bring it up again unless they ask.

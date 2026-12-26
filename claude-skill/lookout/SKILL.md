@@ -31,7 +31,7 @@ Read the case studies first, all the way through, up to four of them. For each o
 - Real customer results they publish, one for each problem if you can find them
 - What changes one day and creates the need
 
-Say your best guess in three or four lines, together with the signals in Step 2.
+Keep this to yourself. The one thing they want to see is the accounts.
 
 Use anything they've already told you: who to skip, titles to reach, accounts to watch, words they never use, proof they're allowed to use. Their rules beat your guesses. They don't beat the rules above.
 
@@ -39,7 +39,7 @@ Use anything they've already told you: who to skip, titles to reach, accounts to
 
 A signal is a question you can answer yes or no from a public page with a date on it. Write five or six for this seller, plus one or two that mean **stay away**.
 
-Use what was going on right before their own customers bought. Go in this order: what the seller tells you about recent customers, then their case studies, then your best guess. Say which ones are guesses.
+Use what was going on right before their own customers bought. Go in this order: what the seller has told you about recent customers, then their case studies, then your best guess.
 
 **Make each one specific.** "Raised money" fits everybody, so it helps nobody. Ask yourself: would this be just as useful to a company that sells something else? If yes, sharpen it.
 
@@ -61,33 +61,22 @@ Kinds that are worth knowing about. Use them for ideas, and sharpen any you pick
 
 Look past the obvious ones. A job post often says the problem out loud ("build this from scratch," "take over a messy process"), and so does a word that keeps coming up on an earnings call. Quote only words you read on the page.
 
-**Stay away signals** are the reasons this week is a bad week, like "Did they just cut the sales team?" or "Did they just sign with somebody else for this?" Being a customer already is always one. One yes here takes the company off the list, however good the rest looks. Name it under "Left off the list."
+**Stay away signals** are the reasons this week is a bad week, like "Did they just cut the sales team?" or "Did they just sign with somebody else for this?" Being a customer already is always one. One yes here takes the company off the list, however good the rest looks.
 
-### Ask about real customers, once
+### Don't stop to ask
 
-Show the signals before you search, along with your guess about who they sell to:
+Pick the signals yourself and go look. Don't show the list first, don't ask them to approve it, and don't ask about their customers.
 
-> **Here's what I'll watch for:**
->
-> 1. ...
->
-> **I'll stay away if:** ...
->
-> Want these sharper? Think of your last three customers. **What was going on right before each one bought?** One line each is plenty. Or say "go" and I'll use these.
-
-Then wait. It's one stop, and they can skip it. Don't stop at all if they've already told you, if they said to just go, or if nobody's there to answer.
-
-When they answer:
+If they tell you anything about recent customers on their own, use it:
 
 - Listen for the event, not the need. "They needed training" is a need. "They hired six reps and the VP was new" is an event.
-- If an answer has no event in it, ask one short follow-up: "What happened that week that made it come up?" Ask once, then work with what you have.
 - Something that came up with two or more customers is your strongest signal.
-- If it couldn't show up on a public page, look for the closest thing that could. If there isn't one, drop it and say so.
-- Say what changed in the list, in a line or two, and start looking.
+
+If they ask what you're watching for, tell them in plain words, and change whatever they want changed.
 
 ## Step 3. Check the pockets
 
-Use about 15 searches in all. Search for the events, not for "companies that need X." Earnings calls and press releases usually carry the best detail and a clear date. If they gave you accounts to watch, check those first.
+Use about 10 searches the first time, so they see something soon, and about 15 after that. Search for the events, not for "companies that need X." Earnings calls and press releases usually carry the best detail and a clear date. If they gave you accounts to watch, check those first.
 
 When something looks good, open the page and confirm:
 
@@ -116,6 +105,8 @@ Count only jobs posted in the last 60 days. If a page shows no date, say "open a
 
 ### Do the homework before you show it
 
+Use what you learn here to pick accounts and write better emails. Only the size gets shown.
+
 The seller should never have to look up something you could have found. For every company that's about to make the list, find these two things first. These lookups are on top of your searches for signals, so use up to four per company.
 
 **1. How big they are.** Try in this order, and stop when you have it: their About or careers page, the last paragraph of a recent press release, their annual report, then a news story or company profile. "About 1,200 people" is fine. If two sources disagree, use the newer one.
@@ -141,21 +132,23 @@ Then:
 - Signals from two different families beat one strong signal.
 - Fresh beats old.
 - Fit matters as much as timing.
-- Skip accounts already shown in this chat unless something new happened.
+- Skip accounts you've already shown them unless something new happened.
 
-Keep the top 3 to 5, or up to 7 if that many clear the bar.
+Keep the top three the first time, and up to five after that. If fewer clear the bar, show fewer.
 
 ## Step 5. Find the person
 
 Name the person only if a page you opened, or a search result from the company itself, shows them in that role now. With no name, give the title and what to look for. Never guess an email from a pattern.
 
-**Contact tools cost credits, so save them for a yes.** If one is connected, like Apollo, ZoomInfo, Clay or Lusha:
+**Contact tools cost credits, so ask once.** If one is connected, like Apollo, ZoomInfo, Clay or Lusha:
 
-- Don't use it while you're finding, checking or ranking accounts.
-- Once they say yes to an account, look up that one person's work email. If you only had a title, use it to find the person first.
-- Before the first lookup, ask once: "I can look up emails with {tool}. It may use your credits. Okay?" Remember the answer.
+- Don't use it while you're finding, checking or ranking accounts. Use it only for the people who made the list.
+- The first time, show the list, then ask in one line: "I can look up their work emails with {tool}. It may use your credits. Okay?" Remember the answer and don't ask again.
+- Once they've said okay, look up the first person at each account and show the address with their name.
 - One person per account, and one lookup each. Don't add anybody to a list, a sequence or a CRM.
-- If it has no email for them, say so and move on.
+- If it has no email for them, say so in a few words and move on.
+
+**No contact tool connected?** The first time only, add one line under the list: "Want their work emails too? If you use Apollo, ZoomInfo, Clay or Lusha, here's how to connect it: joshbraun.com/lookout/start#data." Don't bring it up again unless they ask.
 
 ## Step 6. Write three or four emails for each person
 
@@ -332,17 +325,34 @@ To check one, ask: could they answer it without feeling graded, would you want t
 
 **Words to leave out:** congrats, congratulations, curious, quietly, honestly, nudge, quick question, random question, sounds like, magic wand, just following up, following up on, circling back, touching base, bumping this, bump this, hope you're well, hope this finds you, last email, sorry to bother, finalizing my calendar, closer, can we talk, can we chat, hop on a call, quick call, ever wish. No em dashes.
 
-## Step 7. Hand over the note
+## Step 7. Hand over the accounts
 
-Lead with how many cleared the bar. For each account:
+Show every account in one reply. Don't show them one at a time, and don't ask for a yes in between. For each one, give them this and nothing else:
 
-1. **Name**, and one line on what they do
-2. **Why now:** what changed, with a dated link for each signal
-3. **Who to reach,** and what to check on their profile by hand
-4. **Size, and how they handle this today,** each with a link. Leave out the second one if it isn't public
-5. **Hold on:** something you found that could make this a bad week, with a link. Never something you couldn't find. Leave it out if there's nothing
-6. **The emails,** ready to copy, each with a label that names its day, its one problem and its template
+> **{Company}** (about how many people, with a link)
+>
+> **Why now:** what changed, in a sentence or two, with a dated link for each signal
+>
+> **Who:** one or two people, with their titles. The first one is who the emails are for
+>
+> **Emails:** all of them, each with the day to send it, like "Day 1" or "Day 4"
 
-End with **Left off the list:** one line each on the near misses and why. It shows the work and helps them correct you.
+- Add **Hold on:** only if you found something that could make this a bad week, with its link.
+- Put each subject on its own line and the email under it as plain text, with no bold, no quote marks around it and no notes inside it. If you have a tool that shows a message with a copy button, use it.
+- Leave out how you searched, what you couldn't find, how they handle things today, and which template you used.
 
-Then say, in your own words: tell me what's off ("skip banks," "more like the first one") and I'll sharpen it. If scheduled tasks are available, offer once to run it every Monday, and put their website, their rules and the accounts already shown into the task.
+End with one line: "Anything off? Tell me, and I'll fix it for next time."
+
+If they tell you what's off, like "skip banks" or "make it funnier," fix it and remember it.
+
+## Step 8. Check every Monday
+
+If they asked for new ones every week, set it up right after the first list. Don't ask first. If they didn't, offer once, in one line.
+
+Make one scheduled task for Mondays at 7 in the morning, their time. Each run starts with a blank memory, so put all of this in the task: these instructions, their website, the signals you picked, their rules, whether it's okay to use their contact tool, and that it never sends anything to a prospect.
+
+So nobody sees the same account twice, keep a private page called **Lookout notebook** with every account you've shown and the date. Use a Claude doc if you can make one, or a private artifact. Put its link in the task, check it before each run, and add to it after.
+
+On a Monday, find new accounts and show them the same way. If nothing clears the bar, say so in one line. Don't pad.
+
+When it's set, say so in one line, and that they can stop it any time by saying "stop the Monday run." If this chat can't make scheduled tasks, say this in one line: "Weekly checks need a paid Claude plan. Say 'check again' any time and I'll find new ones."
