@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
@@ -33,13 +34,13 @@ const good = [
     "problem": "picking a plan they've never seen",
     "bit": "classified file",
     "subject": "Need to know",
-    "body": "Dana - 1,800 people with security clearances just joined Harborline, and any benefits guide can still read like a classified file. Nobody wants to admit they're not cleared for \"coinsurance.\"\n\nHow are the new folks cracking the code on your plans?\n\nWe're a team of benefits nerds. We declassify the options in plain English, no decoder ring required.\n\nAt Northfield, 62% of people picked the new plan.\n\nWant to see the declassified version? If they've cracked it already, this email will self-destruct.\n\nSam"
+    "body": "Dana - 1,800 people with security clearances just joined Harborline, and any benefits guide can still read like a classified file. Nobody wants to admit they're not cleared for \"coinsurance.\"\n\nHow are the new folks cracking the code on your plans?\n\nWe're benefits nerds. We declassify the options in plain English, no decoder ring required.\n\nAt Northfield, 62% of people picked the new plan.\n\nWant to see the declassified version? If they've cracked it already, this email will self-destruct.\n\nSam"
   },
   {
     "problem": "too many live meetings",
     "bit": "Broadway run",
     "subject": "Eight shows a week",
-    "body": "Dana - explaining benefits to 1,800 new people can feel like a Broadway run. Same show, eight times a week, and someone in row three always asks about dental.\n\nHow are you reaching the Harborline folks without your team losing their voices?\n\nWe're the understudy who's always ready. People watch when they want, without raising a hand.\n\nNorthfield's two-person HR team got back over 200 hours a year.\n\nWant a front row seat? If your team's enjoying the run, break a leg.\n\nSam"
+    "body": "Dana - explaining benefits to 1,800 new people can feel like a Broadway run. Same show, eight times a week, and row three always asks about dental.\n\nHow are you reaching the Harborline folks without your team losing their voices?\n\nWe're the understudy who's always ready. People watch whenever, without raising a hand.\n\nNorthfield's two-person HR team got back over 200 hours a year.\n\nWant a front row seat? If your team's enjoying the run, break a leg.\n\nSam"
   }
 ];
 const facts = 'Harborline added 1,800 people. Northfield: 62% took the new plan, over 200 hours a year back';
@@ -51,7 +52,7 @@ test("the email rules get checked, not just asked for", () => {
   assert.match(lint(1, b.replace('Dana - ', 'Dana - congrats, ')), /congrats/);
   assert.match(lint(1, b.replace('200 hours', '4,500 hours')), /4,500/);
   assert.match(lint(1, b.replace(' - ', ' \u2014 ')), /dash/);
-  assert.match(lint(1, b.replace('Same show', 'word '.repeat(40))), /needs to be 90/);
+  assert.match(lint(1, b.replace('Same show', 'word '.repeat(40))), /needs to be 80/);
   assert.match(lint(0, a.replace(/How are the[^?]*\?/, 'Big week.')), /right after the opening/);
   assert.match(lint(0, a.replace(/ If they've cracked.*destruct\./, '')), /easy way out/);
   assert.match(lint(0, a.replace(', no decoder ring required', '')), /objection/);
@@ -62,7 +63,7 @@ test("the email rules get checked, not just asked for", () => {
 });
 
 test('a peer story keeps the product out of it', () => {
-  const body = "Hi Dana,\n\nSaw Harborline brought in 1,800 people.\n\nNot sure if you're seeing this: HR usually answers plan questions one person at a time. It's personal. It's also a bit like being the only two people who know how the printer works.\n\nAre you weighing extra help vs. giving people a way to find answers themselves?\n\nNorthfield was in a similar spot. Their people find most answers themselves now, without HR writing another guide. Open to hearing how?\n\nEither way, may the printer behave.\n\nSam";
+  const body = "Hi Dana,\n\nSaw Harborline brought in 1,800 people.\n\nNot sure if you're seeing this: HR usually answers plan questions one person at a time. It's personal. It's also a bit like being the only two people who know how the printer works.\n\nAre you weighing extra help vs. giving people a way to find answers themselves?\n\nNorthfield's people find most answers themselves now, without HR writing another guide. Open to hearing how?\n\nEither way, may the printer behave.\n\nSam";
   const peer = { kind: 'peer', subject: 'Two benefits plans', body };
   const run = (e, more = []) => lintEmails([e, ...more], { style: 'shapes', facts, seller: 'Acme' }).join(' ');
   assert.equal(run(peer, [good[0]]), '');
@@ -96,7 +97,7 @@ test('a poke asks one fair question', () => {
 });
 
 test('four problems get four different templates', () => {
-  const peer = { kind: 'peer', problem: 'too many meetings', subject: 'Two benefits plans', body: "Hi Dana,\n\nSaw Harborline brought in 1,800 people.\n\nNot sure if you're seeing this: HR usually answers plan questions one person at a time. It's personal. It's also a bit like being the only two people who know how the printer works.\n\nAre you weighing extra help vs. giving people a way to find answers themselves?\n\nNorthfield was in a similar spot. Their people find most answers themselves now, without HR writing another guide. Open to hearing how?\n\nEither way, may the printer behave.\n\nSam" };
+  const peer = { kind: 'peer', problem: 'too many meetings', subject: 'Two benefits plans', body: "Hi Dana,\n\nSaw Harborline brought in 1,800 people.\n\nNot sure if you're seeing this: HR usually answers plan questions one person at a time. It's personal. It's also a bit like being the only two people who know how the printer works.\n\nAre you weighing extra help vs. giving people a way to find answers themselves?\n\nNorthfield's people find most answers themselves now, without HR writing another guide. Open to hearing how?\n\nEither way, may the printer behave.\n\nSam" };
   const quick = { kind: 'quick', problem: 'slow ramp', subject: 'shadowing greg', body: "Hey Dana, saw the six rep openings. Northfield's new hires learn from the calls that won, with nobody shadowing Greg for six months and no new tool. Open to seeing how, or is Greg free?\n\nSam" };
   const poke = { kind: 'poke', problem: 'one set of books', subject: 'two offices', body: "Dana, saw the Berlin office open. How are you closing the books across both offices, without a call at 6am? If somebody already volunteered for 6am, send them flowers.\n\nSam" };
   const joke = { ...good[0], kind: 'bit' }, second = { ...good[1], kind: 'bit' };
@@ -165,4 +166,18 @@ test('sign-in expires and can not be forged', () => {
 
 test('every starter playbook can be read', () => {
   for (const p of starterPlaybooks()) assert.ok(parsePlaybook(p.text).length >= 8, p.id);
+});
+
+test('no email is ever over 80 words', () => {
+  const words = (n) => `Dana, saw the news. How are you handling it without help? ${'word '.repeat(n)}`.trim();
+  const n = words(0).split(/\s+/).length;
+  const over = (body) => lintEmails([{ kind: 'bit', bit: 'x', problem: 'x', subject: 'hello', body }], { style: 'shapes', facts }).join(' ');
+  assert.doesNotMatch(over(words(80 - n)), /80 or under/);
+  assert.match(over(words(81 - n)), /81 words and needs to be 80 or under/);
+  // Our own examples follow it too.
+  for (const f of ['claude-plugin/skills/lookout/references/emails.md', 'claude-skill/lookout/SKILL.md', 'rules/email-rules.md']) {
+    const text = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+    assert.match(text, /No email is ever over 80 words/);
+    for (const [, body] of text.matchAll(/^> \*\*Subject:.*\n((?:>.*\n?)+)/gm)) assert.ok(body.replace(/^> ?/gm, '').trim().split(/\s+/).length <= 80, `${f}: ${body.slice(0, 60)}`);
+  }
 });

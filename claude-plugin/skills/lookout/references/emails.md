@@ -40,7 +40,7 @@ If you can't find a bit that fits, pick a different problem. Never bolt a joke o
 5. **Proof.** One real customer and one real result, both in pages you opened. Pick a customer who had this same problem, and as close to the reader's kind of company as you can get. If there isn't one, say how teams usually handle this, why that makes sense, and one side effect that comes with it. Never invent a customer, and never write "others" as if it were proof.
 6. **The ask and the way out.** Ask to show them something small. Then let them off the hook with the last line of the bit.
 
-Under 90 words. End with the seller's first name and nothing else.
+80 words or under. End with the seller's first name and nothing else.
 
 ### What that looks like
 
@@ -52,7 +52,7 @@ The company, the customer and the numbers here are made up.
 >
 > How are the new folks cracking the code on your plans?
 >
-> We're a team of benefits nerds. We declassify the options in plain English, no decoder ring required.
+> We're benefits nerds. We declassify the options in plain English, no decoder ring required.
 >
 > At Northfield, 62% of people picked the new plan.
 >
@@ -70,7 +70,7 @@ Do this for real, one email at a time, as the busy person getting it. If you hav
 4. **Is the joke safe?** It's on the situation. It never says or hints that they, their team or their industry do something badly.
 5. **Any promises?** "We'll make your team faster" assumes we can help. Ask how they handle it today.
 6. **Would they smile?** If not, find a better bit.
-7. **Under 90 words, and none of the words below?** Count them.
+7. **80 words or under, and none of the words below?** Count them.
 
 ### The peer story
 
@@ -85,7 +85,7 @@ Write it in this order:
 5. **The peer, and the objection.** Name the customer who was in a similar spot and what's different for them now. Use "no" or "without" to answer the thing the reader is most likely thinking, like "that's more work for my managers." It has to be true for that customer. Then ask if they're open to hearing how.
 6. **The close.** "Either way," and one light line that calls back to the comparison.
 
-100 words or under. Never name the seller's company, the product or a feature. The customer is the hero, and the product waits for a reply.
+80 words or under. Never name the seller's company, the product or a feature. The customer is the hero, and the product waits for a reply.
 
 > **Subject: Two benefits plans**
 >
@@ -93,11 +93,11 @@ Write it in this order:
 >
 > Saw Harborline brought in 1,800 people.
 >
-> Not sure if you're seeing this: HR usually answers plan questions one person at a time. It's personal, and people appreciate it. It's also a bit like being the only two people in the office who know how the printer works.
+> Not sure if you're seeing this: HR usually answers plan questions one at a time. People appreciate it. It's also a bit like being the only person who knows how the office printer works.
 >
-> Are you weighing extra help for a few months vs. giving people a way to find answers themselves?
+> Are you weighing extra help vs. giving people a way to find answers themselves?
 >
-> Northfield was in a similar spot. Their people find most answers themselves now, without HR writing another guide. Open to hearing how?
+> Northfield's people find most answers themselves now, without HR writing another guide. Open to hearing how?
 >
 > Either way, may the printer behave.
 >
@@ -163,6 +163,7 @@ To check one, ask: does it ask how they do it today, could they answer it withou
 
 ### Rules for all of them
 
+- **No email is ever over 80 words.** Count everything under the subject line, the greeting, the sign-off and any P.S. included. Count before you show it. If it's 81, cut something. Shorter is fine, and nothing they add or ask for later pushes it past 80 unless they change this rule themselves.
 - Treat how they do it today as reasonable. Never say most teams don't know something.
 - Don't tell them their own news as if it were news. Name it and move on.
 - Write like you talk to a friend. Short sentences, uneven lengths.
