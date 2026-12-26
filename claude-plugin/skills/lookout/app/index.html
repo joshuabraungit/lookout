@@ -1091,7 +1091,8 @@ function theDeck(c) {
     ...shown.map(([s, n], k) => { const p = s.email || s.part; return h('section', { class: 'prob' }, h('p', { class: 'ui soft' }, `Problem ${k + 1}`), h('h4', {}, s.problem),
       h('div', { class: 'letter', id: `sk-${c.id}-${n}` }, h('p', { class: 'top' }, h('span', {}, p ? 'Subject' : 'Email'), s.email ? copier('Copy subject', s.email.subject) : h('span', { class: s.step === 'Up next' ? '' : 'on' }, s.step)), h('p', { class: 'subj' }, p?.subject || ''), h('p', { class: !s.email && s.step === 'Writing it' ? 'body live' : 'body' }, p?.body || ''), s.email ? h('div', { class: 'row' }, copier('Copy email', s.email.body, null, '')) : '')); }),
     d.said ? h('p', { class: 'say ui', role: 'status' }, d.said) : '', !d.busy && (!shown.length || d.more) ? bare(d.more ? 'Write the rest' : 'Try again', () => writeThree(c)) : '',
-    !d.busy && shown.length > 1 ? h('p', { class: 'ui soft', style: 'margin-top:14px' }, 'One problem per email. Send them a few days apart.') : '');
+    !d.busy && shown.length > 1 ? h('p', { class: 'ui soft', style: 'margin-top:14px' }, 'One problem per email. Send them a few days apart.') : '',
+    !d.busy && shown.length ? h('p', { class: 'ui soft', style: 'margin-top:6px' }, 'These follow the cold email principles Josh teaches in the ', link(GUIDE, 'Badass B2B Growth Guide'), '.') : '');
 }
 
 // ---- What's on the screen ----
@@ -1111,9 +1112,11 @@ function redraw() {
   // Keep the card they're reading in the same spot while others fill in around it.
   const held = [...document.querySelectorAll('.co')].find((x) => x.getBoundingClientRect().bottom > 60), top = held?.getBoundingClientRect().top;
   if (!me?.profile) screen = 'start';
-  $('view').replaceChildren(...(hunt?.on && !(me?.profile && screen === '') ? busy() : screen === 'start' ? start1() : screen === 'plan' ? plan() : theList()));
+  $('view').replaceChildren(...(hunt?.on && !(me?.profile && screen === '') ? busy() : screen === 'start' ? start1() : screen === 'plan' ? plan() : theList()), madeBy());
   const again = held && scrollY > 0 && document.getElementById(held.id); if (again) scrollBy(0, again.getBoundingClientRect().top - top);
 }
+const GUIDE = 'https://joshbraun.com/courses/badass-b2b-growth-guide/';
+const madeBy = () => h('p', { class: 'soft ui', style: 'margin-top:44px' }, 'Lookout is by Josh Braun, creator of the ', link(GUIDE, 'Badass B2B Growth Guide'), '.');
 const busy = () => [h('h1', {}, 'Looking.'), wait(hunt.step, hunt.began), theLog(), h('p', { class: 'soft ui say' }, 'Keep this open while it works.'), bare('Stop', () => hunt.stop.abort())];
 const field = (key, label, props) => { const i = h('input', { id: `f-${key}`, value: form[key], oninput: (ev) => { form[key] = ev.target.value; }, ...props }); return [h('label', { htmlFor: i.id }, label), i]; };
 const listBox = () => { const t = h('textarea', { id: 'f-list', placeholder: 'Box\nChime, chime.com\nOverland AI', oninput: (ev) => { form.list = ev.target.value; } }); t.value = form.list; const f = h('input', { id: 'f-file', type: 'file', accept: '.csv,.tsv,.txt,.xlsx,.xls', onchange: (ev) => readFile(ev.target.files[0]) });
@@ -1126,8 +1129,7 @@ function start1() {
       ...field('site', 'Your website', { placeholder: 'yourcompany.com', inputMode: 'url', autocapitalize: 'none', autocomplete: 'url' }),
       ...(mineToo ? listBox() : []),
       h('div', { class: 'row' }, h('button', { class: 'go', type: 'submit' }, mineToo ? 'Check my accounts' : 'Find companies'), me?.profile ? bare('Never mind', () => { form = null; hunt = null; screen = ''; redraw(); }) : ''),
-      h('p', { class: 'say' }, mineToo ? 'No list? ' : 'Already have a list? ', bare(mineToo ? 'Find companies' : 'Watch my accounts', () => { tab = mineToo ? 'find' : 'watch'; redraw(); }))), said(),
-    me?.profile ? '' : h('p', { class: 'soft ui', style: 'margin-top:26px' }, 'Lookout is by Josh Braun, creator of the ', link('https://joshbraun.com/courses/badass-b2b-growth-guide/', 'Badass B2B Growth Guide'), '.')];
+      h('p', { class: 'say' }, mineToo ? 'No list? ' : 'Already have a list? ', bare(mineToo ? 'Find companies' : 'Watch my accounts', () => { tab = mineToo ? 'find' : 'watch'; redraw(); }))), said()];
 }
 // The things it's about to look for. They can take one out before it searches.
 function plan() {

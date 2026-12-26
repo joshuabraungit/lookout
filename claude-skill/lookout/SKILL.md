@@ -676,11 +676,11 @@ If they paste in an email of their own that worked, save it the same way.
 
 If they asked for new ones every week, set it up right after the first list. Don't ask first. If they didn't, offer once, in one line.
 
-Make one scheduled task for Mondays at 7 in the morning, their time. Each run starts with a blank memory, so put all of this in the task: these instructions, their website, the signals you picked, their rules, whether it's okay to use their contact tool, and that a scheduled run never sends anything to a prospect.
+Make one scheduled task for Mondays at 7 in the morning, their time. Each run starts with a blank memory, so put all of this in the task: these instructions, their website, the signals you picked, their rules, whether it's okay to use their contact tool, and that a scheduled run never sends anything to a prospect. If they watch their own accounts, copy that list into the task too. If it's saved in their app and you can't read it there, ask them to paste it once.
 
 So nobody sees the same account twice, keep a private page called **Lookout notebook** with every account you've shown and the date. Use a Claude doc if you can make one, or a private artifact. Put its link in the task, check it before each run, and add to it after.
 
-On a Monday, find new accounts and show them the same way. If nothing clears the bar, say so in one line. Don't pad.
+On a Monday, check the accounts they watch first, and show the ones where something new happened. Then find new accounts. Show all of them the same way, with the emails. If nothing clears the bar, say so in one line. Don't pad.
 
 When it's set, say so in one line, and that they can stop it any time by saying "stop the Monday run." If this chat can't make scheduled tasks, say this in one line: "Weekly checks need a paid Claude plan. Say 'check again' any time and I'll find new ones."
 
@@ -789,7 +789,7 @@ The app fills in everything else. Don't add companies, signals or emails to it y
 
 - **"How does it work?"** Tell them in plain words. It reads their site and customer stories. It shows up to six signals, and they can take any out. It finds companies and marks each one with one to three flames. Then "Write the cold emails" picks the person who'd feel the news most, finds up to three separate problems, and writes one email for each. They copy the ones they like.
 - **"Update my Lookout app."** Get the file again and publish it as a new version of the same artifact, with the same declaration. Don't touch what's saved in it. If theirs is an older one that sends from Gmail, tell them in one line that the new one has them copy the emails, and wait for a yes before you change it.
-- **Offer Mondays,** once, after they've got the app: "Want new companies every Monday?" If they say yes, set it up the way Step 8 says. You find them, check them and show them in the chat. A scheduled run never sends anything to a prospect.
+- **Offer Mondays,** once, after they've got the app: "Want me to check every Monday, for new companies and the accounts you watch?" If they say yes, set it up the way Step 8 says. You find them, check them and show them in the chat. A scheduled run never sends anything to a prospect.
 - **Something in the app looks wrong?** Read what's saved in it first. Fix only what they asked about.
 
 The emails are ready to paste into Gmail, Outlook or anything else.

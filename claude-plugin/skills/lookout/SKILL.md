@@ -94,11 +94,13 @@ If they asked for new ones every week, set it up right after the first list. Don
 
 Make one scheduled task, **Lookout, Mondays at 7,** in their time zone. Look for a Lookout task that already exists, and change that one instead of adding another. If you find an old weekday Lookout check that looks for accounts, turn it off. Leave "Lookout, emails due" alone.
 
-Each run starts from zero, so put all of this in the task's instructions: use the Lookout skill, find new accounts, the link to the notebook, their website, and that a scheduled run never sends anything to a prospect.
+Each run starts from zero, so put all of this in the task's instructions: use the Lookout skill, find new accounts, the link to the notebook, their website, and that a scheduled run never sends anything to a prospect. If they watch their own accounts, copy that list into the task too. If it's saved in their app and you can't read it there, ask them to paste it once.
+
+On a Monday, check the accounts they watch first, and show the ones where something new happened. Then find new accounts. Show all of them the same way, with the emails.
 
 When it's set, say so in one line, and that "stop the Monday run" turns it off. Scheduled tasks need a paid Claude plan and use some of it. If this chat can't make them, say this in one line: "Weekly checks need a paid Claude plan. Say 'check again' any time and I'll find new ones."
 
-On a scheduled run nobody's there to answer, so don't ask questions. Show the new accounts and stop.
+On a scheduled run nobody's there to answer, so don't ask questions. Show what you found and stop.
 
 ### The Monday note by email
 
