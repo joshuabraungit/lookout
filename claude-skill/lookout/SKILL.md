@@ -787,7 +787,7 @@ The app fills in everything else. Don't add companies, signals or emails to it y
 
 ### After that
 
-- **"How does it work?"** Tell them in plain words. It reads their site and customer stories. It shows up to six signals, and they can take any out. It finds companies and marks each one with one to three flames. Then "Write the cold emails" picks the person who'd feel the news most, finds up to three separate problems, and writes one email for each. They copy the ones they like.
+- **"How does it work?"** Tell them in plain words. It reads their site and customer stories. It shows up to six signals, and they can take any out. It finds companies and marks each one with one to three flames. Then "Draft the cold emails" picks the person who'd feel the news most, finds up to three separate problems, and writes one email for each. They copy the ones they like.
 - **"Update my Lookout app."** Get the file again and publish it as a new version of the same artifact, with the same declaration. Don't touch what's saved in it. If theirs is an older one that sends from Gmail, tell them in one line that the new one has them copy the emails, and wait for a yes before you change it.
 - **Offer Mondays,** once, after they've got the app: "Want me to check every Monday, for new companies and the accounts you watch?" If they say yes, set it up the way Step 8 says. You find them, check them and show them in the chat. A scheduled run never sends anything to a prospect.
 - **Something in the app looks wrong?** Read what's saved in it first. Fix only what they asked about.

@@ -438,7 +438,7 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 </script>
 <script>
 {
-const LIMIT = 80, MOST = 25;
+const LIMIT = 78, MOST = 25;
 const EMAILS = false; // Finding the right companies comes first. The job titles and emails are parked until that's right.
 const $ = (id) => document.getElementById(id);
 // Everything from the database, the web or a file is set as text, never as HTML.
@@ -944,7 +944,7 @@ const endWith = (c, n, body) => {
   const known = [...CLOSES].sort((a, b) => b.length - a.length).find((x) => plainQ(paras[k]).endsWith(plainQ(x))), last = known ? paras[k].slice(-known.length) : (paras[k].match(/[^.?!]+\?$/) || [''])[0];
   const isAsk = known || (last && wordsIn(last) <= 12 && (body.match(/\?/g) || []).length > 1), rest = isAsk ? paras[k].slice(0, -last.length).trim() : paras[k];
   const put = (x) => [...paras.slice(0, k), ...(rest ? [rest] : []), x, ...paras.slice(k + 1)].join('\n\n'), out = put(want);
-  return wordsIn(out) > 80 && wordsIn(body) <= 80 ? (isAsk ? body : put('Worth exploring?')) : out;
+  return wordsIn(out) > 78 && wordsIn(body) <= 78 ? (isAsk ? body : put('Worth exploring?')) : out;
 };
 async function threeProblems(c, on) {
   const p = me.profile, twins = list(p.stories).filter((x) => x.fresh), ok = STYLES.filter((n) => n !== FIRST && (twins.length || n !== 'The Quick Note'));
@@ -1019,7 +1019,7 @@ ${rest.length ? `Other emails cover these, so stay off them: ${rest.map((x) => `
   const rules = `These rules beat anything above:
 - It's for the ${who.title} and nobody else. If you could send the same email to somebody with a different job there, it isn't done.
 - Super plain English, like a text to a friend. A smart 12-year-old would get every word.
-- 80 words or fewer, counting everything. Shorter is better.
+- 78 words or fewer, counting everything. Shorter is better.
 - No "Hi," no greeting, no name at the end. Start with the first real line.
 - Say what changed at the start, in one short line. Then the one neutral question, right after it. Every answer is fine. The Scene can open on its picture first.${peer ? ' This one says how people usually handle it before the question.' : ''}${pick.style === COVERED ? ' This style says what they probably have before the question, and only something the usual ways above back up.' : ''}
 - Every email answers their worry, even if the style leaves it out. One short line with "no" or "without" that speaks to that exact worry, and it has to be true. Don't repeat their worry back to them.
@@ -1081,16 +1081,20 @@ async function writeThree(c) {
   } catch (err) { d.said = oops(err); d.slots = []; }
   d.busy = false; d.slots = d.slots.filter((x) => x.email && !x.gone); draw();
 }
+// They fill in the name. Each email in the set opens a little differently.
+const HELLO = ['Hey [first name],', 'Hi [first name],', '[First name],'];
+const greet = (k, body) => `${HELLO[k % 3]}\n\n${body}`;
 function theDeck(c) {
   const have = c.deckV === 7 ? list(c.deck).map((e) => ({ ...e, body: OWN_END.includes(e.style) ? e.body : endWith(c, Math.max(0, list(c.plan).findIndex((p) => p.problem === e.problem)), e.body) })) : [], d = desk[c.id];
-  if (!d) return h('div', { class: 'row' }, h('button', { class: 'go', onclick: () => { if (have.length && c.deckDone) { desk[c.id] = { who: c.who, slots: have.map((email) => ({ problem: email.problem, email })), said: '' }; redraw(); } else writeThree(c); } }, have.length ? 'See the cold emails' : 'Write the cold emails'));
+  if (!d) return h('div', { class: 'row' }, h('button', { class: 'go', onclick: () => { if (have.length && c.deckDone) { desk[c.id] = { who: c.who, slots: have.map((email) => ({ problem: email.problem, email })), said: '' }; redraw(); } else writeThree(c); } }, have.length ? 'See the cold emails' : 'Draft the cold emails'));
   const shown = d.slots.map((s, n) => [s, n]).filter(([s]) => !s.gone);
   return h('section', { class: 'deck' },
     d.who?.title && (d.busy || shown.length) ? h('div', { class: 'whom' }, h('h3', {}, d.who.title), h('p', { class: 'ui soft' }, d.who.feel)) : '',
-    d.busy ? wait(d.reading ? 'Reading your customer stories first' : !d.who ? `Working out who feels this most at ${c.name}` : !d.planned ? 'Finding the problems on their desk' : shown.some(([s]) => s.email) ? `${shown.filter(([s]) => s.email).length} of ${shown.length} ready` : 'Writing the emails, all at once', d.began) : '',
+    d.busy ? wait(d.reading ? 'Reading your customer stories first' : !d.who ? `Working out who feels this most at ${c.name}` : !d.planned ? 'Finding the problems on their desk' : shown.some(([s]) => s.email) ? `${shown.filter(([s]) => s.email).length} of ${shown.length} ready` : 'Drafting the emails, all at once', d.began) : '',
     ...shown.map(([s, n], k) => { const p = s.email || s.part; return h('section', { class: 'prob' }, h('p', { class: 'ui soft' }, `Problem ${k + 1}`), h('h4', {}, s.problem),
-      h('div', { class: 'letter', id: `sk-${c.id}-${n}` }, h('p', { class: 'top' }, h('span', {}, p ? 'Subject' : 'Email'), s.email ? copier('Copy subject', s.email.subject) : h('span', { class: s.step === 'Up next' ? '' : 'on' }, s.step)), h('p', { class: 'subj' }, p?.subject || ''), h('p', { class: !s.email && s.step === 'Writing it' ? 'body live' : 'body' }, p?.body || ''), s.email ? h('div', { class: 'row' }, copier('Copy email', s.email.body, null, '')) : '')); }),
-    d.said ? h('p', { class: 'say ui', role: 'status' }, d.said) : '', !d.busy && (!shown.length || d.more) ? bare(d.more ? 'Write the rest' : 'Try again', () => writeThree(c)) : '',
+      h('div', { class: 'letter', id: `sk-${c.id}-${n}` }, h('p', { class: 'top' }, h('span', {}, p ? 'Subject' : 'Email'), s.email ? copier('Copy subject', s.email.subject) : h('span', { class: s.step === 'Up next' ? '' : 'on' }, s.step)), h('p', { class: 'subj' }, p?.subject || ''), h('p', { class: !s.email && s.step === 'Writing it' ? 'body live' : 'body' }, p?.body ? greet(k, p.body) : ''), s.email ? h('div', { class: 'row' }, copier('Copy email', greet(k, s.email.body), null, '')) : '')); }),
+    d.said ? h('p', { class: 'say ui', role: 'status' }, d.said) : '', !d.busy && (!shown.length || d.more) ? bare(d.more ? 'Draft the rest' : 'Try again', () => writeThree(c)) : '',
+    !d.busy && shown.filter(([s]) => s.email).length > 1 ? h('div', { class: 'row', style: 'margin-top:18px' }, copier(shown.length === 2 ? 'Copy both' : `Copy all ${shown.length}`, shown.map(([s], k) => (s.email ? `Email ${k + 1}\nSubject: ${s.email.subject}\n\n${greet(k, s.email.body)}` : '')).filter(Boolean).join('\n\n\n'), null, '')) : '',
     !d.busy && shown.length > 1 ? h('p', { class: 'ui soft', style: 'margin-top:14px' }, 'One problem per email. Send them a few days apart.') : '',
     !d.busy && shown.length ? h('p', { class: 'ui soft', style: 'margin-top:6px' }, 'These follow the cold email principles Josh teaches in the ', link(GUIDE, 'Badass B2B Growth Guide'), '.') : '');
 }
@@ -1124,7 +1128,7 @@ const listBox = () => { const t = h('textarea', { id: 'f-list', placeholder: 'Bo
 const said = () => (hunt?.text ? h('p', { class: 'say ui', role: 'status' }, hunt.text) : '');
 function start1() {
   fill(); const mineToo = tab === 'watch';
-  return [h('h1', {}, EMAILS ? 'Who to reach out to, why now, and what to say.' : 'Who to reach out to, and why now.'),
+  return [h('h1', {}, EMAILS ? 'Who to reach out to, why now, and what to say.' : 'Know who to email this week and what to say.'),
     h('form', { noValidate: true, onsubmit: (ev) => { ev.preventDefault(); document.activeElement?.blur(); mineToo ? check(true) : find(); } },
       ...field('site', 'Your website', { placeholder: 'yourcompany.com', inputMode: 'url', autocapitalize: 'none', autocomplete: 'url' }),
       ...(mineToo ? listBox() : []),
@@ -1145,7 +1149,7 @@ let mineSaid = '';
 const go = (t) => { tab = t; screen = ''; if (!hunt?.on) { hunt = null; form = null; } redraw(); };
 function theList() {
   const on = hunt?.on, isW = tab === 'watch', all = mine().filter((c) => (isW ? c.watched && watching(c) : !c.watched)), shown = all.filter((c) => !c.off), off = all.filter((c) => c.off);
-  return [h('h1', {}, EMAILS ? 'Who to reach out to, why now, and what to say.' : 'Who to reach out to, and why now.'),
+  return [h('h1', {}, EMAILS ? 'Who to reach out to, why now, and what to say.' : 'Know who to email this week and what to say.'),
     h('p', { class: 'for ui' }, h('span', {}, h('span', { class: 'soft' }, 'For '), h('b', {}, me.site)), on ? '' : bare('Change', () => { form = null; hunt = null; screen = 'start'; redraw(); scrollTo(0, 0); }), on ? '' : bare('What I look for', () => { form = null; hunt = null; if (me.profile.v !== 6) { find(); return; } screen = 'plan'; redraw(); scrollTo(0, 0); })),
     h('div', { class: 'tabs' }, ...[['find', 'Companies'], ['watch', 'My accounts']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(tab === k), onclick: () => go(k) }, t))),
     on ? wait(hunt.step, hunt.began) : '', on ? theLog(shown.length) : '', on ? h('p', { class: 'soft ui say' }, 'Keep this open while it works.') : '', on ? bare('Stop', () => hunt.stop.abort()) : '',
