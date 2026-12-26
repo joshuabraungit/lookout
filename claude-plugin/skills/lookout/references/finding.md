@@ -1,0 +1,121 @@
+# How to pick signals and find accounts
+
+## Pick the signals
+
+A signal is a question you can answer yes or no from a public page with a date on it. Write five or six for this seller, plus one or two that mean **stay away**.
+
+Use what was going on right before their own customers bought. Go in this order: what the seller tells you about recent customers, then their case studies, then your best guess. Say which ones are guesses.
+
+**Make each one specific.** "Raised money" fits everybody, so it helps nobody. Ask yourself: would this be just as useful to a company that sells something else? If yes, sharpen it.
+
+| Too loose | Better |
+| --- | --- |
+| Are they growing? | Did they post three or more SDR jobs in the last 60 days? |
+| New leader? | Did a new VP of Sales Development start in the last 60 days? |
+| Using new tools? | Does a job post name a dialer they weren't using before? |
+
+Cover at least three of these five families: people, hiring, money, systems, and big business moves. Mark the two strongest.
+
+Kinds that are worth knowing about. Use them for ideas, and sharpen any you pick so it fits this seller:
+
+- **People:** a new leader in the job you sell to; the first person ever hired for a role; a founder hands sales to someone else; a longtime leader moves on
+- **Hiring:** several of the same job posted at once; the first job in a new city; managers hired before the team; a job post that describes the problem you solve
+- **Money:** they raised money and said what it's for; a plan or number shared on an earnings call; a word you care about keeps coming up on that call; a new plan spelled out in a filing
+- **Systems:** a job post names a new tool; a vendor writes a story about them; they're moving off an old system; they connect two systems for the first time
+- **Big moves:** a merger with a closing date; part of the company becomes its own company; a new office, country or kind of customer; a big contract, or a new rule with a deadline
+
+Look past the obvious ones. A job post often says the problem out loud ("build this from scratch," "take over a messy process"), and so does a word that keeps coming up on an earnings call. Quote only words you read on the page.
+
+**Stay away signals** are the reasons this week is a bad week, like "Did they just cut the sales team?" or "Did they just sign with somebody else for this?" Being a customer already is always one. One yes here takes the company off the list, however good the rest looks. Name it under "Left off the list."
+
+### Ask about real customers, once
+
+Show the signals before you search, along with your guess about who they sell to:
+
+> **Here's what I'll watch for:**
+>
+> 1. ...
+>
+> **I'll stay away if:** ...
+>
+> Want these sharper? Think of your last three customers. **What was going on right before each one bought?** One line each is plenty. Or say "go" and I'll use these.
+
+Then wait. It's one stop, and they can skip it. Don't stop at all if they've already told you, if they said to just go, or if nobody's there to answer.
+
+When they answer:
+
+- Listen for the event, not the need. "They needed training" is a need. "They hired six reps and the VP was new" is an event.
+- If an answer has no event in it, ask one short follow-up: "What happened that week that made it come up?" Ask once, then work with what you have.
+- Something that came up with two or more customers is your strongest signal.
+- If it couldn't show up on a public page, look for the closest thing that could. If there isn't one, drop it and say so.
+- Say what changed in the list, in a line or two, and start looking.
+
+## Check the pockets
+
+Use about 10 searches the first time, so they see something soon, and about 15 after that. Search for the events, not for "companies that need X." Earnings calls and press releases usually carry the best detail and a clear date. If they gave you accounts to watch, check those first.
+
+When something looks good, open the page and confirm:
+
+- **It's the right company.** Two companies can share a name. Match the website, city or product.
+- **It's recent.** Go by the date of the event, not the date the page was updated. "Q3 2026" on a transcript can mean a fiscal quarter that ended long ago.
+- **It says what you think it says.** Note the exact words worth using.
+- **The company fits.** Check size and team shape. If you don't know yet, find out. See the homework below.
+- **They aren't a competitor.** If the company sells something close to what the seller sells, flag it.
+
+Then look for a second signal from a different family at the same company.
+
+### Checking for jobs
+
+Job posts are some of the best signals, and search results miss a lot of them. When a signal is about hiring, or a company already looks good for another reason, look at its own job board.
+
+1. Find the board's name for the company. Look at the careers page on their site, or at a job link in search results, like `job-boards.greenhouse.io/{name}`, `jobs.lever.co/{name}` or `jobs.ashbyhq.com/{name}`.
+2. Those pages often come up empty. Try the plain list the board publishes, which has dates:
+   - Greenhouse: `https://boards-api.greenhouse.io/v1/boards/{name}/jobs`
+   - Lever: `https://api.lever.co/v0/postings/{name}?mode=json`
+   - Ashby: `https://api.ashbyhq.com/posting-api/job-board/{name}`
+3. If that won't open, use the single job pages that search finds, or the careers page.
+
+**Go by the day it was first posted,** never the day it was updated. Plenty of companies leave one job up for years and refresh it. A job first posted two years ago isn't news.
+
+Count only jobs posted in the last 60 days. If a page shows no date, say "open as of today," and don't call it new. Link to a page the seller can open, like the job post or careers page. If you can't open any list, say you couldn't check their job board. Don't say they aren't hiring.
+
+### Do the homework before you show it
+
+The seller should never have to look up something you could have found. For every company that's about to make the list, find these two things first. These lookups are on top of your searches for signals, so use up to four per company.
+
+**1. How big they are.** Try in this order, and stop when you have it: their About or careers page, the last paragraph of a recent press release, their annual report, then a news story or company profile. "About 1,200 people" is fine. If two sources disagree, use the newer one.
+
+**2. How they handle this today.** That means the tool, the vendor or the process they'd be moving from.
+
+- Make a short list of the usual answers for what this seller sells. The seller's own case studies often name what customers used before.
+- Search the company's name with the names on that list.
+- Look at their job posts. Posts for the team that does this work often name the tools.
+- Look for a vendor's customer page or story that names them, and for their own help or policy pages.
+
+Then:
+
+- **Can't find the size after trying all of those?** Leave the company off and take the next one. You can't say it's a fit if you don't know how big it is.
+- **Can't find how they handle it today?** Plenty of companies never say. Keep the company if the signals are strong, and let an email ask, since that's a fair question anyway. Don't guess, don't write as if you know, and don't report it as something missing.
+- **Found that they just signed with somebody, or already use the seller?** That's a stay away. Leave them off.
+
+**"Hold on" is only for something you found** that could make this a bad week, with its link, like a hiring freeze or a leader who just left. Never use it for something you couldn't find. Don't write "I couldn't find," "I couldn't tell" or "unknown" about size or tools. If you're about to, go look again or pick a different company.
+
+## Rank them
+
+- A stay away signal takes them off the list.
+- Signals from two different families beat one strong signal.
+- Fresh beats old.
+- Fit matters as much as timing.
+- Skip accounts already shown unless something new happened.
+
+## Find the person
+
+Name the person only if a page you opened, or a search result from the company itself, shows them in that role now. With no name, give the title and what to look for. Never guess an email from a pattern.
+
+**Contact tools cost credits, so save them for a yes.** If one is connected, like Apollo, ZoomInfo, Clay or Lusha:
+
+- Don't use it while you're finding, checking or ranking accounts.
+- Once they say yes to an account, look up that one person's work email. If you only had a title, use it to find the person first.
+- Before the first lookup, ask once: "I can look up emails with {tool}. It may use your credits. Okay?" Remember the answer.
+- One person per account, and one lookup each. Don't add anybody to a list, a sequence or a CRM.
+- If it has no email for them, say so and move on.

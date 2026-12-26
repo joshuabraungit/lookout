@@ -1,0 +1,12 @@
+{
+  "name": "joshbraun-lookout",
+  "description": "Lookout for Claude, by Josh Braun. Accounts with a reason to hear from you, and emails ready to edit.",
+  "owner": { "name": "Josh Braun" },
+  "plugins": [
+    {
+      "name": "lookout",
+      "source": "./claude-plugin",
+      "description": "Like finding $20 in last winter's coat. Paste in your website, see accounts with a reason to hear from you, and copy the emails you like into whatever you use for email."
+    }
+  ]
+}

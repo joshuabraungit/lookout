@@ -1,0 +1,31 @@
+# Your update button. Open the Actions tab, pick "Get the newest Lookout," and press "Run workflow."
+# It never runs on its own.
+name: Get the newest Lookout
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    if: github.repository != 'joshuabraungit/lookout'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/update.mjs
+      - name: Make sure it works before saving it
+        run: npm ci --ignore-scripts --no-audit --no-fund && npm test
+      - name: Save it
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "Lookout update"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Get the newest Lookout"
+          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"

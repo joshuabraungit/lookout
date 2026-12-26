@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup guide
+    url: https://github.com/joshuabraungit/lookout/blob/main/docs/SETUP.md#if-somethings-off
+    about: Common snags and how to fix them
+  - name: Report a security problem in private
+    url: https://github.com/joshuabraungit/lookout/security/advisories/new
+    about: Please don't post these in public

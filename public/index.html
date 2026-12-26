@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lookout setup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+:root{--paper:#F7F1E8;--ink:#2D2C2B;--soft:#5F5A55;--line:#E8DFD3;--gold:#F6B04E;--green:#56735A;--serif:Newsreader,Georgia,serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans)}
+[hidden]{display:none!important}main{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}header b{font:500 26px var(--serif)}
+h1{font:400 clamp(34px,8vw,46px)/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}h2{font:400 28px/1.15 var(--serif);margin:0 0 6px}h3{font:500 15px var(--sans);margin:22px 0 8px}
+p{margin:0 0 14px}.soft{color:var(--soft)}section{border-top:1px solid var(--line);padding:34px 0}
+label{display:block;font-weight:500;font-size:14px;margin:0 0 14px}input,textarea,select{display:block;width:100%;margin-top:6px;font:400 16px/1.5 var(--sans);color:var(--ink);background:#fff;border:1px solid #B9AEA0;border-radius:8px;padding:11px 13px}textarea{min-height:92px;resize:vertical}
+button{font:500 15px var(--sans);color:var(--ink);background:var(--gold);border:0;border-radius:23px;min-height:46px;padding:0 24px;cursor:pointer}button.quiet{background:none;border:1px solid #B9AEA0}button.small{min-height:38px;padding:0 16px;font-size:14px}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}a{color:var(--ink)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain li{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}ul.plain li>span{min-width:0;overflow-wrap:anywhere}
+.dot{display:inline-block;width:10px;height:10px;border-radius:5px;border:2px solid #9A8F82;margin-right:10px}.dot.on{background:var(--green);border-color:var(--green)}
+.say{background:#E4EADF;border-radius:8px;padding:12px 16px;margin:14px 0 0;white-space:pre-wrap}.say.bad{background:#FBE3D6}
+details summary{cursor:pointer;font-weight:500;padding:8px 0;min-height:40px}code{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere;margin:6px 0 10px}
+.sig{display:grid;grid-template-columns:28px 1fr 76px;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}.sig input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;padding:0;accent-color:var(--green)}.sig select{margin:0;padding:7px 8px;font-size:14px}.sig p{margin:2px 0 0;font-size:14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Lookout</b><button class="quiet small" id="out" hidden>Sign out</button></header>
+<div id="login" hidden>
+  <h1>Check your pockets.</h1><p class="soft">Sign in with the setup password you picked in Vercel.</p>
+  <form id="loginform"><label>Setup password<input type="password" name="password" autocomplete="current-password" required></label><button>Open setup</button><div class="say bad" role="alert" hidden></div></form>
+</div>
+<div id="app" hidden></div>
+<noscript>This page needs JavaScript turned on.</noscript>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+// Builds page pieces. Text always goes in as text, never as code, so nothing found on the web can run here.
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (k === 'class') n.className = v; else if (k in n && k !== 'list') n[k] = v; else n.setAttribute(k, v);
+  }
+  n.append(...kids.flat().filter((x) => x != null && x !== false)); return n;
+};
+const FAMILY = { people: 'People changes', hiring: 'Hiring', money: 'Money and growth', systems: 'Systems and process', business: 'Business moves' };
+const FIELDS = { company: 'Company', sells: 'What you sell', buyers: 'Who buys it', problem: 'The problem it solves', old_way: 'How buyers get it done today', job_to_be_done: 'The job to be done', ideal_customer: 'Good-fit customers', moments: 'What changes one day and creates the need', titles_to_reach: 'People to reach', titles_to_skip: 'People to skip', past_wins: 'Past wins', proof: "Proof you're allowed to use" };
+let S;
+
+async function send(url, body) {
+  const res = await fetch(url, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const data = await res.json().catch(() => ({ error: 'That took too long. Give it another try.' }));
+  if (res.status === 401 && url.startsWith('/api/app')) { show(false); throw new Error('Please sign in.'); }
+  if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+  return data;
+}
+function show(inside) { $('#login').hidden = inside; $('#app').hidden = !inside; $('#out').hidden = !inside; }
+
+// A button or form that does one thing, then says what happened right underneath.
+async function doIt(box, button, body, { reload = true } = {}) {
+  const old = button.textContent; button.disabled = true; button.textContent = 'One second...';
+  let note;
+  try { note = [(await send('/api/app', body)).message, '']; } catch (e) { note = [e.message, ' bad']; }
+  button.disabled = false; button.textContent = old;
+  if (reload && !note[1]) await load(box.id, note[0]);
+  else say(box, ...note);
+}
+function say(box, text, bad = '') { $('.say', box)?.remove(); if (text) box.append(el('div', { class: 'say' + bad, role: 'status' }, text)); }
+const act = (body, opts) => (e) => { e.preventDefault(); const b = e.submitter || e.currentTarget; doIt(b.closest('section'), b, typeof body === 'function' ? body(e) : body, opts); };
+const form = (...a) => el('form', ...a);
+const data = (e) => Object.fromEntries(new FormData(e.currentTarget));
+
+function connections() {
+  const c = S.connections;
+  const line = (on, name, why) => el('li', {}, el('span', {}, el('i', { class: 'dot' + (on ? ' on' : '') }), el('strong', {}, name), ' ', el('span', { class: 'soft' }, on ? 'connected' : why)));
+  return el('section', { id: 'conn' }, el('h2', {}, "What's plugged in"),
+    el('ul', { class: 'plain' },
+      line(!c.missing.length, 'The basics', `missing: ${c.missing.join(', ')}`),
+      line(c.replies, 'Replies', 'step 6 of the guide. Until then, use the box below to teach it'),
+      line(c.people, c.people ? `People (${c.people})` : 'People', 'step 7. Until then, you get the role and what to look for'),
+      line(c.slack, 'Slack', 'optional'), line(c.hubspot, 'HubSpot', 'optional'), line(c.salesforce, 'Salesforce', 'optional'), line(c.webhook, 'Webhook', 'optional')));
+}
+function website() {
+  const L = S.learning, busy = L && !L.error;
+  return el('section', { id: 'site' }, el('h2', {}, '1. Paste your website'), el('p', { class: 'soft' }, 'Lookout reads it and takes its best guess at who you sell to and what to watch for.'),
+    form({ onsubmit: act((e) => ({ action: 'set_website', url: data(e).url })) }, el('label', {}, 'Your website', el('input', { name: 'url', value: S.website || '', placeholder: 'yourcompany.com', required: true, autocapitalize: 'none', inputMode: 'url' })),
+      S.profile ? el('p', { class: 'soft' }, 'Reading it again starts the profile and signals over. Your rules stay.') : null, el('button', { disabled: busy }, busy ? 'Reading it now...' : S.profile ? 'Read it again' : 'Read my website')),
+    L?.error ? el('div', { class: 'say bad' }, `That didn't work: ${L.error}`) : null);
+}
+function guess() {
+  if (!S.profile) return null;
+  const input = (k) => { const v = S.profile[k]; const t = Array.isArray(v) ? v.join('\n') : v || ''; return el('label', {}, FIELDS[k] + (Array.isArray(v) ? ' (one per line)' : ''), k === 'company' ? el('input', { name: k, value: t }) : el('textarea', { name: k, rows: Math.min(8, Math.max(2, t.split('\n').length)) }, t)); };
+  return el('section', { id: 'guess' }, el('h2', {}, '2. Fix the guess'),
+    form({ onsubmit: act((e) => ({ action: 'tell', text: data(e).text })) }, el('label', {}, 'Tell it in plain words, like a note to a new teammate', el('textarea', { name: 'text', required: true, placeholder: "We don't sell to companies under 50 people. Skip healthcare. A new CHRO beats a funding round." })), el('button', {}, 'Tell Lookout')),
+    el('details', {}, el('summary', {}, 'Who it thinks you sell to'), form({ onsubmit: act((e) => ({ action: 'save_profile', profile: data(e) })) }, Object.keys(FIELDS).map(input), el('div', { class: 'row' }, el('button', { class: 'small' }, 'Save changes'), el('a', { href: '/api/app?download=profile' }, 'Download as a text file')))),
+    el('details', {}, el('summary', {}, `The ${S.signals.filter((s) => s.active).length} signals it's watching`), Object.entries(FAMILY).map(([k, name]) => [el('h3', {}, name), S.signals.filter((s) => s.family === k).map((s) => {
+      const box = el('input', { type: 'checkbox', checked: s.active, 'aria-label': `Watch for ${s.name}` });
+      const w = el('select', { 'aria-label': `How much ${s.name} matters` }, [1, 2, 3, 4, 5].map((n) => el('option', { value: n, selected: n === s.weight }, `${n} of 5`)));
+      const save = () => send('/api/app', { action: 'signal', id: s.id, active: box.checked, weight: w.value }).catch((e) => say($('#guess'), e.message, ' bad'));
+      box.onchange = w.onchange = save;
+      return el('div', { class: 'sig' }, box, el('div', {}, el('strong', {}, s.name), el('p', { class: 'soft' }, s.look_for)), w);
+    })])));
+}
+function upload() {
+  const a = S.accounts;
+  return el('section', { id: 'up' }, el('h2', {}, '3. Upload accounts (optional)'), el('p', { class: 'soft' }, `A CSV with two columns, company and domain. Owner, industry and notes help if you have them. Up to ${a.cap} per rep. They stay in your own database.`),
+    el('p', {}, `Watching ${a.uploaded} of yours and ${a.found} it found. It checks up to ${a.per_day} a day, longest wait first.`),
+    form({ onsubmit: async (e) => { e.preventDefault(); const f = e.currentTarget, b = e.submitter; const file = f.file.files[0]; if (!file) return; if (file.size > 4e6) return say($('#up'), 'That file is over 4 MB. Split it in two.', ' bad'); doIt($('#up'), b, { action: 'upload', csv: await file.text(), rep_id: f.rep_id.value }); } },
+      el('label', {}, 'Your CSV file', el('input', { type: 'file', name: 'file', accept: '.csv,text/csv', required: true })),
+      el('label', {}, 'Whose accounts are they, if the file has no owner column?', el('select', { name: 'rep_id' }, el('option', { value: '' }, 'Anyone on the team'), S.reps.map((r) => el('option', { value: r.id }, r.name)))), el('button', {}, 'Upload')));
+}
+function reps() {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const zones = Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : [zone];
+  if (!zones.includes(zone)) zones.unshift(zone);
+  return el('section', { id: 'reps' }, el('h2', {}, '4. Who gets the Monday note?'),
+    S.reps.length ? el('ul', { class: 'plain' }, S.reps.map((r) => el('li', {}, el('span', {}, el('strong', {}, r.name), ' ', el('span', { class: 'soft' }, `${r.email}, ${r.timezone.replace(/_/g, ' ')}`)), el('div', { class: 'row' }, el('button', { class: 'quiet small', onclick: act({ action: 'test_email', id: r.id }, { reload: false }) }, 'Send a test'), el('button', { class: 'quiet small', onclick: act({ action: 'remove_rep', id: r.id }) }, 'Remove'))))) : null,
+    form({ onsubmit: act((e) => ({ action: 'add_rep', ...data(e) })) }, el('div', { class: 'two' },
+      el('label', {}, 'Name', el('input', { name: 'name', required: true })), el('label', {}, 'Work email', el('input', { name: 'email', type: 'email', required: true })),
+      el('label', {}, 'Time zone', el('select', { name: 'timezone' }, zones.map((z) => el('option', { value: z, selected: z === zone }, z.replace(/_/g, ' '))))), el('label', {}, 'How they sign their emails', el('input', { name: 'sign_off', placeholder: 'Sam' }))), el('button', {}, 'Add')));
+}
+function playbook() {
+  return el('section', { id: 'rules' }, el('h2', {}, 'Your playbook'), el('p', { class: 'soft' }, 'It reads these rules on every run. Add one by telling it something above, or by replying to a Monday note.'),
+    S.suggested.map((r) => el('div', { class: 'say', style: 'margin:0 0 12px' }, el('p', {}, `I noticed a pattern. Want this as a rule? ${r.text}`), el('div', { class: 'row' }, el('button', { class: 'small', onclick: act({ action: 'rule', id: r.id, status: 'active' }) }, 'Yes, save it'), el('button', { class: 'quiet small', onclick: act({ action: 'rule', id: r.id, status: 'removed' }) }, 'No thanks')))),
+    S.rules.length ? el('ul', { class: 'plain' }, S.rules.map((r) => el('li', {}, el('span', {}, `${r.id}. ${r.text}`), el('button', { class: 'quiet small', 'aria-label': `Remove rule ${r.id}`, onclick: act({ action: 'rule', id: r.id, status: 'removed' }) }, 'Remove')))) : el('p', {}, 'No rules yet.'),
+    form({ onsubmit: act((e) => ({ action: 'starter', id: data(e).id })) }, el('label', {}, 'Start from a playbook close to yours', el('select', { name: 'id' }, S.starters.map((s) => el('option', { value: s.id }, s.title)))), el('button', { class: 'quiet small' }, 'Add these rules')),
+    form({ style: 'margin-top:22px', onsubmit: act((e) => ({ action: 'style', style: data(e).style })) }, el('label', {}, 'Email style', el('select', { name: 'style' }, el('option', { value: 'shapes', selected: S.email_style !== 'short' }, 'Three or four emails, each with its own problem and template'), el('option', { value: 'short', selected: S.email_style === 'short' }, 'Short: the why now, one question, either way'))), el('button', { class: 'quiet small' }, 'Save style')));
+}
+function week() {
+  const u = S.usage.reduce((a, d) => ({ i: a.i + d.input_tokens, o: a.o + d.output_tokens, s: a.s + d.searches }), { i: 0, o: 0, s: 0 });
+  return el('section', { id: 'week' }, el('h2', {}, 'This week'), el('p', { class: 'soft' }, 'It checks every day and writes on Mondays, all on its own. These are for when you want to see it work sooner.'),
+    el('div', { class: 'row' }, el('button', { onclick: act({ action: 'run_now' }) }, 'Check the pockets now'), el('button', { class: 'quiet', onclick: act({ action: 'send_now' }) }, "Send me what you've got")),
+    el('p', { style: 'margin-top:16px' }, S.jobs.waiting ? `${S.jobs.waiting} thing${S.jobs.waiting > 1 ? 's' : ''} on its to-do list right now.` : 'Nothing running right now.'),
+    S.notes.length ? el('ul', { class: 'plain' }, S.notes.map((n) => el('li', {}, el('span', {}, `${n.kind === 'alert' ? 'Alert' : 'Note'} for ${n.rep.name}, ${new Date(n.send_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`), n.link ? el('a', { href: n.link, target: '_blank', rel: 'noopener' }, 'Open') : el('span', { class: 'soft' }, n.status === 'building' ? 'writing it' : "didn't go out")))) : null,
+    S.jobs.failed.length ? el('details', {}, el('summary', {}, `${S.jobs.failed.length} thing${S.jobs.failed.length > 1 ? 's' : ''} didn't work lately`), S.jobs.failed.map((j) => el('p', { class: 'soft' }, `${j.kind}: ${j.error}`))) : null,
+    el('p', { class: 'soft' }, `Last 30 days: ${u.s.toLocaleString()} web searches, ${(u.i / 1e6).toFixed(1)}M tokens read, ${(u.o / 1e6).toFixed(2)}M written. Your AI account shows the exact cost.`));
+}
+function links() {
+  const l = S.links;
+  return el('section', { id: 'links' }, el('h2', {}, 'Plug it into other things'), el('details', {}, el('summary', {}, 'Show my private links and keys'), el('p', { class: 'soft' }, 'Treat these like passwords.'),
+    el('h3', {}, 'Ask it from Claude'), el('p', {}, 'In Claude, add a custom connector and paste this address.'), el('code', {}, l.mcp),
+    el('h3', {}, 'Replies'), el('p', {}, 'The address for the Resend webhook in step 6.'), el('code', {}, l.inbound),
+    el('h3', {}, 'API'), el('code', {}, l.api), el('code', {}, `Authorization: Bearer ${l.api_key}`),
+    el('h3', {}, 'Webhook signing key'), el('code', {}, l.webhook_key)));
+}
+// Asks GitHub for the newest version number. Nothing about you is sent.
+const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+async function checkForUpdate() {
+  try {
+    const latest = (await (await fetch('https://raw.githubusercontent.com/joshuabraungit/lookout/main/package.json', { referrerPolicy: 'no-referrer' })).json()).version;
+    if (!newer(latest, S.version) || $('#update')) return;
+    $('#conn').before(el('div', { class: 'say', id: 'update', style: 'margin-bottom:28px' }, `Version ${latest} is out. You have ${S.version}. `, el('a', { href: 'https://github.com/joshuabraungit/lookout/blob/main/docs/SETUP.md#getting-updates', target: '_blank', rel: 'noopener' }, 'How to get it')));
+  } catch { /* no big deal */ }
+}
+let timer;
+async function load(boxId, message) {
+  S = await send('/api/app'); show(true);
+  const openOnes = [...document.querySelectorAll('#app details[open] summary')].map((s) => s.textContent.replace(/\d+/g, ''));
+  $('#app').replaceChildren(el('h1', {}, S.profile ? `Set up for ${S.profile.company}.` : "Let's check your pockets."), el('p', { class: 'soft' }, 'Four short steps. After that, the Monday note is the product and you can forget this page exists.'), ...[connections(), website(), guess(), upload(), reps(), playbook(), week(), links()].filter(Boolean));
+  document.querySelectorAll('#app details').forEach((d) => { if (openOnes.includes($('summary', d).textContent.replace(/\d+/g, ''))) d.open = true; });
+  checkForUpdate();
+  if (boxId && message) say(document.getElementById(boxId), message);
+  clearTimeout(timer);
+  // Check back while it reads the website, unless someone is in the middle of typing.
+  if (S.learning && !S.learning.error) timer = setTimeout(function again() { if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) timer = setTimeout(again, 8000); else load(); }, 8000);
+}
+$('#loginform').onsubmit = async (e) => { e.preventDefault(); const f = e.currentTarget, m = $('.say', f); try { await send('/api/login', { password: f.password.value }); f.reset(); m.hidden = true; await load(); } catch (err) { m.textContent = err.message; m.hidden = false; } };
+$('#out').onclick = async () => { await send('/api/login', { sign_out: true }); location.reload(); };
+load().catch((e) => { if (e.message !== 'Please sign in.') { show(false); const m = $('#loginform .say'); m.textContent = e.message; m.hidden = false; } });
+</script>
+</body>
+</html>
