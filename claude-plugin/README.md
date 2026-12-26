@@ -6,10 +6,11 @@ Type in your website. Lookout finds accounts with a reason to hear from you this
 
 **Try:** "Lookout, my website is yourcompany.com. Find me new accounts every Monday."
 
-- It never sends anything to a prospect. You copy the email and send it yourself. If you ask, it can email the Monday note to you.
+- Nothing goes out until you say so. Copy the emails and send them yourself, or connect Gmail or Outlook and okay each one in Claude. You can change any of them first.
+- If you ask, it can email the Monday note to you.
 - It keeps your rules and the accounts it's shown you in one private page in your own Claude account.
-- It works with any email: Gmail, Outlook, anything. There's nothing to connect.
-- It can't see your inbox, so if somebody writes back, skip the rest of their emails.
+- It works with any email: Gmail, Outlook, anything. You don't have to connect anything.
+- If you connect your email, it looks for a reply before each one and stops if there is one. If you don't, skip the rest when somebody writes back.
 - For the Monday run, you need a paid Claude plan. It uses some of your plan each week.
 
 Made by [Josh Braun](https://joshbraun.com). The version for teams is [here](https://github.com/joshuabraungit/lookout).

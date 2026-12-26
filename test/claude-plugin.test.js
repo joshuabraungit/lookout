@@ -33,8 +33,15 @@ test('the plugin and its listing agree, and every file it points to is there', (
   for (const [, f] of skill.matchAll(/\]\((references\/[^)]+)\)/g)) assert.ok(read(`claude-plugin/skills/lookout/${f}`).length > 500);
 });
 
-test('it never sends to a prospect', () => {
-  assert.match(skill, /Never send anything to a prospect/);
+test('nothing goes to a prospect without a yes to that exact email', () => {
+  const sending = read('claude-plugin/skills/lookout/references/sending.md').split('\n').slice(1).join('\n').trim();
+  const paste = read('claude-skill/lookout/SKILL.md');
+  assert.equal(sending, paste.split('## Step 9. Send from their own email, if they ask')[1].trim());
+  for (const s of [skill, paste]) {
+    assert.match(s, /Nothing goes to a prospect without a yes to that exact email/);
+    assert.match(s, /A scheduled run never sends anything to a prospect/);
+  }
+  for (const rule of [/One yes, one email/, /off until they ask/, /never the later ones/, /wait for a new yes/, /No answer means no/, /Look for a reply/, /Look in Sent/, /Never guess one/]) assert.match(sending, rule);
 });
 
 test('it goes straight to the accounts, with nothing to answer first', () => {
@@ -56,8 +63,8 @@ test('it does the homework instead of handing it back', () => {
   }
 });
 
-test('the only email it can send is the Monday note, to the seller', () => {
-  assert.match(skill, /The only thing you may ever send is the Monday note, to the seller's own address/);
+test('the only email a scheduled run can send is the Monday note, to the seller', () => {
+  assert.match(skill, /The only thing it may send is the Monday note, to the seller's own address/);
 });
 
 test('both Claude versions link to LinkedIn the same way, and never open it', () => {
