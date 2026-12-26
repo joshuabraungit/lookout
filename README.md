@@ -18,7 +18,9 @@ That's it. You get the company, why now, who to reach and the emails, all in one
 
 **New to this?** The [step-by-step tutorial](https://joshbraun.com/lookout/start/) has a picture for every step.
 
-It works with Gmail, Outlook or anything else, and there's nothing to connect. The Monday run needs a paid Claude plan, and uses some of it.
+**Got Apollo, ZoomInfo, Clay or Lusha?** [Connect it](https://joshbraun.com/lookout/start/#data) before you run it. Lookout finds the companies, the people and their LinkedIn. Your data provider adds each person's work email. It asks before it uses your credits. No data provider? Skip it. Everything else works the same.
+
+The emails work with Gmail, Outlook or anything else, and there's nothing to connect for that. The Monday run needs a paid Claude plan, and uses some of it.
 
 **Can't add plugins?** Copy [this file](claude-skill/lookout/SKILL.md) into a Claude chat with web search on, and add your website. You get the accounts and the emails, ready to copy.
 
