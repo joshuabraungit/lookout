@@ -162,7 +162,7 @@ Each run starts from zero, so put all of this in the task's instructions: use th
 
 If they ask for it by email, or say yes when you offer it with the schedule:
 
-1. You need a connected mail tool that can send, like Gmail. If there isn't one, tell them to open Customize, then Connectors, connect Gmail, and ask again.
+1. You need a connected mail tool that can send, like Gmail. If there isn't one, tell them to open Plugins (some accounts call it Customize), search for Gmail, connect it, and ask again.
 2. Confirm the address once. It has to be their own. Never send it to a list, a teammate or anyone at a company in the note.
 3. Put the address and "email the note to this address only" in the Monday task's instructions, and tell them in one line that it's set.
 

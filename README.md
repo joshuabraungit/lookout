@@ -10,7 +10,7 @@ It's free and open source, for good. No trial and no paid version. You run it in
 
 No keys, no hosting. It runs in your own Claude account.
 
-1. Open [Customize, then Plugins](https://claude.ai/customize/plugins) in Claude. Click **Add**, then **Add marketplace**.
+1. Open [Plugins](https://claude.ai/plugins) in Claude. (If yours says Customize, click that, then Plugins.) Click **Add**, then **Add marketplace**.
 2. Paste `joshuabraungit/lookout`. Then open **Lookout** in the list and add it.
 3. Start a new chat and say, "Lookout, my website is yourcompany.com."
 
