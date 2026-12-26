@@ -1,6 +1,6 @@
 {
   "name": "lookout",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "description": "Free, open-source account signals: who to reach out to this week, why now, the right people, and three or four emails.",
   "license": "MIT",
   "type": "module",

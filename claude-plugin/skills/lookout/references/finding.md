@@ -64,7 +64,7 @@ If they tell you anything about recent customers on their own, use it:
 
 If they ask what you're watching for, tell them in plain words, and change whatever they want changed.
 
-## Check the pockets
+## Look for the signs
 
 Use about 10 searches the first time, so they see something soon, and about 15 after that. Search for the events, not for "companies that need X." Earnings calls and press releases usually carry the best detail and a clear date. If they gave you accounts to watch, check those first.
 

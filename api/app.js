@@ -112,7 +112,7 @@ const actions = {
     if (!(await getSetting('profile'))) throw say('Paste your website first.');
     await planDay(new Date(), { again: `:${Math.floor(Date.now() / 600_000)}` });
     start();
-    return { message: 'Checking the pockets now. This can take up to an hour.' };
+    return { message: 'Looking for signs now. This can take up to an hour.' };
   },
   async send_now() {
     const reps = await q(db().from('reps').select('id').eq('active', true));

@@ -1,6 +1,6 @@
 # Lookout for Claude
 
-Like finding $50 in your jeans.
+Know who to reach out to this week, and why.
 
 Type in your website. Lookout finds accounts with a reason to hear from you this week and gives you the company, why now, who to reach and the emails. Then it checks every Monday for new ones. Copy the emails you like into whatever you use for email. You hit send.
 

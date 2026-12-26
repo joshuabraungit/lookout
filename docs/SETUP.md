@@ -78,7 +78,7 @@ Sign in with your `SETUP_PASSWORD`, then go down the page:
 
 **You're set.** Lookout checks every day, and your first note shows up next Monday at 7 a.m. your time.
 
-Want to see it now? Press **Check the pockets now**, give it up to an hour, then press **Send me what you've got**.
+Want to see it now? Press **Look for signs now**, give it up to an hour, then press **Send me what you've got**.
 
 ---
 
@@ -197,7 +197,7 @@ Add any of these in Vercel to change them.
 | "Database:" and then an error | In Vercel, check that Supabase is connected to this project under **Storage**, then redeploy. If you set it up by hand, check that you used the *secret* key |
 | The test email never shows up | Look in spam. Check that your domain says Verified in Resend and matches `FROM_EMAIL` |
 | Replies don't do anything | Reply from the same address you're signed up with. Check that the Resend key has Full access |
-| The note says "Empty pockets" | Nothing fresh cleared the bar. If it happens a lot, turn up a few signals on the setup page or upload some accounts |
+| The note says "No signs this week" | Nothing fresh cleared the bar. If it happens a lot, turn up a few signals on the setup page or upload some accounts |
 | The site can't read itself, or nothing ever runs | In Vercel, open **Settings**, then **Deployment Protection**, and check that your main address isn't behind a login |
 
 Still stuck? [Open an issue](https://github.com/joshuabraungit/lookout/issues/new/choose) and say which step you're on. Leave out your keys.

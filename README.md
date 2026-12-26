@@ -1,6 +1,6 @@
 # Lookout
 
-**Like finding $50 in your jeans.**
+**Know who to reach out to this week, and why.**
 
 Lookout finds companies that might be in the market for what you sell. It looks for signals: a new leader, a merger, a team hiring fast. Something just changed, and it gives you a real reason to reach out. Then it finds the right people and writes the emails. You hit send.
 

@@ -29,7 +29,7 @@ details summary{cursor:pointer;font-weight:500;padding:8px 0;min-height:40px}cod
 <main>
 <header><b>Lookout</b><button class="quiet small" id="out" hidden>Sign out</button></header>
 <div id="login" hidden>
-  <h1>Check your pockets.</h1><p class="soft">Sign in with the setup password you picked in Vercel.</p>
+  <h1>Look for the signs.</h1><p class="soft">Sign in with the setup password you picked in Vercel.</p>
   <form id="loginform"><label>Setup password<input type="password" name="password" autocomplete="current-password" required></label><button>Open setup</button><div class="say bad" role="alert" hidden></div></form>
 </div>
 <div id="app" hidden></div>
@@ -132,7 +132,7 @@ function playbook() {
 function week() {
   const u = S.usage.reduce((a, d) => ({ i: a.i + d.input_tokens, o: a.o + d.output_tokens, s: a.s + d.searches }), { i: 0, o: 0, s: 0 });
   return el('section', { id: 'week' }, el('h2', {}, 'This week'), el('p', { class: 'soft' }, 'It checks every day and writes on Mondays, all on its own. These are for when you want to see it work sooner.'),
-    el('div', { class: 'row' }, el('button', { onclick: act({ action: 'run_now' }) }, 'Check the pockets now'), el('button', { class: 'quiet', onclick: act({ action: 'send_now' }) }, "Send me what you've got")),
+    el('div', { class: 'row' }, el('button', { onclick: act({ action: 'run_now' }) }, 'Look for signs now'), el('button', { class: 'quiet', onclick: act({ action: 'send_now' }) }, "Send me what you've got")),
     el('p', { style: 'margin-top:16px' }, S.jobs.waiting ? `${S.jobs.waiting} thing${S.jobs.waiting > 1 ? 's' : ''} on its to-do list right now.` : 'Nothing running right now.'),
     S.notes.length ? el('ul', { class: 'plain' }, S.notes.map((n) => el('li', {}, el('span', {}, `${n.kind === 'alert' ? 'Alert' : 'Note'} for ${n.rep.name}, ${new Date(n.send_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`), n.link ? el('a', { href: n.link, target: '_blank', rel: 'noopener' }, 'Open') : el('span', { class: 'soft' }, n.status === 'building' ? 'writing it' : "didn't go out")))) : null,
     S.jobs.failed.length ? el('details', {}, el('summary', {}, `${S.jobs.failed.length} thing${S.jobs.failed.length > 1 ? 's' : ''} didn't work lately`), S.jobs.failed.map((j) => el('p', { class: 'soft' }, `${j.kind}: ${j.error}`))) : null,
@@ -159,7 +159,7 @@ let timer;
 async function load(boxId, message) {
   S = await send('/api/app'); show(true);
   const openOnes = [...document.querySelectorAll('#app details[open] summary')].map((s) => s.textContent.replace(/\d+/g, ''));
-  $('#app').replaceChildren(el('h1', {}, S.profile ? `Set up for ${S.profile.company}.` : "Let's check your pockets."), el('p', { class: 'soft' }, 'Four short steps. After that, the Monday note is the product and you can forget this page exists.'), ...[connections(), website(), guess(), upload(), reps(), playbook(), week(), links()].filter(Boolean));
+  $('#app').replaceChildren(el('h1', {}, S.profile ? `Set up for ${S.profile.company}.` : "Let's look for the signs."), el('p', { class: 'soft' }, 'Four short steps. After that, the Monday note is the product and you can forget this page exists.'), ...[connections(), website(), guess(), upload(), reps(), playbook(), week(), links()].filter(Boolean));
   document.querySelectorAll('#app details').forEach((d) => { if (openOnes.includes($('summary', d).textContent.replace(/\d+/g, ''))) d.open = true; });
   checkForUpdate();
   if (boxId && message) say(document.getElementById(boxId), message);

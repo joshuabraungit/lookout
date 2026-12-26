@@ -17,7 +17,7 @@ test('both Claude versions have the same email rules, and the same words to leav
 });
 
 test('both Claude versions pick and check signals the same way', () => {
-  const part = (s) => s.slice(s.indexOf('A signal is a question you can answer yes or no'), s.search(/## (Step 3\. )?Check the pockets/)).trim();
+  const part = (s) => s.slice(s.indexOf('A signal is a question you can answer yes or no'), s.search(/## (Step 3\. )?Look for the signs/)).trim();
   const jobs = (s) => s.slice(s.indexOf('### Checking for jobs'), s.search(/## (Step 4\. )?Rank them/)).trim();
   const a = read('claude-plugin/skills/lookout/references/finding.md'), b = read('claude-skill/lookout/SKILL.md');
   assert.ok(part(a).length > 1500 && jobs(a).length > 800);
