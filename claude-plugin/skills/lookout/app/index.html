@@ -341,9 +341,9 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 >
 > Saw Harborline brought in 1,800 people.
 >
-> Not sure if you're seeing this: HR usually answers plan questions one at a time. People appreciate it.
+> No idea if this is a thing for you. HR usually answers plan questions one at a time. People appreciate it.
 >
-> With people in six offices, how are you making sure each one gets an answer before it's time to pick a plan?
+> With people in six offices, how are you making sure each one gets an answer before they pick a plan?
 >
 > Northfield's three-person HR team brought in an online tool, and questions dropped by half, without writing another guide.
 >
@@ -353,7 +353,7 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 
 **Why it works:** It gives them credit for how they do it today, then asks about the one part they may not have pictured yet. They see somebody like them on the other side of it. There's no joke, so nothing gets in the way.
 
-**Take this:** in this order. What changed, in one line. "Not sure if you're seeing this," how people usually handle it, and a few words of credit. One poke the bear question, "how are you making sure..." or "how are you keeping...", pointed at the spot where that gets hard. A real customer who was in a similar spot, what they brought in and what's different now, with the likely no answered with "no" or "without." "Open to hearing how?" Then "Either way," and one warm, plain line about what they've got going on. No joke anywhere. Every word about the customer has to be true. If no customer had the same problem, use a different email. Leave out the seller's name and the product's name.
+**Take this:** in this order. What changed, in one line. "No idea if this is a thing for you," how people usually handle it, and a few words of credit. One poke the bear question, "how are you making sure..." or "how are you keeping...", pointed at the spot where that gets hard. A real customer who was in a similar spot, what they brought in and what's different now, with the likely no answered with "no" or "without." "Open to hearing how?" Then "Either way," and one warm, plain line about what they've got going on. No joke anywhere. Every word about the customer has to be true. If no customer had the same problem, use a different email. Leave out the seller's name and the product's name.
 
 #### 13. The Quick Note
 
@@ -1000,7 +1000,7 @@ async function writeOne(c, who, pick, rest, on, n) {
   const order = peer ? `
 This email keeps this exact order, with a blank line between each:
 1. What changed, in one short line that starts with "Saw."
-2. Starts with "Not sure if you're seeing this:" then how people in this job usually handle it, and a few words of credit, like "People appreciate it."
+2. Starts with "No idea if this is a thing for you." then how people in this job usually handle it, and a few words of credit, like "People appreciate it."
 3. One question with "how are you making sure" or "how are you keeping" in it, pointed at the spot where that gets hard because of what changed. It never hints that they're doing it wrong.
 4. ${twin ? `The customer: ${twin.customer}. Say who they are in a word or two if it helps, what they brought in, in plain words, and what's different now, with their worry answered by "no" or "without." Only what their story says, and only what the number counts. Don't name the product.` : `No customer fits, so never mention or hint at one. In one plain line, say what the seller's thing is and what people can do with it, with their worry answered by "no" or "without." Start it with "We make" or something as plain. Don't promise it will help them.`}
 5. Exactly: ${twin ? 'Open to hearing how?' : 'Open to seeing how?'}
@@ -1043,7 +1043,7 @@ ${rules}
 {"subject":"","body":""}`;
   const typing = (t) => { const part = (k) => { const x = t.match(new RegExp(`"${k}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)`)); return x ? unsaid(x[1]) : ''; }; on('Writing it', { subject: part('subject'), body: flat(part('body'), 1200) }); };
   const read = (x) => ({ problem: pick.problem, style: pick.style, subject: str(x.subject, 80), body: OWN_END.includes(pick.style) ? flat(x.body, 1200) : endWith(c, n, flat(x.body, 1200)) }), allowed = `${facts} ${who.title}`;
-  const wrong = (e) => [...lint({ ...e, body: e.body.replace(/\b24(\/7| hours)\b/gi, 'all day'), kind: pick.style }, allowed), ...(/\b(but|love)\b/i.test(e.body) ? ['it uses "but" or "love"'] : []), ...(own && `${e.subject} ${e.body}`.toLowerCase().includes(own) ? ['it names the seller'] : []), ...(/\b(no|without|nobody)\b/i.test(e.body.replace(/no problem|no worries/gi, '')) ? [] : [`it never answers their no: "${pick.worry}" Add one short line with "no" or "without"`]), ...(peer && !/not sure if you/i.test(e.body) ? ['the second line has to start with "Not sure if you\'re seeing this:"'] : []), ...(peer && !/how are you (making sure|keeping|ensuring)/i.test(e.body) ? ['the question needs "how are you making sure" or "how are you keeping" in it'] : []), ...(peer && !/open to (hearing|seeing) how\?/i.test(e.body) ? ['it has to ask "Open to hearing how?"'] : []), ...(peer && !/either way,/i.test(e.body) ? ['the last line has to start with "Either way,"'] : []), ...(twin && !/unnamed/i.test(twin.customer) && !e.body.toLowerCase().includes(twin.customer.split(/[\s,]+/)[0].toLowerCase()) ? [`it never names ${twin.customer}`] : []), ...(/^(hi|hey|hello|dear)\b/i.test(e.body) ? ['it starts with a greeting'] : [])];
+  const wrong = (e) => [...lint({ ...e, body: e.body.replace(/\b24(\/7| hours)\b/gi, 'all day'), kind: pick.style }, allowed), ...(/\b(but|love)\b/i.test(e.body) ? ['it uses "but" or "love"'] : []), ...(own && `${e.subject} ${e.body}`.toLowerCase().includes(own) ? ['it names the seller'] : []), ...(/\b(no|without|nobody)\b/i.test(e.body.replace(/no idea|no problem|no worries/gi, '')) ? [] : [`it never answers their no: "${pick.worry}" Add one short line with "no" or "without"`]), ...(peer && !/no idea if this is a thing/i.test(e.body) ? ['the second line has to start with "No idea if this is a thing for you."'] : []), ...(peer && !/how are you (making sure|keeping|ensuring)/i.test(e.body) ? ['the question needs "how are you making sure" or "how are you keeping" in it'] : []), ...(peer && !/open to (hearing|seeing) how\?/i.test(e.body) ? ['it has to ask "Open to hearing how?"'] : []), ...(peer && !/either way,/i.test(e.body) ? ['the last line has to start with "Either way,"'] : []), ...(twin && !/unnamed/i.test(twin.customer) && !e.body.toLowerCase().includes(twin.customer.split(/[\s,]+/)[0].toLowerCase()) ? [`it never names ${twin.customer}`] : []), ...(/^(hi|hey|hello|dear)\b/i.test(e.body) ? ['it starts with a greeting'] : [])];
   const repair = async (e, bad) => read((await ask(`Here's a cold email to the ${who.title} at ${c.name}, in the style called ${pick.style}.\n${about}\n${lesson(pick.style)}\n${rules}\n\nThe email: ${JSON.stringify({ subject: e.subject, body: e.body })}\nFix this and keep the rest: ${bad.join('; ')}.\n\n{"subject":"","body":""}`, { modelTier: 'complex', rank: 0, start: () => on('Fixing a line') })).data);
   const clean = async (e) => { let bad = wrong(e); for (let n = 0; bad.length && n < 2; n++) { const e2 = await repair(e, bad), b2 = wrong(e2); if (b2.length <= bad.length) { e = e2; bad = b2; } } return bad.length ? null : e; };
   let e = await clean(read((await ask(base, { modelTier: 'complex', rank: 0, start: () => on('Writing it'), typing })).data)); if (!e) return null;

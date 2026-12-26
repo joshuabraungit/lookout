@@ -320,9 +320,9 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 >
 > Saw Harborline brought in 1,800 people.
 >
-> Not sure if you're seeing this: HR usually answers plan questions one at a time. People appreciate it.
+> No idea if this is a thing for you. HR usually answers plan questions one at a time. People appreciate it.
 >
-> With people in six offices, how are you making sure each one gets an answer before it's time to pick a plan?
+> With people in six offices, how are you making sure each one gets an answer before they pick a plan?
 >
 > Northfield's three-person HR team brought in an online tool, and questions dropped by half, without writing another guide.
 >
@@ -332,7 +332,7 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 
 **Why it works:** It gives them credit for how they do it today, then asks about the one part they may not have pictured yet. They see somebody like them on the other side of it. There's no joke, so nothing gets in the way.
 
-**Take this:** in this order. What changed, in one line. "Not sure if you're seeing this," how people usually handle it, and a few words of credit. One poke the bear question, "how are you making sure..." or "how are you keeping...", pointed at the spot where that gets hard. A real customer who was in a similar spot, what they brought in and what's different now, with the likely no answered with "no" or "without." "Open to hearing how?" Then "Either way," and one warm, plain line about what they've got going on. No joke anywhere. Every word about the customer has to be true. If no customer had the same problem, use a different email. Leave out the seller's name and the product's name.
+**Take this:** in this order. What changed, in one line. "No idea if this is a thing for you," how people usually handle it, and a few words of credit. One poke the bear question, "how are you making sure..." or "how are you keeping...", pointed at the spot where that gets hard. A real customer who was in a similar spot, what they brought in and what's different now, with the likely no answered with "no" or "without." "Open to hearing how?" Then "Either way," and one warm, plain line about what they've got going on. No joke anywhere. Every word about the customer has to be true. If no customer had the same problem, use a different email. Leave out the seller's name and the product's name.
 
 ### 13. The Quick Note
 
