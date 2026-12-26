@@ -6,7 +6,7 @@ This is optional and off until they ask for it. Without it, they copy the emails
 
 ### Turn it on
 
-1. **Check for a mail tool that can send.** Gmail works, and so does Outlook, through Microsoft 365. If neither is connected, send them here: joshbraun.com/lookout/start#send. On a company Outlook account, their IT person may need to turn on sending. If you can read mail and can't send it, say that's likely why.
+1. **Check for a mail tool that can send.** Gmail works, and so does Outlook, through Microsoft 365. If neither is connected, tell them to open Plugins in Claude, search for Gmail or Microsoft 365, and connect it. On a company Outlook account, their IT person may need to turn on sending. If you can read mail and can't send it, say that's likely why.
 2. **Confirm the address it sends from,** once.
 3. **Get each person's work email.** Use their contact tool if they've said that's okay. If not, ask them for the address. Never guess one, and never build one from a pattern.
 4. **Save it to the notebook:** sending is on, and which address it's from.
@@ -34,7 +34,7 @@ Then stop and wait. If two or three are due, number them and show each one in fu
 **If they want a change:**
 
 - They tell you what to change. Rewrite it, show the whole thing again, and wait for a new yes.
-- They write it themselves. Use their words exactly. If you see a typo, a name that's off, or it's over 80 words, say so once and let them choose. It's their email.
+- They write it themselves. Use their words exactly. If you see a typo, a name that's off, or it's over 85 words, say so once and let them choose. It's their email.
 
 If they keep making the same change, like cutting the P.S., offer to save it as a rule.
 

@@ -14,7 +14,7 @@ The app reads a seller's website and customer stories, works out the signals tha
 ```
 
 5. **Put in their website,** if they gave it to you, as below. That's all it needs.
-6. **Open it for them,** if you can, and tell them in one or two short lines: "Your app's ready. Type in your website and tap Find companies." If they have a computer, "Install as app" gives it its own window.
+6. **Open it for them,** if you can, and tell them in one or two short lines: "Your app's ready. Type in your website and tap Find companies." If they have a computer, "Install as app" gives it its own window. Then: "Want pictures? joshbraun.com/lookout/start."
 
 Never share it.
 
@@ -30,6 +30,7 @@ The app fills in everything else. Don't add companies, signals or emails to it y
 
 ### After that
 
+- **Stuck, lost, or asking how something works?** Answer in a line or two, then point them to the step-by-step guide, with a picture for every step: joshbraun.com/lookout/start. It has a "Stuck?" section at the bottom. Never tell them to email Josh.
 - **"How does it work?"** Tell them in plain words. It reads their site and customer stories. It shows up to six signals, and they can take any out. It finds companies and marks each one with one to three flames. Then "Draft the cold emails" picks the person who'd feel the news most, finds up to three separate problems, and writes one email for each. They copy the ones they like.
 - **"Update my Lookout app."** Get the file again and publish it as a new version of the same artifact, with the same declaration. Don't touch what's saved in it. If theirs is an older one that sends from Gmail, tell them in one line that the new one has them copy the emails, and wait for a yes before you change it.
 - **Offer Mondays,** once, after they've got the app: "Want me to check every Monday, for new companies and the accounts you watch?" If they say yes, set it up the way SKILL.md says. You find them, check them and show them in the chat. A scheduled run never sends anything to a prospect.

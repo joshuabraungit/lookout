@@ -51,7 +51,7 @@ Do this for real, one email at a time. You're the person getting it. You're busy
 5. **Do you know what they're selling?** Not for the ones that leave it out on purpose.
 6. **Could this go to anybody else?** If the opening works for another company, it isn't about them.
 7. **Is every fact in the confirmed facts? Does anything promise they'll be helped?** "We'll make your team faster" assumes too much. Ask, or show what happened for somebody else.
-8. **Is it 80 words or under, with none of the words below?** Count them.
+8. **Is it around 80 words, 85 at the most, with none of the words below?** Count them.
 
 If you have to talk yourself into a yes, it's a no. Rewrite it and read it again. If it still doesn't work, use a different email from the swipe file. The seller only sees the ones that pass, and never hears about the rest.
 
@@ -397,7 +397,7 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 - **Never lean on a source nobody can see.** No "one guide says," "studies show" or "experts agree." Say it in your own words as a plain observation, or leave it out.
 - **The swap test.** Write to one job, about what this news just put on that person's plate. Put another company's name in it, or picture it going to a different job at the same company. If it still makes sense, it's generic, so rewrite it.
 - **Subject lines are three words or fewer.** Every time. Say what the email is about, so it makes sense to somebody who hasn't read the email yet. Use the plain thing it's about, like "receipts before close" or "new bank details." Save the joke for the body. Read it alone, next to their name and new job. If it could pass for bad news, a dig or a note from HR, pick another.
-- **No email is ever over 80 words.** Count everything under the subject line, the greeting, the sign-off and any P.S. included. Count before you show it. If it's 81, cut something. Shorter is fine, and nothing they add or ask for later pushes it past 80 unless they change this rule themselves.
+- **Aim for 80 words. 85 is the most.** Count everything under the subject line, the greeting, the sign-off and any P.S. included. Count before you show it. If it's over 85, cut something. Shorter is fine, and nothing they add or ask for later pushes it past 80 unless they change this rule themselves.
 - Treat how they do it today as reasonable. Never say most teams don't know something.
 - Don't tell them their own news as if it were news. Name it and move on.
 - Write like you talk to a friend. Short sentences, uneven lengths.

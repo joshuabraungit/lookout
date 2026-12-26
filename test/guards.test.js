@@ -52,7 +52,7 @@ test("the email rules get checked, not just asked for", () => {
   assert.match(lint(1, b.replace('Dana - ', 'Dana - congrats, ')), /congrats/);
   assert.match(lint(1, b.replace('200 hours', '4,500 hours')), /4,500/);
   assert.match(lint(1, b.replace(' - ', ' \u2014 ')), /dash/);
-  assert.match(lint(1, b.replace('Same show', 'word '.repeat(40))), /needs to be 80/);
+  assert.match(lint(1, b.replace('Same show', 'word '.repeat(40))), /needs to be 85/);
   assert.match(lint(0, a.replace(/How are the[^?]*\?/, 'Big week.')), /right after the opening/);
   assert.match(lint(0, a.replace(/ If they've cracked.*destruct\./, '')), /easy way out/);
   assert.match(lint(0, a.replace(', no decoder ring required', '')), /objection/);
@@ -168,16 +168,16 @@ test('every starter playbook can be read', () => {
   for (const p of starterPlaybooks()) assert.ok(parsePlaybook(p.text).length >= 8, p.id);
 });
 
-test('no email is ever over 80 words', () => {
+test('no email is ever over 85 words', () => {
   const words = (n) => `Dana, saw the news. How are you handling it without help? ${'word '.repeat(n)}`.trim();
   const n = words(0).split(/\s+/).length;
   const over = (body) => lintEmails([{ kind: 'bit', bit: 'x', problem: 'x', subject: 'hello', body }], { style: 'shapes', facts }).join(' ');
-  assert.doesNotMatch(over(words(80 - n)), /80 or under/);
-  assert.match(over(words(81 - n)), /81 words and needs to be 80 or under/);
+  assert.doesNotMatch(over(words(85 - n)), /85 or under/);
+  assert.match(over(words(86 - n)), /86 words and needs to be 85 or under/);
   // Our own examples follow it too.
   for (const f of ['claude-plugin/skills/lookout/references/emails.md', 'claude-skill/lookout/SKILL.md', 'rules/email-rules.md']) {
     const text = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-    assert.match(text, /No email is ever over 80 words/);
+    assert.match(text, /85 is the most/);
     for (const [, body] of text.matchAll(/^> \*\*Subject:.*\n((?:>.*\n?)+)/gm)) assert.ok(body.replace(/^> ?/gm, '').trim().split(/\s+/).length <= 80, `${f}: ${body.slice(0, 60)}`);
   }
 });

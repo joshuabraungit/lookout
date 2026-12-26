@@ -178,4 +178,4 @@ Name a person only if a page you opened, a search result from the company itself
 - If it finds somebody better than the one you showed, say so and switch. Rewrite the emails if the new person has a different job.
 - If it has no email for them, say so in a few words and move on.
 
-**No contact tool connected?** The first time only, add one line under the list: "Want their work emails too? If you use Apollo, ZoomInfo, Clay or Lusha, here's how to connect it: joshbraun.com/lookout/start#data." Don't bring it up again unless they ask.
+**No contact tool connected?** The first time only, add one line under the list: "Want their work emails too? If you use Apollo, ZoomInfo, Clay or Lusha, open Plugins in Claude, search for it and connect it." Don't bring it up again unless they ask.

@@ -48,7 +48,7 @@ Copy and paste works with any email. If you'd like to skip it, connect yours and
 - **Say "what's due?"** to see the next ones. On a paid Claude plan, it can show you each weekday morning.
 - **It needs a work email.** Your data provider can find it, or you can type it in. It never guesses.
 
-The [tutorial](https://joshbraun.com/lookout/start/#send) has pictures. The rules it follows are in [sending.md](claude-plugin/skills/lookout/references/sending.md).
+The rules it follows are in [sending.md](claude-plugin/skills/lookout/references/sending.md).
 
 ## Run it for a team (about an hour)
 
@@ -99,7 +99,7 @@ It also posts to Slack, HubSpot, Salesforce or any webhook, has a small API, and
 
 ## Help and updates
 
-- **Stuck, or have an idea?** [Open an issue](https://github.com/joshuabraungit/lookout/issues/new/choose). Leave out your keys.
+- **Stuck?** The [step-by-step guide](https://joshbraun.com/lookout/start/) has a picture for every step, and a "Stuck?" section at the bottom.
 - **New version?** Your setup page tells you when there is one. [How to get it](docs/SETUP.md#getting-updates).
 - **Want to pitch in?** [Here's how](CONTRIBUTING.md).
 
