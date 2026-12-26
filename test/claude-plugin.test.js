@@ -36,7 +36,7 @@ test('the plugin and its listing agree, and every file it points to is there', (
 test('nothing goes to a prospect without a yes to that exact email', () => {
   const sending = read('claude-plugin/skills/lookout/references/sending.md').split('\n').slice(1).join('\n').trim();
   const paste = read('claude-skill/lookout/SKILL.md');
-  assert.equal(sending, paste.split('## Step 9. Send from their own email, if they ask')[1].trim());
+  assert.equal(sending, paste.split('## Step 9. Send from their own email, if they ask')[1].split('## Step 10.')[0].trim());
   for (const s of [skill, paste]) {
     assert.match(s, /Nothing goes to a prospect without a yes to that exact email/);
     assert.match(s, /A scheduled run never sends anything to a prospect/);

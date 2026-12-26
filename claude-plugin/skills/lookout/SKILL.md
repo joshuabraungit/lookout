@@ -33,6 +33,7 @@ Keep these in it:
 - **How their customers talk:** the shortcuts, workarounds and funny lines you found, each with its link, so you don't have to look again every week
 - **Emails that got a reply:** with names and companies taken out
 - **Waiting to go out:** only if they send from here. The person, their address, the email and the day it's due
+- **The app:** its link, if they have one
 - **Accounts shown:** name, date and the signal
 
 Save right after anything changes. Leave out phone numbers, anything private about a person, and email addresses, except for emails waiting to go out.
@@ -46,6 +47,7 @@ They type in a website, and the next thing they see is accounts. Don't ask anyth
 3. **Pick the signals,** the way [references/finding.md](references/finding.md) says, and start the notebook.
 4. **Find accounts,** as below. Stop at three.
 5. **Set up Mondays,** as below.
+6. **Offer the app,** once, in one line. [references/app.md](references/app.md) says how.
 
 ## Find accounts
 
@@ -107,6 +109,7 @@ If it can't be sent, don't try another way. Leave the note in Claude and say the
 
 - **"Check again"** or "who should I contact?" Find new accounts now.
 - **"Send these from my email"** or "what's due?" Read [references/sending.md](references/sending.md) and follow it.
+- **"Put these in an app"** or "update my Lookout app." Read [references/app.md](references/app.md) and follow it.
 - **A change,** like "make it funnier" or "different person." Redo it and show just that part.
 - **"This one got a reply"** or "save this email." Save it to their notebook under **Emails that got a reply**: which swipe file email it was, the problem, the job of the person it went to, the words with names and companies taken out, and why you think it worked. Look there first next time that problem comes up. Say it's saved in one line.
 - **An email of their own** that worked. Save it the same way.

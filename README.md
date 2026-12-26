@@ -39,6 +39,18 @@ Copy and paste works with any email. If you'd like to skip it, connect yours and
 
 The [tutorial](https://joshbraun.com/lookout/start/#send) has pictures. The rules it follows are in [sending.md](claude-plugin/skills/lookout/references/sending.md).
 
+## Put it in an app (optional)
+
+Once you've seen your first companies, say, "Put these in an app." Claude makes one in your own account. Nobody else can see it, and there's nothing to host.
+
+- **It opens on today's emails,** one at a time. Send it, change it or skip it.
+- **You start in practice mode.** Every email goes to you until you turn on real sending.
+- **You okay every email.** After you tap send, you get ten seconds to change your mind.
+- **It looks for a reply first.** If they wrote back, the rest of their emails stop.
+- **On a computer,** "Install as app" gives it its own window.
+
+It works with Gmail for now, and it uses your own Claude plan. To get the newest version later, say, "Update my Lookout app." Your companies stay.
+
 ## Run it for a team (about an hour)
 
 The team version checks every day, sends same-day alerts, works for several reps, and posts to Slack, HubSpot or Salesforce. It helps to have someone technical around.

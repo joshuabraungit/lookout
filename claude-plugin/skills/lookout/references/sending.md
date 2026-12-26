@@ -11,7 +11,7 @@ This is optional and off until they ask for it. Without it, they copy the emails
 3. **Get each person's work email.** Use their contact tool if they've said that's okay. If not, ask them for the address. Never guess one, and never build one from a pattern.
 4. **Save it to the notebook:** sending is on, and which address it's from.
 
-If a mail tool is already connected the first time you show accounts, you can offer once, in one line: "Want to send these from here? You'd okay each one first."
+If a mail tool is already connected the first time you show accounts, and you can't make the app, you can offer once, in one line: "Want to send these from here? You'd okay each one first."
 
 ### Show it, then wait
 
