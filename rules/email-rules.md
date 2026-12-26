@@ -88,7 +88,7 @@ Write it in this order:
 >
 > Hi Dana,
 >
-> Saw Harborline brought in 1,800 people last month.
+> Saw Harborline brought in 1,800 people.
 >
 > Not sure if you're seeing this: HR usually answers plan questions one person at a time. It's personal, and people appreciate it. It's also a bit like being the only two people in the office who know how the printer works.
 >
@@ -164,6 +164,9 @@ To check one, ask: could they answer it without feeling graded, would you want t
 - Don't tell them their own news as if it were news. Name it and move on.
 - Write like you talk to a friend. Short sentences, uneven lengths.
 - Every email could be the first one they read. It never mentions the last one.
+- **It has to be true on the day it goes out.** The emails are spread over about three weeks. Work out the date each one will likely be sent, and read it as if it's that day.
+  - Never write "yesterday," "tomorrow," or "this," "last" or "next" with week or month. Name the month or the date, or leave the timing out.
+  - If something is set for January 4 and the email goes out January 8, write it as already done. If it could go either way, use a fact that won't change.
 - Never apologize, never chase, never say it's the last email, never ask for time.
 - No jokes about layoffs, somebody's illness or money trouble. Keep it warm and plain there.
 - Use only facts from the confirmed list. Every number and name has to be in it.
