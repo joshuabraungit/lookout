@@ -38,7 +38,15 @@ Keep these in it:
 
 Save right after anything changes. Leave out phone numbers, anything private about a person, and email addresses, except for emails waiting to go out.
 
-## First time
+## Start here
+
+Lookout is an app. The first time somebody uses it, make the app right away, the way [references/app.md](references/app.md) says. It finds the companies, checks the facts and writes the emails in there, so don't search for anything first.
+
+- **Don't ask anything before you make it.** If they gave you their website, how they sign their emails, or who to skip, put those in. If they didn't, the app asks.
+- **They already have the app?** Give them its link. Don't make another one.
+- **Do it in the chat instead,** starting with "First time in the chat" below, when they ask for that, when they use Outlook and want to send from here, or when you can't make the app. If you can't make it, say so in one line, and go straight to finding accounts.
+
+## First time in the chat
 
 They type in a website, and the next thing they see is accounts. Don't ask anything in between.
 
@@ -47,7 +55,6 @@ They type in a website, and the next thing they see is accounts. Don't ask anyth
 3. **Pick the signals,** the way [references/finding.md](references/finding.md) says, and start the notebook.
 4. **Find accounts,** as below. Stop at three.
 5. **Set up Mondays,** as below.
-6. **Offer the app,** once, in one line. [references/app.md](references/app.md) says how.
 
 ## Find accounts
 

@@ -45,6 +45,7 @@ input,textarea{width:100%;font-size:16px;line-height:1.5;padding:11px 13px;borde
 
 .ev{margin-top:12px}.ev p{margin:0 0 3px}.ev b{font-weight:600}.might{margin-top:14px;border-left:3px solid var(--gold);padding:2px 0 2px 12px}.might p{margin:2px 0 0}
 .halt{border:2px solid var(--gold)}blockquote{margin:10px 0 14px;padding:2px 0 2px 12px;border-left:3px solid var(--line);overflow-wrap:anywhere}a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--ink);font:500 15px Inter,sans-serif;text-decoration:none}.tiny{min-height:32px!important;font-size:14px;padding:0 4px!important}
+.facts{border-top:1px solid var(--line);padding:12px 0 6px;margin-bottom:6px}.facts p{margin:0 0 6px}.busy{display:flex;align-items:center;gap:10px}
 .work{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0 18px;font-size:15px}.whead{display:flex;justify-content:space-between;gap:12px}#clock{font-variant-numeric:tabular-nums;color:var(--soft)}
 .bar{height:6px;border-radius:3px;background:var(--pick);overflow:hidden;margin:12px 0 18px}.bar i{display:block;height:100%;width:35%;border-radius:3px;background:var(--gold);animation:slide 1.6s ease-in-out infinite alternate}@keyframes slide{from{transform:translateX(0)}to{transform:translateX(186%)}}
 .work ol,.work ul{list-style:none;padding:0;margin:0}.work ol>li{display:flex;gap:12px;margin:0 0 14px;line-height:1.45}.work ol>li:last-child{margin:0}.work ol>li>div{flex:1}.work li.next{color:var(--soft)}.work li.now>div{font-weight:500}.work p,.work ul{font-weight:400;margin:3px 0 0;font-size:14px}.work ul li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin:0;border-top:1px solid var(--line)}.work ul{margin-top:10px}.work ul span+span{flex:none}
@@ -518,7 +519,7 @@ function inside(e, a) {
   if (ed) box.append(h('div', { class: 'row' }, h('button', { class: 'go', disabled: !!working, onclick: () => keep(e, ed) }, 'Keep it'), h('button', { disabled: !!working, onclick: () => { delete edits[e.id]; note[e.id] = ''; redraw(); } }, 'Go back'), h('button', { disabled: !!working, onclick: () => { ed.on = true; note[e.id] = ''; redraw(); } }, 'Change it more')));
   else if (going.has(e.id)) box.append(h('p', { class: 'ui soft' }, 'On its way. You can still stop it below.'));
   else if (e.status !== 'waiting') box.append(h('div', { class: 'row' }, h('button', { disabled: !!working, onclick: () => save(e, { status: 'waiting', again: true, practice: false }, '') }, 'Put it back'), h('button', { class: 'bare', onclick: (ev) => copy(e, ev.currentTarget) }, 'Copy')));
-  else box.append(
+  else box.append(factLine(a, e),
     h('div', { class: 'row' }, h('button', { class: 'go', disabled: !!working || !!a.halt, onclick: () => hold(e) }, working === 'send' ? 'Sending' : 'Send it'), h('button', { disabled: !!working, onclick: () => { edits[e.id] = { subject: e.subject, body: e.body, ask: '', on: true }; note[e.id] = ''; redraw(); } }, 'Change it'), h('button', { disabled: !!working, onclick: () => save(e, { status: 'skipped' }, '') }, 'Skip it'), h('button', { class: 'bare', onclick: (ev) => copy(e, ev.currentTarget) }, 'Copy')),
     h('div', { class: 'row quick' }, ...QUICK.map(([name, ask]) => h('button', { disabled: !!working, onclick: () => rewrite(e, { subject: e.subject, body: e.body, ask, on: false }) }, name))));
   if (working === 'rewrite') box.append(h('p', { class: 'say ui', role: 'status' }, 'Rewriting it. Give me a few seconds.'));
@@ -529,7 +530,7 @@ function inside(e, a) {
 async function keep(e, ed) {
   const s = ed.subject.trim(), b = ed.body.trim();
   if (!s || !b) { note[e.id] = 'It needs a subject and an email.'; redraw(); return; }
-  if (await save(e, { subject: s, body: b }, "Got it. Read it once more, then send it if it's right.")) { delete edits[e.id]; redraw(); }
+  if (await save(e, { subject: s, body: b, doubt: false }, "Got it. Read it once more, then send it if it's right.")) { delete edits[e.id]; redraw(); }
 }
 
 // Ten seconds to change your mind. Close the app before then, and it doesn't go.
@@ -538,6 +539,7 @@ function hold(e) {
   if (/\{first\}/.test(e.body)) { note[e.id] = 'Swap {first} for their name before you send it. Tap "Change it."'; redraw(); return; }
   const a = accounts.find((x) => x.id === e.account), to = goesTo(a);
   if (!goodAddress(to)) { note[e.id] = isLive() ? `Add ${a.person ? `${firstName(a)}'s` : 'their'} email address first.` : 'Add your own email first, so it knows where to send the practice ones.'; redraw(); return; }
+  if (looking2[a.id]) { note[e.id] = "It's still checking the facts. Give it a minute."; redraw(); return; }
   note[e.id] = '';
   const g = { left: UNDO, copy: { ...e }, to };
   g.timer = setInterval(() => { g.left -= 1; if (g.left > 0) { toasts(); return; } clearInterval(g.timer); going.delete(e.id); toasts(); send(g.copy, g.to); }, 1000);
@@ -797,7 +799,7 @@ async function ask(prompt, opts) {
   const sample = await claude.use('sample');
   if (!sample) throw { say: "Claude isn't available here. Open this in Claude and try again." };
   if (opts.webSearch && !(await sample.limits().catch(() => null))?.webSearch) throw { say: "Looking things up on the web isn't on here. Check that web search is turned on in Claude, then try again." };
-  const r = await sample(`${prompt}\n\nAnswer with that one JSON object and nothing else.`, { cache: false, signal: hunt.stop.signal, ...opts });
+  const r = await sample(`${prompt}\n\nAnswer with that one JSON object and nothing else.`, { cache: false, signal: hunt?.stop.signal, ...opts });
   const t = r.text, i = t.indexOf('{'), j = t.lastIndexOf('}');
   if (r.truncated || i < 0) throw { say: 'That answer came back cut off. Try again.' };
   try { return { data: JSON.parse(t.slice(i, j + 1)), seen: new Set(list(r.sources).map((s) => cleanUrl(s.url))) }; } catch { throw { say: 'That answer came back scrambled. Try again.' }; }
@@ -898,6 +900,63 @@ const write = async (p, a, talk, name, rules) => {
 };
 function dates() { return DAYS.map((n) => { const d = new Date(); if (d.getDay() === 6) d.setDate(d.getDate() + 2); if (d.getDay() === 0) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + n - 1); if (d.getDay() === 6) d.setDate(d.getDate() + 2); if (d.getDay() === 0) d.setDate(d.getDate() + 1); return iso(d); }); }
 
+// ---- The second look ----
+// A fresh search goes over every fact while the person reads. What doesn't match gets fixed or taken out before anything can be sent.
+const looking2 = {}; // accountId -> true while it's checking
+const claims = (a) => [['size', a.size, ''], ...(a.person ? [['person', `${a.person} is ${a.title} at ${a.name} now`, a.personUrl || '']] : []), ...list(a.why).map((w, i) => [`why${i}`, [w.text, w.more].filter(Boolean).join(' '), w.url]), ...list(a.facts).map((f, i) => [`fact${i}`, f.text, f.url])].filter(([, text]) => text);
+async function checkFacts(a) {
+  if (looking2[a.id]) return;
+  looking2[a.id] = true; draw();
+  try {
+    const all = claims(a);
+    const { data, seen } = await ask(`Today is ${today()}. You're the second pair of eyes. Somebody else wrote these facts about ${a.name}, and an email depends on them. Search the web again from scratch for each one. Don't take their word for it, and look for a second place that says the same thing. Use up to eight searches.\n${SAFE}
+
+${all.map(([, text, url], i) => `${i + 1}. ${text}${url ? ` (they got it from ${url})` : ''}`).join('\n')}
+
+For each one: "yes" if what you found backs up all of it. "no" only if a page you found clearly says something different. "unsure" for anything else. When it's "no," put what the page really says in "says," in one plain sentence, and put the whole corrected fact in "fixed," as short as the first one. "url" is the page you found.
+
+{"facts":[{"n":1,"answer":"yes","says":"","fixed":"","url":"https://..."}]}`, { webSearch: true, signal: undefined });
+    const got = all.map(([key, text], i) => { const x = list(data.facts).find((y) => Number(y?.n) === i + 1) || {}, url = str(x.url, 600), real = /^https:\/\//.test(url) && seen.has(cleanUrl(url)); const v = real && ['yes', 'no'].includes(x.answer) ? x.answer : 'unsure'; return { key, text, v, ...(v === 'no' ? { says: brief(x.says, 200), fixed: brief(x.fixed, 260) } : {}), url: real ? url : '' }; });
+    const wrong = got.filter((x) => x.v === 'no'), change = { check: { at: new Date().toISOString(), items: got } };
+    if (wrong.length) {
+      const why = list(a.why).map((w) => ({ ...w })), facts = list(a.facts).map((f) => ({ ...f }));
+      for (const x of wrong) {
+        const i = Number(x.key.replace(/\D/g, ''));
+        if (x.key === 'size' && x.fixed) change.size = x.fixed;
+        if (x.key.startsWith('why')) why[i] = x.fixed ? { ...why[i], text: x.fixed, more: '', url: x.url, when: 'Source' } : null;
+        if (x.key.startsWith('fact')) facts[i] = x.fixed ? { text: x.fixed, url: x.url } : null;
+      }
+      change.why = why.filter(Boolean); change.facts = facts.filter(Boolean);
+      change.check.fixed = await takeOut(a, wrong, { ...a, ...change });
+    }
+    await saveAccount(a, change);
+  } catch { try { await saveAccount(a, { check: { at: new Date().toISOString(), failed: true, items: [] } }); } catch { /* the line under the email still says to tap the links */ } }
+  finally { delete looking2[a.id]; draw(); }
+}
+// Rewrites only the lines that leaned on something wrong. If it can't, that email gets held back with a note.
+async function takeOut(a, wrong, right) {
+  const set = setFor(a).filter((e) => e.status === 'waiting' && !going.has(e.id)); if (!set.length) return true;
+  const facts = JSON.stringify({ size: right.size, why: list(right.why).map((w) => [w.text, w.more, w.date]), facts: list(right.facts).map((f) => f.text), person: a.person, title: a.title, company: a.name }) + JSON.stringify(me?.profile || {});
+  const { data } = await ask(`These cold emails were written with some facts that turned out to be wrong. Fix only the lines that use them. Leave every other word alone, and give back every email, even the ones you didn't change.\n\nWrong:\n${wrong.map((x) => `- "${x.text}" ${x.says ? `Really: ${x.says}` : ''}`).join('\n')}\n\nTrue:\n${facts.slice(0, 6000)}\n\nIf a line doesn't work without the wrong fact, use a true one or leave it out. ${LIMIT} words or under, counting everything. Keep the question. No em dashes.\n\n${JSON.stringify({ emails: set.map((e) => ({ id: e.id, subject: e.subject, body: e.body })) })}\n\nUse the same shape in your answer.`, { modelTier: 'complex', signal: undefined });
+  let ok = true;
+  for (const e of set) {
+    const x = list(data.emails).find((y) => y?.id === e.id), subject = str(x?.subject, 80), body = str(x?.body, 2000).replace(/\s*\u2014\s*/g, ', ');
+    if (!body || problemsWith({ subject, body, kind: e.id }, facts, [e.id], me?.name || '').length) { ok = false; await db.doc(`emails/${e.id}`).update({ doubt: true }); Object.assign(emails.find((y) => y.id === e.id) || e, { doubt: true }); continue; }
+    if (body !== e.body || subject !== e.subject) { await db.doc(`emails/${e.id}`).update({ subject, body, doubt: false }); Object.assign(emails.find((y) => y.id === e.id) || e, { subject, body, doubt: false }); delete edits[e.id]; }
+  }
+  return ok;
+}
+function factLine(a, e) {
+  const c = a.check, again = (words3) => h('button', { class: 'bare tiny', onclick: () => checkFacts(a) }, words3), wrap = (...x) => h('div', { class: 'facts ui' }, ...x);
+  if (looking2[a.id]) return wrap(h('p', { role: 'status', class: 'busy' }, dot('now'), 'Checking the facts while you read.'));
+  if (!c) return wrap(h('p', {}, 'Tap the links and make sure the facts are right. ', again('Check them for me')));
+  if (c.failed) return wrap(h('p', {}, "I couldn't check the facts this time. Tap the links before you send. ", again('Try again')));
+  const no = c.items.filter((x) => x.v === 'no'), unsure = c.items.filter((x) => x.v === 'unsure');
+  return wrap(...no.map((x) => h('p', {}, h('b', {}, x.key === 'person' ? `Check on ${a.person} first. ` : 'Fixed a fact. '), x.says || 'Another page says something different.', ' ', link(x.url, 'Source'))),
+    e.doubt ? h('p', {}, h('b', {}, 'Read this one closely. '), 'It may still use a fact that turned out to be wrong.') : '',
+    unsure.length ? h('p', {}, h('b', {}, "Couldn't confirm: "), unsure.map((x) => (x.text.match(/^.*?[.!?](?=\s|$)/) || [x.text])[0].replace(/[.\s]+$/, '')).join('. '), '. Tap the link before you send.') : no.length ? '' : h('p', { class: 'busy' }, dot('done'), 'Facts checked.'));
+}
+
 // It finds a handful, writes the best one, then waits. The person picks who's next.
 const fresh = (site) => ({ on: false, first: false, text: '', job: null, line: [], state: {}, stop: new AbortController(), at: 0, site, began: Date.now(), notes: ['', ''] });
 const oops = (err) => { const c = err?.code; return c === 'cancelled' ? 'Stopped. Everything it found is saved.' : err?.say ? err.say
@@ -955,6 +1014,7 @@ async function one(c) {
   await db.doc(`accounts/${id}`).set(a); // last, so a company never shows up half done
   if (!accounts.some((x) => x.id === id)) accounts.push({ ...a, id });
   await drop('');
+  checkFacts(accounts.find((x) => x.id === id)); // runs on its own while they read
   return id;
 }
 async function pass(c) { try { await keepMe({ line: me.line.filter((x) => x.name !== c.name), passed: [{ name: c.name, why: 'You passed on them.' }, ...list(me.passed)].slice(0, 60) }); redraw(); } catch { tell("That didn't save. Try it again."); } }

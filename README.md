@@ -2,7 +2,7 @@
 
 **Know who to reach out to this week, and why.**
 
-Lookout finds companies that might be in the market for what you sell. It looks for signals: a new leader, a merger, a team hiring fast. Something just changed, and it gives you a real reason to reach out. Then it finds the right people and writes the emails. You hit send.
+Lookout finds companies that might be in the market for what you sell. It looks for signals: a new leader, a merger, a team hiring fast. Something just changed, and it gives you a real reason to reach out. Then it finds the right people and writes the emails. You read each one and tap send.
 
 It's free and open source, for good. No trial and no paid version. You run it in your own accounts, and there's no Lookout server in the middle. Made by [Josh Braun](https://joshbraun.com).
 
@@ -12,9 +12,9 @@ No keys, no hosting. It runs in your own Claude account.
 
 1. Open [Plugins](https://claude.ai/plugins) in Claude. (If yours says Customize, click that, then Plugins.) Click **Add**, then **Add marketplace**.
 2. Paste `joshuabraungit/lookout`. Then open **Lookout** in the list and add it.
-3. Start a new chat and say, "Lookout, my website is yourcompany.com. Find me new accounts every Monday."
+3. Start a new chat and say, "Lookout, my website is yourcompany.com."
 
-That's it. You get the company, why now, who to reach and the emails, all in one go. Every Monday, you get new ones. Copy the emails into whatever you use for email and hit send. Or [send them from Claude](#send-from-your-own-email-optional). Nothing goes out until you say so.
+That's it. Claude makes a private app in your own account. Open it, tap **Find companies**, and you get the company, why now, who to reach and the emails. Nothing goes out until you say so.
 
 **New to this?** The [step-by-step tutorial](https://joshbraun.com/lookout/start/) has a picture for every step.
 
@@ -24,7 +24,20 @@ The emails work with Gmail, Outlook or anything else, and you don't have to conn
 
 **Can't add plugins?** Copy [this file](claude-skill/lookout/SKILL.md) into a Claude chat with web search on, and add your website. You get the accounts and the emails, ready to copy.
 
-## Send from your own email (optional)
+## The app
+
+- **It opens on today's emails,** one at a time. Send it, change it or skip it.
+- **You start in practice mode.** Every email goes to you until you turn on real sending.
+- **You okay every email.** After you tap send, you get ten seconds to change your mind.
+- **It checks its facts twice.** The second look runs while you read, and it tells you what it couldn't confirm.
+- **It looks for a reply first.** If they wrote back, the rest of their emails stop.
+- **On a computer,** "Install as app" gives it its own window.
+
+Sending works with Gmail for now. On Outlook or anything else, copy and paste. It uses your own Claude plan. To get the newest version later, say, "Update my Lookout app." Your companies stay.
+
+**Rather do it in the chat?** Say, "Lookout, do it in the chat." You get the same thing in one long reply, ready to copy.
+
+## Send from the chat (optional)
 
 Copy and paste works with any email. If you'd like to skip it, connect yours and okay each email in Claude.
 
@@ -38,18 +51,6 @@ Copy and paste works with any email. If you'd like to skip it, connect yours and
 - **It needs a work email.** Your data provider can find it, or you can type it in. It never guesses.
 
 The [tutorial](https://joshbraun.com/lookout/start/#send) has pictures. The rules it follows are in [sending.md](claude-plugin/skills/lookout/references/sending.md).
-
-## Put it in an app (optional)
-
-Once you've seen your first companies, say, "Put these in an app." Claude makes one in your own account. Nobody else can see it, and there's nothing to host.
-
-- **It opens on today's emails,** one at a time. Send it, change it or skip it.
-- **You start in practice mode.** Every email goes to you until you turn on real sending.
-- **You okay every email.** After you tap send, you get ten seconds to change your mind.
-- **It looks for a reply first.** If they wrote back, the rest of their emails stop.
-- **On a computer,** "Install as app" gives it its own window.
-
-It works with Gmail for now, and it uses your own Claude plan. To get the newest version later, say, "Update my Lookout app." Your companies stay.
 
 ## Run it for a team (about an hour)
 
