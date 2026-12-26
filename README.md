@@ -28,7 +28,7 @@ The emails work with Gmail, Outlook or anything else, and you don't have to conn
 
 - **It opens on today's emails,** one at a time. Send it, change it or skip it.
 - **You start in practice mode.** Every email goes to you until you turn on real sending.
-- **You okay every email.** After you tap send, you get ten seconds to change your mind.
+- **You okay every email.** Nothing goes out until you tap send.
 - **It checks its facts twice.** The second look runs while you read, and it tells you what it couldn't confirm.
 - **It looks for a reply first.** If they wrote back, the rest of their emails stop.
 - **On a computer,** "Install as app" gives it its own window.

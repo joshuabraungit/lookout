@@ -38,5 +38,5 @@ test('both versions make the app first, and fall back to the chat', () => {
   }
 });
 test('nothing gets sent while the facts are being checked', () => {
-  assert.match(app, /if \(looking2\[a\.id\]\) \{ note\[e\.id\] = "It's still checking/);
+  assert.match(app, /if \(looking2\[a\.id\]\) return say\("It's still checking/);
 });

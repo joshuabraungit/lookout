@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Lookout</title>
-<meta name="claude:search" content="Lookout as an app. Type in a website and it finds companies with a reason to hear from a seller this week, who to reach, why now, and the cold emails for each. It opens on today's emails, one at a time. The person reads one, changes it, then sends it from their own Gmail, with ten seconds to undo, or skips it. Emails go to the person's own address for practice until they turn on real sending. Two panes on a warm paper background with gold buttons. Also: prospecting inbox, outbound email approval queue, sales signals app.">
+<meta name="claude:search" content="Lookout as an app. Type in a website and it finds companies with a reason to hear from a seller this week, who to reach, why now, and the cold emails for each. It opens on today's emails, one at a time. The person reads one, changes it, then sends it from their own Gmail, or skips it. Emails go to the person's own address for practice until they turn on real sending. Two panes on a warm paper background with gold buttons. Also: prospecting inbox, outbound email approval queue, sales signals app.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <style>
@@ -40,7 +40,7 @@ article{background:var(--card);border:1px solid var(--line);border-radius:14px;m
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.say{margin:12px 0 0}
 label{display:block;font:500 14px/1.4 Inter,sans-serif;margin:12px 0 5px}
 input,textarea{width:100%;font-size:16px;line-height:1.5;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}textarea{min-height:270px;resize:vertical}
-#toasts{position:fixed;inset:auto 0 18px;display:grid;justify-items:center;gap:8px;padding:0 16px;pointer-events:none;z-index:5}.toast{pointer-events:auto;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:26px;padding:6px 8px 6px 20px;max-width:100%}.toast button{border-color:transparent;background:var(--gold);color:#2D2C2B;min-height:44px;white-space:nowrap}
+#toasts{position:fixed;inset:auto 0 18px;display:grid;justify-items:center;gap:8px;padding:0 16px;pointer-events:none;z-index:5}.toast{pointer-events:auto;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:26px;padding:12px 20px;max-width:100%}
 .one{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateX(24px)}}.one article{margin-top:18px}.quick{margin-top:12px}.quick button{font-size:14px;padding:0 14px;border-color:var(--line)}.end{padding-top:8vh}.subj{font-size:22px;font-weight:500;margin:0 0 12px}
 
 .ev{margin-top:12px}.ev p{margin:0 0 3px}.ev b{font-weight:600}.might{margin-top:14px;border-left:3px solid var(--gold);padding:2px 0 2px 12px}.might p{margin:2px 0 0}
@@ -430,13 +430,11 @@ const link = (url, words) => (/^https:\/\//.test(url || '') ? h('a', { href: url
 const words = (s) => (s.trim().match(/\S+/g) || []).length;
 const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
 const nice = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }); };
-const isDue = (e) => accounts.some((a) => a.id === e.account && !a.off && !a.halt) && e.status === 'waiting' && e.due <= today() && !going.has(e.id) && !emails.some((x) => x.account === e.account && x.day < e.day && x.status === 'waiting'); // one at a time for each person
+const isDue = (e) => accounts.some((a) => a.id === e.account && !a.off && !a.halt) && e.status === 'waiting' && e.due <= today() && !emails.some((x) => x.account === e.account && x.day < e.day && x.status === 'waiting'); // one at a time for each person
 const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
-const UNDO = 10; // seconds to change your mind
 
 let db, accounts = [], emails = [], pick = 'today', open = null, waitingToDraw = false;
 let edits = {}; // emailId -> { subject, body, ask, on }
-const going = new Map(); // emailId -> { left, timer }: tapped Send, still time to say no
 const busy = {}, note = {}; // what each email is doing, and the last thing we said about it
 
 const setFor = (a) => emails.filter((e) => e.account === a.id).sort((x, y) => x.day - y.day);
@@ -501,7 +499,7 @@ function todayView() {
 
 function card(e, a) {
   const on = open === e.id;
-  const state = going.has(e.id) ? 'Sending' : a.halt && e.status === 'waiting' ? 'On hold' : e.status === 'sent' ? 'Sent' : e.status === 'skipped' ? 'Skipped' : isDue(e) ? 'Due today' : `Due ${nice(e.due)}`;
+  const state = busy[e.id] === 'send' ? 'Sending' : a.halt && e.status === 'waiting' ? 'On hold' : e.status === 'sent' ? 'Sent' : e.status === 'skipped' ? 'Skipped' : isDue(e) ? 'Due today' : `Due ${nice(e.due)}`;
   const top = h('button', { class: 'top', 'aria-expanded': String(on), onclick: () => { open = on ? '' : e.id; redraw(); } }, h('b', {}, e.subject), h('span', {}, `Day ${e.day}`), h('span', { class: isDue(e) ? 'now' : '' }, state));
   return h('article', {}, top, on ? h('div', { class: 'in' }, inside(e, a)) : '');
 }
@@ -517,10 +515,9 @@ function inside(e, a) {
   const v = ed || e; // a rewrite you haven't kept yet, or the email
   box.append(h('p', { class: 'subj' }, v.subject), h('p', { class: 'body' }, v.body));
   if (ed) box.append(h('div', { class: 'row' }, h('button', { class: 'go', disabled: !!working, onclick: () => keep(e, ed) }, 'Keep it'), h('button', { disabled: !!working, onclick: () => { delete edits[e.id]; note[e.id] = ''; redraw(); } }, 'Go back'), h('button', { disabled: !!working, onclick: () => { ed.on = true; note[e.id] = ''; redraw(); } }, 'Change it more')));
-  else if (going.has(e.id)) box.append(h('p', { class: 'ui soft' }, 'On its way. You can still stop it below.'));
   else if (e.status !== 'waiting') box.append(h('div', { class: 'row' }, h('button', { disabled: !!working, onclick: () => save(e, { status: 'waiting', again: true, practice: false }, '') }, 'Put it back'), h('button', { class: 'bare', onclick: (ev) => copy(e, ev.currentTarget) }, 'Copy')));
   else box.append(factLine(a, e),
-    h('div', { class: 'row' }, h('button', { class: 'go', disabled: !!working || !!a.halt, onclick: () => hold(e) }, working === 'send' ? 'Sending' : 'Send it'), h('button', { disabled: !!working, onclick: () => { edits[e.id] = { subject: e.subject, body: e.body, ask: '', on: true }; note[e.id] = ''; redraw(); } }, 'Change it'), h('button', { disabled: !!working, onclick: () => save(e, { status: 'skipped' }, '') }, 'Skip it'), h('button', { class: 'bare', onclick: (ev) => copy(e, ev.currentTarget) }, 'Copy')),
+    h('div', { class: 'row' }, h('button', { class: 'go', disabled: !!working || !!a.halt, onclick: () => sendIt(e) }, working === 'send' ? 'Sending' : 'Send it'), h('button', { disabled: !!working, onclick: () => { edits[e.id] = { subject: e.subject, body: e.body, ask: '', on: true }; note[e.id] = ''; redraw(); } }, 'Change it'), h('button', { disabled: !!working, onclick: () => save(e, { status: 'skipped' }, '') }, 'Skip it'), h('button', { class: 'bare', onclick: (ev) => copy(e, ev.currentTarget) }, 'Copy')),
     h('div', { class: 'row quick' }, ...QUICK.map(([name, ask]) => h('button', { disabled: !!working, onclick: () => rewrite(e, { subject: e.subject, body: e.body, ask, on: false }) }, name))));
   if (working === 'rewrite') box.append(h('p', { class: 'say ui', role: 'status' }, 'Rewriting it. Give me a few seconds.'));
   box.append(say);
@@ -533,26 +530,18 @@ async function keep(e, ed) {
   if (await save(e, { subject: s, body: b, doubt: false }, "Got it. Read it once more, then send it if it's right.")) { delete edits[e.id]; redraw(); }
 }
 
-// Ten seconds to change your mind. Close the app before then, and it doesn't go.
-function hold(e) {
-  if (busy[e.id] || going.has(e.id)) return;
-  if (/\{first\}/.test(e.body)) { note[e.id] = 'Swap {first} for their name before you send it. Tap "Change it."'; redraw(); return; }
-  const a = accounts.find((x) => x.id === e.account), to = goesTo(a);
-  if (!goodAddress(to)) { note[e.id] = isLive() ? `Add ${a.person ? `${firstName(a)}'s` : 'their'} email address first.` : 'Add your own email first, so it knows where to send the practice ones.'; redraw(); return; }
-  if (looking2[a.id]) { note[e.id] = "It's still checking the facts. Give it a minute."; redraw(); return; }
-  note[e.id] = '';
-  const g = { left: UNDO, copy: { ...e }, to };
-  g.timer = setInterval(() => { g.left -= 1; if (g.left > 0) { toasts(); return; } clearInterval(g.timer); going.delete(e.id); toasts(); send(g.copy, g.to); }, 1000);
-  going.set(e.id, g); toasts(); redraw();
+// One tap sends one email. The person has read it, and it says who it's going to right above the button.
+function sendIt(e) {
+  if (busy[e.id]) return;
+  const a = accounts.find((x) => x.id === e.account), to = goesTo(a), say = (t) => { note[e.id] = t; redraw(); };
+  if (/\{first\}/.test(e.body)) return say('Swap {first} for their name before you send it. Tap "Change it."');
+  if (!goodAddress(to)) return say(isLive() ? `Add ${a.person ? `${firstName(a)}'s` : 'their'} email address first.` : 'Add your own email first, so it knows where to send the practice ones.');
+  if (looking2[a.id]) return say("It's still checking the facts. Give it a minute.");
+  send({ ...e }, to);
 }
-function stop(id) { const g = going.get(id); if (!g) return; clearInterval(g.timer); going.delete(id); note[id] = 'Stopped. Nothing went out.'; showing = id; toasts(); redraw(); }
 let said = null;
 function tell(text) { clearTimeout(said?.timer); said = { text, timer: setTimeout(() => { said = null; toasts(); }, 4000) }; toasts(); }
-function toasts() {
-  const rows = [...going].map(([id, g]) => { let t = $(`toast-${id}`); if (!t) t = h('div', { class: 'toast', id: `toast-${id}` }, h('span', {}), h('button', { onclick: () => stop(id) }, 'Wait, no')); t.firstChild.textContent = `Sending to ${g.to} in ${g.left}`; return t; });
-  if (said) rows.push(h('div', { class: 'toast', style: 'padding:12px 20px' }, said.text));
-  const box = $('toasts'); if (rows.length !== box.children.length || said || rows.some((t, i) => t !== box.children[i])) box.replaceChildren(...rows);
-}
+function toasts() { $('toasts').replaceChildren(...(said ? [h('div', { class: 'toast' }, said.text)] : [])); }
 
 function editor(e, ed, working) {
   const count = h('p', { class: 'ui soft say' });
@@ -653,14 +642,13 @@ const goesTo = (a, m = me) => (m?.live === true ? String(a.email || '').toLowerC
 let asking = false, turning = false, askFor = '';
 function banner() {
   const b = $('test'), live = isLive(); b.className = `ui${live ? ' live' : ''}`; b.hidden = !me && !accounts.length;
-  if (asking) { b.replaceChildren(h('div', { class: 'ask2' }, h('p', {}, h('b', {}, 'Turn on real sending? '), "Each email goes to the person it's written to. Nothing goes out unless you tap Send it, and you still get ten seconds to change your mind."), h('p', { style: 'margin:6px 0 10px' }, 'The ones you sent for practice go back to waiting, so you can send them for real.'),
+  if (asking) { b.replaceChildren(h('div', { class: 'ask2' }, h('p', {}, h('b', {}, 'Turn on real sending? '), "Each email goes to the person it's written to. Nothing goes out unless you tap Send it, and it goes right away when you do."), h('p', { style: 'margin:6px 0 10px' }, 'The ones you sent for practice go back to waiting, so you can send them for real.'),
     h('div', { class: 'row' }, h('button', { class: 'go', disabled: turning, onclick: goLive }, turning ? 'Turning it on' : 'Turn it on'), h('button', { disabled: turning, onclick: () => { asking = false; banner(); } }, 'Not yet')))); return; }
   b.replaceChildren(h('div', { class: 'line' }, live ? h('p', {}, h('b', {}, 'Real sending is on. '), 'Emails go to the person when you tap Send it.') : h('p', {}, h('b', {}, 'Practice mode. '), me?.practice ? `Every email goes to ${me.practice}, whoever's name is on it.` : 'Emails only go to you.'),
-    live ? h('button', { onclick: async () => { try { stopAll(); await keepMe({ live: false }); redraw(); } catch { tell("That didn't save. Try it again."); } } }, 'Go back to practice') : h('button', { onclick: () => { asking = true; banner(); } }, 'Turn on real sending')));
+    live ? h('button', { onclick: async () => { try { await keepMe({ live: false }); redraw(); } catch { tell("That didn't save. Try it again."); } } }, 'Go back to practice') : h('button', { onclick: () => { asking = true; banner(); } }, 'Turn on real sending')));
 }
-const stopAll = () => { for (const id of [...going.keys()]) stop(id); };
 async function goLive() {
-  turning = true; banner(); stopAll();
+  turning = true; banner();
   try {
     const due = dates();
     for (const a of accounts) {
@@ -739,7 +727,6 @@ async function lookForReplies(who) {
     const real = sent.filter((e) => !e.practice).map((e) => plain(e.sentTo));
     if (kind === 'stop' && real.length) await keepMe({ never: [...new Set([...list(me?.never), ...real])] });
     await saveAccount(a, { halt: { kind, text: words2(m.snippet).slice(0, 260), url: str(m.viewUrl, 500), at: m.date || new Date().toISOString() }, seenMail: [...seen, ...back.map((x) => x.m.id)].slice(-60) });
-    for (const e of setFor(a)) if (going.has(e.id)) stop(e.id);
   }
 }
 async function checkMail() {
@@ -935,7 +922,7 @@ For each one: "yes" if what you found backs up all of it. "no" only if a page yo
 }
 // Rewrites only the lines that leaned on something wrong. If it can't, that email gets held back with a note.
 async function takeOut(a, wrong, right) {
-  const set = setFor(a).filter((e) => e.status === 'waiting' && !going.has(e.id)); if (!set.length) return true;
+  const set = setFor(a).filter((e) => e.status === 'waiting' && !busy[e.id]); if (!set.length) return true;
   const facts = JSON.stringify({ size: right.size, why: list(right.why).map((w) => [w.text, w.more, w.date]), facts: list(right.facts).map((f) => f.text), person: a.person, title: a.title, company: a.name }) + JSON.stringify(me?.profile || {});
   const { data } = await ask(`These cold emails were written with some facts that turned out to be wrong. Fix only the lines that use them. Leave every other word alone, and give back every email, even the ones you didn't change.\n\nWrong:\n${wrong.map((x) => `- "${x.text}" ${x.says ? `Really: ${x.says}` : ''}`).join('\n')}\n\nTrue:\n${facts.slice(0, 6000)}\n\nIf a line doesn't work without the wrong fact, use a true one or leave it out. ${LIMIT} words or under, counting everything. Keep the question. No em dashes.\n\n${JSON.stringify({ emails: set.map((e) => ({ id: e.id, subject: e.subject, body: e.body })) })}\n\nUse the same shape in your answer.`, { modelTier: 'complex', signal: undefined });
   let ok = true;
@@ -1056,7 +1043,7 @@ function findView() {
     passed.length ? h('details', { class: 'say' }, h('summary', { class: 'ui soft' }, `Left off (${passed.length})`), h('ul', {}, ...passed.map((x) => h('li', {}, h('b', {}, x.name), `. ${x.why}`)))) : '');
 }
 async function takeOff(a, off) {
-  try { await db.doc(`accounts/${a.id}`).update({ off }); a.off = off; if (off) { for (const e of setFor(a)) if (going.has(e.id)) stop(e.id); go('today'); tell(`${a.name} is off your list.`); } else go(a.id); }
+  try { await db.doc(`accounts/${a.id}`).update({ off }); a.off = off; if (off) { go('today'); tell(`${a.name} is off your list.`); } else go(a.id); }
   catch { tell("That didn't save. Try it again."); }
 }
 
