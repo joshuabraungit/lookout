@@ -47,7 +47,7 @@ A thin week gets a short note. It never pads the list. If something big happens 
 ## What it does
 
 1. **Reads your website** and works out who you sell to, then writes the 30 to 45 signals worth watching for you.
-2. **Checks every day:** job posts, news, SEC filings, earnings calls and company websites, for new accounts and for the ones you upload.
+2. **Checks every day:** job posts, news, SEC filings, earnings calls, company websites, and what companies say about new laws, for new accounts and for the ones you upload.
 3. **Ranks what it finds.** Fresh beats old. Signals that stack beat one big one. An account you've seen only comes back if something new happened. The math is in [`lib/score.js`](lib/score.js), in plain sight.
 4. **Opens every source again** before an account makes your list. No link, no signal.
 5. **Writes three or four emails**, each with its own problem and its own template, using [Braun's cold email skills](rules/email-rules.md).

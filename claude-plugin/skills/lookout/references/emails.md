@@ -172,6 +172,7 @@ To check one, ask: could they answer it without feeling graded, would you want t
   - If something is set for January 4 and the email goes out January 8, write it as already done. If it could go either way, use a fact that won't change.
 - Never apologize, never chase, never say it's the last email, never ask for time.
 - No jokes about layoffs, somebody's illness or money trouble. Keep it warm and plain there.
+- If a law is the reason you're writing, never say or hint that they're behind on it. Ask how they're deciding what goes first.
 - Use only facts from pages you opened. Every number and name has to come from one.
 - If something is a guess, ask about it. Don't state it.
 - With no name, use "{first}" so they can fill it in.

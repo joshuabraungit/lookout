@@ -21,12 +21,33 @@ Kinds that are worth knowing about. Use them for ideas, and sharpen any you pick
 - **People:** a new leader in the job you sell to; the first person ever hired for a role; a founder hands sales to someone else; a longtime leader moves on
 - **Hiring:** several of the same job posted at once; the first job in a new city; managers hired before the team; a job post that describes the problem you solve
 - **Money:** they raised money and said what it's for; a plan or number shared on an earnings call; a word you care about keeps coming up on that call; a new plan spelled out in a filing
-- **Systems:** a job post names a new tool; a vendor writes a story about them; they're moving off an old system; they connect two systems for the first time
-- **Big moves:** a merger with a closing date; part of the company becomes its own company; a new office, country or kind of customer; a big contract, or a new rule with a deadline
+- **Systems:** a job post names a new tool; a vendor writes a story about them; they're moving off an old system; they connect two systems for the first time; a tool they use is shutting down, losing support, raising its price or getting bought
+- **Big moves:** a merger with a closing date; part of the company becomes its own company; a new office, country or kind of customer; a big contract; a law or rule with a deadline coming up
 
 Look past the obvious ones. A job post often says the problem out loud ("build this from scratch," "take over a messy process"), and so does a word that keeps coming up on an earnings call. Quote only words you read on the page.
 
 **Stay away signals** are the reasons this week is a bad week, like "Did they just cut the sales team?" or "Did they just sign with somebody else for this?" Being a customer already is always one. One yes here takes the company off the list, however good the rest looks.
+
+### Laws, and changes to a tool
+
+Use these only when they fit. Ask yourself: does a new rule, or a change to a tool, ever make somebody need what this seller sells? If not, skip both. They come out of the same number of searches.
+
+**A law or rule with a deadline** counts when all of this is true:
+
+- It's final. A bill, a proposal or a rule a court has put on hold doesn't count. Check the official page, like the state legislature or the agency.
+- Its next deadline is in the coming nine months, or it passed in the last 60 days. The day the law was signed doesn't matter.
+- This company is covered. Read who the law applies to, like the state, the size or the grades, and match it to a page about the company.
+
+Link the law, and give the deadline in the why now. A law covers thousands of companies, so look for one thing from this company too, like a board agenda, a bid request, a budget or a job post that mentions it. An account with both goes near the top. With the law alone, keep it only if it's a great fit.
+
+Never say or hint that they're behind or breaking a rule. You don't know that. Ask how they're deciding what goes first.
+
+**A change to a tool they use** means it's shutting down, losing support, raising its price or getting bought. It counts when you have both of these:
+
+- A page about the change, with a date in the last 60 days or a deadline in the coming nine months.
+- Proof that this company uses the tool: a job post, a vendor's customer story, their own website, or their page on BuiltWith, `https://builtwith.com/{their website}`.
+
+BuiltWith only sees what runs on a website, like chat, analytics and online stores. It shows what's there now and not when it arrived, so it's proof they use something. It's never a signal by itself. If the page won't open, move on.
 
 ### Don't stop to ask
 
@@ -68,6 +89,18 @@ Job posts are some of the best signals, and search results miss a lot of them. W
 
 Count only jobs posted in the last 60 days. If a page shows no date, say "open as of today," and don't call it new. Link to a page the seller can open, like the job post or careers page. If you can't open any list, say you couldn't check their job board. Don't say they aren't hiring.
 
+### Look through their own website
+
+Before an account makes the list, look through its own website for a second signal. Open up to three pages, whichever fit this seller best:
+
+- **Newsroom or blog:** a deal, a new office, a new product
+- **Careers:** several of the same job, or a post that says the problem out loud
+- **Leadership:** a new person in the job you sell to
+- **Locations, pricing or products:** a new city, a new plan, a new kind of customer
+- **Board agendas and bid requests,** for schools, cities and other public groups
+
+The 60 days still apply. A page with no date is only a clue, so find the date somewhere else or leave it out. Never call something new because it's the first time you've seen it.
+
 ### Do the homework before you show it
 
 Use what you learn here to pick accounts and write better emails. Only the size gets shown.
@@ -82,6 +115,7 @@ The seller should never have to look up something you could have found. For ever
 - Search the company's name with the names on that list.
 - Look at their job posts. Posts for the team that does this work often name the tools.
 - Look for a vendor's customer page or story that names them, and for their own help or policy pages.
+- If it's something that runs on a website, check their page on BuiltWith.
 
 Then:
 

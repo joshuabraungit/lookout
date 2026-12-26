@@ -70,3 +70,13 @@ test('both Claude versions link to LinkedIn the same way, and never open it', ()
     assert.match(read(f), /Finish one account, emails and all, before you start the next/);
   }
 });
+
+test('both Claude versions treat laws, tool changes and company websites the same way', () => {
+  const cut = (s, a, b) => s.slice(s.indexOf(a), s.indexOf(b)).trim();
+  const a = read('claude-plugin/skills/lookout/references/finding.md'), b = read('claude-skill/lookout/SKILL.md');
+  for (const [from, to] of [['### Laws, and changes to a tool', "### Don't stop to ask"], ['### Look through their own website', '### Do the homework before you show it']]) {
+    assert.ok(cut(a, from, to).length > 500);
+    assert.equal(cut(a, from, to), cut(b, from, to));
+  }
+  for (const f of ['claude-plugin/skills/lookout/references/emails.md', 'claude-skill/lookout/SKILL.md', 'rules/email-rules.md']) assert.match(read(f), /never say or hint that they're behind on it/);
+});
