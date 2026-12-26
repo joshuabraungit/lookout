@@ -37,7 +37,7 @@ The team version checks every day, sends same-day alerts, works for several reps
 5 to 7 accounts. For each one:
 
 - **Why now,** with a dated link to every source
-- **Who to reach,** with contact details if you've plugged in a data provider
+- **Who to reach,** with a LinkedIn link, plus contact details if you've plugged in a data provider
 - **Three or four emails,** ready to edit, one for each problem you solve
 
 A thin week gets a short note. It never pads the list. If something big happens midweek, you get a same-day alert.
@@ -56,7 +56,7 @@ It also posts to Slack, HubSpot, Salesforce or any webhook, has a small API, and
 ## What it never does
 
 - Email a prospect. The code has no way to. It only writes to people on your own team.
-- Scrape LinkedIn.
+- Scrape LinkedIn. It gives you a link, and you do the looking.
 - Make up a trigger, a number or a name.
 - Show your accounts to anyone else. There's no shared server.
 

@@ -103,6 +103,12 @@ Then:
 
 Name the person only if a page you opened, or a search result from the company itself, shows them in that role now. With no name, give the title and what to look for. Never guess an email from a pattern.
 
+**Link each name to their LinkedIn profile,** so the seller can take a look in one tap.
+
+- Use the address a web search result or a contact tool gave you, and only when the name and the company both match. Don't open the page, and never guess an address.
+- No match? Link the words "Find on LinkedIn" to a search instead: `https://www.linkedin.com/search/results/people/?keywords={name}%20{company}`. With no name, use the title.
+- Finding the link can take one web search per person. Do it only for the people who made the list.
+
 **Contact tools cost credits, so ask once.** If one is connected, like Apollo, ZoomInfo, Clay or Lusha:
 
 - Don't use it while you're finding, checking or ranking accounts. Use it only for the people who made the list.

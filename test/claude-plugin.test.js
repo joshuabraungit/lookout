@@ -58,3 +58,15 @@ test('it does the homework instead of handing it back', () => {
 test('the only email it can send is the Monday note, to the seller', () => {
   assert.match(skill, /The only thing you may ever send is the Monday note, to the seller's own address/);
 });
+
+test('both Claude versions link to LinkedIn the same way, and never open it', () => {
+  const link = (s) => s.slice(s.indexOf('**Link each name to their LinkedIn profile,**'), s.indexOf('**Contact tools cost credits')).trim();
+  const a = link(read('claude-plugin/skills/lookout/references/finding.md'));
+  assert.ok(a.length > 400);
+  assert.equal(a, link(read('claude-skill/lookout/SKILL.md')));
+  for (const f of ['claude-plugin/skills/lookout/SKILL.md', 'claude-skill/lookout/SKILL.md']) {
+    assert.match(read(f), /Never open or scrape LinkedIn/);
+    assert.match(read(f), /Each name links to their LinkedIn profile/);
+    assert.match(read(f), /Finish one account, emails and all, before you start the next/);
+  }
+});
