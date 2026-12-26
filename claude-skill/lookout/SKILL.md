@@ -560,11 +560,11 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 >
 > Open to hearing how?
 >
-> Either way, hope the new folks settle in fast.
+> Either way, may nobody ask you about deductibles at dinner.
 
-**Why it works:** It gives them credit for how they do it today, then asks about the one part they may not have pictured yet. They see somebody like them on the other side of it. There's no joke, so nothing gets in the way.
+**Why it works:** It gives them credit for how they do it today, then asks about the one part they may not have pictured yet. They see somebody like them on the other side of it. It stays plain until the last line, so the joke never gets in the way of the question.
 
-**Take this:** in this order. What changed, in one line. "No idea if this is a thing for you," how people usually handle it, and a few words of credit. One poke the bear question, "how are you making sure..." or "how are you keeping...", pointed at the spot where that gets hard. A real customer who was in a similar spot, what they brought in and what's different now, with the likely no answered with "no" or "without." "Open to hearing how?" Then "Either way," and one warm, plain line about what they've got going on. No joke anywhere. Every word about the customer has to be true. If no customer had the same problem, use a different email. Leave out the seller's name and the product's name.
+**Take this:** in this order. What changed, in one line. "No idea if this is a thing for you," how people usually handle it, and a few words of credit. One poke the bear question, "how are you making sure..." or "how are you keeping...", pointed at the spot where that gets hard. A real customer who was in a similar spot, what they brought in and what's different now, with the likely no answered with "no" or "without." "Open to hearing how?" Then "Either way," and one small, silly wish from their own workday, like "may nobody ask you about deductibles at dinner." That's the only smile in the email. Make up a new one each time. It's never about them, and never "settle in," "good luck" or "goes well." If the news is sad for anybody, make it kind instead. Every word about the customer has to be true. If no customer had the same problem, use a different email. Leave out the seller's name and the product's name.
 
 #### 13. The Quick Note
 
