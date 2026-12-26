@@ -14,7 +14,7 @@ No keys, no hosting. It runs in your own Claude account.
 2. Paste `joshuabraungit/lookout`. Then open **Lookout** in the list and add it.
 3. Start a new chat and say, "Lookout, my website is yourcompany.com. Find me new accounts every Monday."
 
-That's it. You get the company, why now, who to reach and the emails, all in one go. Every Monday, you get new ones. Copy the emails into whatever you use for email and hit send. Or connect Gmail or Outlook and okay each one in Claude. Nothing goes out until you say so.
+That's it. You get the company, why now, who to reach and the emails, all in one go. Every Monday, you get new ones. Copy the emails into whatever you use for email and hit send. Or [send them from Claude](#send-from-your-own-email-optional). Nothing goes out until you say so.
 
 **New to this?** The [step-by-step tutorial](https://joshbraun.com/lookout/start/) has a picture for every step.
 
@@ -23,6 +23,21 @@ That's it. You get the company, why now, who to reach and the emails, all in one
 The emails work with Gmail, Outlook or anything else, and you don't have to connect anything. The Monday run needs a paid Claude plan, and uses some of it.
 
 **Can't add plugins?** Copy [this file](claude-skill/lookout/SKILL.md) into a Claude chat with web search on, and add your website. You get the accounts and the emails, ready to copy.
+
+## Send from your own email (optional)
+
+Copy and paste works with any email. If you'd like to skip it, connect yours and okay each email in Claude.
+
+1. In [Plugins](https://claude.ai/plugins), connect **Gmail**, or **Microsoft 365** for Outlook. On a company account, IT may need to turn on sending for Outlook.
+2. In the chat with your emails, say, "Send these from my email."
+3. Lookout shows you the whole email and asks, "Send it, change it, or skip it?"
+
+- **One yes, one email.** Change it, and it shows you the new one and asks again. There's no setting to skip the yes.
+- **It looks for a reply first.** If they wrote back, the rest of their emails stop.
+- **Say "what's due?"** to see the next ones. On a paid Claude plan, it can show you each weekday morning.
+- **It needs a work email.** Your data provider can find it, or you can type it in. It never guesses.
+
+The [tutorial](https://joshbraun.com/lookout/start/#send) has pictures. The rules it follows are in [sending.md](claude-plugin/skills/lookout/references/sending.md).
 
 ## Run it for a team (about an hour)
 
