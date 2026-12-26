@@ -7,10 +7,10 @@ The app finds companies with something going on, checks the facts, writes the em
 1. **Check that you can.** You need a tool that makes artifacts, saves data in them and lets them use connected apps. If you don't have one, say so in one line and do it in the chat.
 2. **Look for one they already have.** List their artifacts and look for one called **Lookout** with saved accounts and emails in it. If it's there, add to it. Never make a second one.
 3. **Get the file.** It's [app/index.html](../app/index.html), next to these instructions. Read it before you use it. Never retype it, shorten it or write your own version.
-4. **Make a private artifact** from that file, called **Lookout**, with the file as index.html and the icon binoculars. Then declare what it uses, exactly this and nothing more:
+4. **Make a private artifact** from that file, called **Lookout**, with the file as index.html and the icon binoculars. Then declare what it uses, exactly this and nothing more. Leave out the Lusha part if they don't have Lusha connected:
 
 ```json
-{"db": {}, "desktop": {}, "sample": {"webSearch": true}, "mcp": {"servers": [{"server": "Gmail", "tools": ["search_threads", "get_thread", "send_message"]}]}}
+{"db": {}, "desktop": {}, "sample": {"webSearch": true}, "mcp": {"servers": [{"server": "Gmail", "tools": ["search_threads", "get_thread", "send_message"]}, {"server": "Lusha", "tools": ["contacts_search", "prospecting_contact_enrich"]}]}}
 ```
 
 5. **Put in what they told you,** in settings, as below. If you already found companies in this chat, put those in too.
@@ -50,6 +50,7 @@ Write each company's emails first and the company last, so nothing shows up half
 
 - **The app does the sending.** Their tap on "Send it" is the yes to that email. Don't send an email from the chat that's also in the app, or somebody gets it twice.
 - **"Check the facts in my app."** Open the page behind each fact, all the way through. Fix what's wrong in the company and in the emails that haven't gone out, and say what you changed.
+- **"Find the emails for my app."** The app looks up work emails with Lusha by itself. If they use something else, like Apollo, ZoomInfo or Clay, you do it. Say it may use their credits, once, and wait for a yes. Look up only the people in the app who have no address, get work emails and no phone numbers, make sure the name and company match, and put each one in the account as "email." Never guess.
 - **"Add these to my app."** Put the new companies in the same way.
 - **"Update my Lookout app."** Get the file again and publish it as a new version of the same artifact, with the same declaration. Don't touch what's saved in it. Their companies, emails and settings stay.
 - **Offer Mondays,** once, after they've got the app: "Want new companies in there every Monday?" If they say yes, set it up the way SKILL.md says. You find them and check them, then add the new companies to it and show them in the chat like always. Put the app's link in the Monday task. A scheduled run never sends, and never changes an email that's already there.

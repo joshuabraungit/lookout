@@ -35,7 +35,7 @@ h2{font-size:36px;font-weight:500;line-height:1.05;margin:0 0 4px}h3{font-size:1
 article{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;width:100%;border:0;border-radius:14px;padding:13px 18px;min-height:52px;text-align:left}
 .top b{font:500 18px/1.3 Newsreader,Georgia,serif;flex:1 1 180px}.top span{font-size:13.5px;font-weight:400;color:var(--soft)}.top .now{color:var(--ink);font-weight:600}
-.in{padding:2px 18px 18px}.to{border-top:1px solid var(--line);padding-top:12px;margin-bottom:12px}
+.in{padding:2px 18px 18px}.to p .tiny:first-child{padding-left:0!important}.to{border-top:1px solid var(--line);padding-top:12px;margin-bottom:12px}
 .body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;line-height:1.55;margin:0 0 16px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.say{margin:12px 0 0}
 label{display:block;font:500 14px/1.4 Inter,sans-serif;margin:12px 0 5px}
@@ -509,14 +509,13 @@ const QUICK = [['Shorter', 'Make it shorter. Cut at least a third of the words.'
 function inside(e, a) {
   const ed = edits[e.id], working = busy[e.id], box = h('div', {});
   box.append(toLine(a, e));
-  if (!isLive() && !me?.practice && e.status === 'waiting') box.append(practiceBox(e));
   const say = note[e.id] ? h('p', { class: 'say ui', role: 'status' }, note[e.id]) : '';
   if (ed?.on) { box.append(editor(e, ed, working), say); return box; }
   const v = ed || e; // a rewrite you haven't kept yet, or the email
   box.append(h('p', { class: 'subj' }, v.subject), h('p', { class: 'body' }, v.body));
   if (ed) box.append(h('div', { class: 'row' }, h('button', { class: 'go', disabled: !!working, onclick: () => keep(e, ed) }, 'Keep it'), h('button', { disabled: !!working, onclick: () => { delete edits[e.id]; note[e.id] = ''; redraw(); } }, 'Go back'), h('button', { disabled: !!working, onclick: () => { ed.on = true; note[e.id] = ''; redraw(); } }, 'Change it more')));
   else if (e.status !== 'waiting') box.append(h('div', { class: 'row' }, h('button', { disabled: !!working, onclick: () => save(e, { status: 'waiting', again: true, practice: false }, '') }, 'Put it back'), h('button', { class: 'bare', onclick: (ev) => copy(e, ev.currentTarget) }, 'Copy')));
-  else box.append(factLine(a, e),
+  else box.append(factLine(a, e), needMine === e.id && !isLive() && !me?.practice ? practiceBox(e) : '',
     h('div', { class: 'row' }, h('button', { class: 'go', disabled: !!working || !!a.halt, onclick: () => sendIt(e) }, working === 'send' ? 'Sending' : 'Send it'), h('button', { disabled: !!working, onclick: () => { edits[e.id] = { subject: e.subject, body: e.body, ask: '', on: true }; note[e.id] = ''; redraw(); } }, 'Change it'), h('button', { disabled: !!working, onclick: () => save(e, { status: 'skipped' }, '') }, 'Skip it'), h('button', { class: 'bare', onclick: (ev) => copy(e, ev.currentTarget) }, 'Copy')),
     h('div', { class: 'row quick' }, ...QUICK.map(([name, ask]) => h('button', { disabled: !!working, onclick: () => rewrite(e, { subject: e.subject, body: e.body, ask, on: false }) }, name))));
   if (working === 'rewrite') box.append(h('p', { class: 'say ui', role: 'status' }, 'Rewriting it. Give me a few seconds.'));
@@ -535,7 +534,11 @@ function sendIt(e) {
   if (busy[e.id]) return;
   const a = accounts.find((x) => x.id === e.account), to = goesTo(a), say = (t) => { note[e.id] = t; redraw(); };
   if (/\{first\}/.test(e.body)) return say('Swap {first} for their name before you send it. Tap "Change it."');
-  if (!goodAddress(to)) return say(isLive() ? `Add ${a.person ? `${firstName(a)}'s` : 'their'} email address first.` : 'Add your own email first, so it knows where to send the practice ones.');
+  if (!goodAddress(to)) {
+    if (!isLive()) { needMine = e.id; return say(''); }
+    if (!lusha || !a.person) typed[a.id] = a.email || '';
+    return say(`It needs ${a.person ? `${firstName(a)}'s` : 'their'} email first. ${lusha && a.person ? 'Tap "Find the email with Lusha," up top.' : 'Add it up top.'}`);
+  }
   if (looking2[a.id]) return say("It's still checking the facts. Give it a minute.");
   send({ ...e }, to);
 }
@@ -639,7 +642,7 @@ const firstName = (a) => (a.person ? a.person.split(/\s+/)[0] : 'They');
 // Practice mode is on until the person turns it off. In practice, every email goes to their own address, whoever's name is on it.
 const isLive = () => me?.live === true;
 const goesTo = (a, m = me) => (m?.live === true ? String(a.email || '').toLowerCase() : String(m?.practice || '').toLowerCase());
-let asking = false, turning = false, askFor = '';
+let needMine = '', asking = false, turning = false, askFor = '';
 function banner() {
   const b = $('test'), live = isLive(); b.className = `ui${live ? ' live' : ''}`; b.hidden = !me && !accounts.length;
   if (asking) { b.replaceChildren(h('div', { class: 'ask2' }, h('p', {}, h('b', {}, 'Turn on real sending? '), "Each email goes to the person it's written to. Nothing goes out unless you tap Send it, and it goes right away when you do."), h('p', { style: 'margin:6px 0 10px' }, 'The ones you sent for practice go back to waiting, so you can send them for real.'),
@@ -663,25 +666,58 @@ async function goLive() {
 }
 function practiceBox(e) {
   const i = h('input', { id: `mine-${e.id}`, type: 'email', value: askFor, placeholder: 'you@yourcompany.com', autocapitalize: 'none', autocomplete: 'email', oninput: (ev) => { askFor = ev.target.value; } });
-  return h('form', { class: 'to', noValidate: true, onsubmit: async (ev) => { ev.preventDefault(); i.blur(); const v = askFor.trim().toLowerCase(); if (!goodAddress(v)) { note[e.id] = "That doesn't look like an email address. Check it and try again."; redraw(); return; } try { await keepMe({ practice: v }); note[e.id] = ''; delete e.wantsMine; } catch { note[e.id] = "That didn't save. Try it again."; } redraw(); } },
-    h('label', { htmlFor: i.id, style: 'margin-top:0' }, "What's your own email?"), h('div', { class: 'ask' }, i, h('button', { type: 'submit' }, 'Save')), h('p', { class: 'soft ui', style: 'margin:6px 0 0' }, "Practice emails go there. If you've got a second address, use that one. Then you can write back and see what happens."));
+  return h('form', { class: 'to', noValidate: true, onsubmit: async (ev) => { ev.preventDefault(); i.blur(); const v = askFor.trim().toLowerCase(); if (!goodAddress(v)) { note[e.id] = "That doesn't look like an email address. Check it and try again."; redraw(); return; } try { await keepMe({ practice: v }); needMine = ''; note[e.id] = 'Got it. Now tap Send it.'; } catch { note[e.id] = "That didn't save. Try it again."; } redraw(); } },
+    h('label', { htmlFor: i.id, style: 'margin-top:0' }, 'Where should your practice emails go?'), h('div', { class: 'ask' }, i, h('button', { type: 'submit' }, 'Save')), h('p', { class: 'soft ui', style: 'margin:6px 0 0' }, `This one won't go to ${firstName(accounts.find((x) => x.id === e.account) || {}).replace('They', 'them')}. While you're practicing, every email comes to you.`));
 }
 const saveAccount = async (a, change) => { await db.doc(`accounts/${a.id}`).update(change); Object.assign(a, change); const now = accounts.find((x) => x.id === a.id); if (now) Object.assign(now, change); }; // the list may have been swapped for a new one while we waited
 
 function toLine(a, e) {
   if (e.status === 'sent') return h('p', { class: 'to ui' }, h('b', {}, 'To: '), e.practice ? `you, for practice (${e.sentTo})` : e.sentTo || a.person);
-  const now = a.email && typed[a.id] === undefined;
-  if (now) return h('p', { class: 'to ui' }, h('b', {}, 'To: '), `${a.person ? `${a.person}, ` : ''}${a.email} `, h('button', { class: 'bare tiny', onclick: () => { typed[a.id] = a.email; redraw(); } }, 'Change'), isLive() ? '' : h('br'), isLive() ? '' : h('span', { class: 'soft' }, me?.practice ? `For practice, it goes to ${me.practice}.` : 'For practice, it only goes to you.'));
+  const who = a.person || `the ${a.title}`, small = (t, f) => h('button', { class: 'bare tiny', disabled: !!finding[a.id], onclick: f }, t), edit = () => { typed[a.id] = a.email || ''; redraw(); };
+  if (typed[a.id] !== undefined) return addressBox(a, e);
+  return h('div', { class: 'to ui' }, h('p', { style: 'margin:0' }, h('b', {}, 'To: '), a.email ? `${who}, ${a.email} ` : `${who} `, a.email ? small('Change', edit) : ''),
+    a.email ? '' : finding[a.id] ? h('p', { class: 'busy', role: 'status', style: 'margin:6px 0 0' }, dot('now'), `Looking up ${a.person ? `${firstName(a)}'s` : 'their'} email.`)
+      : h('p', { style: 'margin:0' }, ...(a.person && lusha ? [small('Find the email with Lusha', () => findAddress(a)), ' '] : []), small(a.person && lusha ? 'Type it in' : 'Add their email', edit)),
+    a.found ? h('p', { class: 'soft', style: 'margin:0' }, a.found) : '',
+    isLive() || !me?.practice ? '' : h('p', { class: 'soft', style: 'margin:0' }, `Practice mode, so this one goes to ${me.practice}.`));
+}
+function addressBox(a, e) {
   const id = `addr-${e.id}`, i = h('input', { id, type: 'email', value: typed[a.id] || '', placeholder: 'name@company.com', autocapitalize: 'none', autocomplete: 'off', oninput: (ev) => { typed[a.id] = ev.target.value; } });
   return h('form', { class: 'to', noValidate: true, onsubmit: (ev) => { ev.preventDefault(); i.blur(); setAddress(a, e); } }, h('label', { htmlFor: id, style: 'margin-top:0' }, a.person ? `What's ${firstName(a)}'s email?` : "What's their email?"),
-    h('div', { class: 'ask' }, i, h('button', { type: 'submit' }, 'Save')), h('p', { class: 'soft ui', style: 'margin:6px 0 0' }, isLive() ? 'It never guesses one, and it needs this before it can send.' : "It never guesses one. You can leave this blank while you're practicing."));
+    h('div', { class: 'ask' }, i, h('button', { type: 'submit' }, 'Save'), h('button', { class: 'bare', type: 'button', onclick: () => { delete typed[a.id]; redraw(); } }, 'Not now')));
+}
+// Looks up a work email with Lusha, if the person has it connected. Never a guess: right name, right company, marked as a work address.
+const finding = {}; let lusha = false;
+const WHY = { suggested_next_tool: 'none', use_case: 'contact_lookup', gtm_play: 'signal based prospecting: finding the work email of one person at a company with something new going on' };
+const lushaSays = (r) => { for (const b of list(r.content)) { const t = str(b.text, 200000), i = t.indexOf('{"requestId"'); if (i >= 0) { try { return JSON.parse(t.slice(i)); } catch { /* try the next one */ } } } return r.payload && typeof r.payload === 'object' ? r.payload : {}; };
+async function findAddress(a) {
+  if (finding[a.id] || !a.person) return;
+  finding[a.id] = true; a.found = ''; draw();
+  const bits = a.person.replace(/,.*$/, '').split(/\s+/), low = (x) => str(x, 100).toLowerCase(), missing = `Lusha doesn't have a work email for ${firstName(a)} at ${a.name}. Type it in if you have it.`;
+  let change = {}, words4 = '';
+  try {
+    const mcp = await claude.use('mcp'); if (!mcp) throw 0;
+    const seen = lushaSays(await mcp.callTool('Lusha', 'contacts_search', { ...WHY, contacts: [{ first_name: bits[0], last_name: bits[bits.length - 1], company_name: a.name }], enrich: false, reason_for_invocation: 'Find the one person the seller picked, with no emails or phones yet.' }));
+    const c = list(seen.results).find((x) => low(x?.lastName) === low(bits[bits.length - 1]) && low(x?.firstName).slice(0, 3) === low(bits[0]).slice(0, 3) && (same(x?.company?.name).startsWith(same(a.name)) || same(a.name).startsWith(same(x?.company?.name) || '-')));
+    if (!c || !list(c.canReveal).some((x) => x?.field === 'emails')) words4 = missing;
+    else {
+      const got = lushaSays(await mcp.callTool('Lusha', 'prospecting_contact_enrich', { ...WHY, ids: [c.id], reveal: ['emails'], waterfallEnabled: false, reason_for_invocation: 'Get only the work email for the one person the seller picked. No phone.' }));
+      const m = list(list(got.results).find((x) => x?.id === c.id)?.emails).find((x) => x?.type === 'work' && goodAddress(str(x.email, 200)));
+      if (!m) words4 = missing;
+      else if (list(me?.never).includes(plain(m.email))) words4 = 'This person asked not to be emailed, so I left it out.';
+      else { change = { email: m.email }; words4 = 'From Lusha.'; const li = str(c.socialLinks?.linkedin, 300); if (/^https:\/\/([a-z]+\.)?linkedin\.com\/in\//.test(li)) change.linkedin = li; }
+    }
+    if (!me?.findEmails) await keepMe({ findEmails: true });
+  } catch (err) { const c = err?.code; words4 = c === 'server_not_connected' || c === 'needs_reauth' ? 'Connect Lusha in Claude first, under Plugins. Or type it in.' : "I couldn't look that up just now. Try again, or type it in."; }
+  try { await saveAccount(a, { ...change, found: words4 }); } catch { a.found = "That didn't save. Try it again."; }
+  delete finding[a.id]; draw();
 }
 async function setAddress(a, e) {
   const v = (typed[a.id] || '').trim();
   if (!v && !a.email) { delete typed[a.id]; redraw(); return; }
   if (!goodAddress(v)) { note[e.id] = "That doesn't look like an email address. Check it and try again."; redraw(); return; }
   if (list(me?.never).includes(plain(v))) { note[e.id] = 'This person asked not to be emailed, so I left it out.'; redraw(); return; }
-  try { await saveAccount(a, { email: v, ...(a.halt && ['bounce', 'gone'].includes(a.halt.kind) && plain(v) !== plain(a.email) ? { halt: null } : {}) }); delete typed[a.id]; note[e.id] = ''; } catch { note[e.id] = "That didn't save. Try it again."; }
+  try { await saveAccount(a, { email: v, found: '', ...(a.halt && ['bounce', 'gone'].includes(a.halt.kind) && plain(v) !== plain(a.email) ? { halt: null } : {}) }); delete typed[a.id]; note[e.id] = ''; } catch { note[e.id] = "That didn't save. Try it again."; }
   redraw();
 }
 
@@ -890,7 +926,7 @@ function dates() { return DAYS.map((n) => { const d = new Date(); if (d.getDay()
 // ---- The second look ----
 // A fresh search goes over every fact while the person reads. What doesn't match gets fixed or taken out before anything can be sent.
 const looking2 = {}; // accountId -> true while it's checking
-const claims = (a) => [['size', a.size, ''], ...(a.person ? [['person', `${a.person} is ${a.title} at ${a.name} now`, a.personUrl || '']] : []), ...list(a.why).map((w, i) => [`why${i}`, [w.text, w.more].filter(Boolean).join(' '), w.url]), ...list(a.facts).map((f, i) => [`fact${i}`, f.text, f.url])].filter(([, text]) => text);
+const claims = (a) => [['size', a.size, ''], ...(a.person ? [['person', `${a.person} is ${a.title} at ${a.name}, or is about to start`, a.personUrl || '']] : []), ...list(a.why).map((w, i) => [`why${i}`, [w.text, w.more].filter(Boolean).join(' '), w.url]), ...list(a.facts).map((f, i) => [`fact${i}`, f.text, f.url])].filter(([, text]) => text);
 async function checkFacts(a) {
   if (looking2[a.id]) return;
   looking2[a.id] = true; draw();
@@ -1001,7 +1037,9 @@ async function one(c) {
   await db.doc(`accounts/${id}`).set(a); // last, so a company never shows up half done
   if (!accounts.some((x) => x.id === id)) accounts.push({ ...a, id });
   await drop('');
-  checkFacts(accounts.find((x) => x.id === id)); // runs on its own while they read
+  const now = accounts.find((x) => x.id === id);
+  checkFacts(now); // runs on its own while they read
+  if (lusha && me.findEmails && !now.email) findAddress(now); // they said yes to Lusha once already
   return id;
 }
 async function pass(c) { try { await keepMe({ line: me.line.filter((x) => x.name !== c.name), passed: [{ name: c.name, why: 'You passed on them.' }, ...list(me.passed)].slice(0, 60) }); redraw(); } catch { tell("That didn't save. Try it again."); } }
@@ -1038,7 +1076,7 @@ function findView() {
       h('form', { onsubmit: (ev) => { ev.preventDefault(); document.activeElement?.blur(); find(); } },
         ...field('site', 'Your website', { placeholder: 'yourcompany.com', inputMode: 'url', autocapitalize: 'none', autocomplete: 'url' }), ...field('name', 'How do you sign your emails?', { placeholder: 'Sam', autocomplete: 'name' }), ...field('rules', 'Anybody to skip, or anything it should know? (Optional)', { placeholder: 'Skip banks. 200 people or more.' }),
         h('div', { class: 'row', style: 'margin-top:16px' }, h('button', { class: 'go', type: 'submit' }, line.length ? 'Find more' : 'Find companies'))),
-      line.length ? '' : say, h('p', { class: 'soft ui say' }, 'It uses your own Claude plan.'), h('p', { class: 'soft ui' }, 'Lookout is by Josh Braun, creator of the ', link('https://joshbraun.com/courses/badass-b2b-growth-guide/', 'Badass B2B Growth Guide'), '.')]),
+      line.length ? '' : say, lusha && me?.findEmails !== undefined ? h('p', { class: 'soft ui say' }, me.findEmails ? 'It looks up emails with Lusha for the companies you pick. That uses about two credits each. ' : "It doesn't look up emails on its own. ", h('button', { class: 'bare tiny', onclick: async () => { try { await keepMe({ findEmails: !me.findEmails }); redraw(); } catch { tell("That didn't save. Try it again."); } } }, me.findEmails ? 'Turn that off' : 'Turn it on')) : '', h('p', { class: 'soft ui say' }, 'It uses your own Claude plan.'), h('p', { class: 'soft ui' }, 'Lookout is by Josh Braun, creator of the ', link('https://joshbraun.com/courses/badass-b2b-growth-guide/', 'Badass B2B Growth Guide'), '.')]),
     off.length ? h('div', {}, h('h3', {}, 'Taken off your list'), ...off.map((a) => h('p', {}, a.name, ' ', h('button', { class: 'bare', onclick: () => takeOff(a, false) }, 'Put it back')))) : '',
     passed.length ? h('details', { class: 'say' }, h('summary', { class: 'ui soft' }, `Left off (${passed.length})`), h('ul', {}, ...passed.map((x) => h('li', {}, h('b', {}, x.name), `. ${x.why}`)))) : '');
 }
@@ -1063,6 +1101,7 @@ async function start(kept) {
   let gotA = false, gotE = false;
   let first = true;
   const ready = () => { if (gotA && gotE) { clearTimeout(slow); draw(); if (first) { first = false; checkMail(); } } };
+  window.claude?.use('mcp').then(async (m) => { const x = (await m?.listTools?.())?.servers || []; lusha = x.some((y) => y.server === 'Lusha' && y.authStatus !== 'needs_reauth' && list(y.tools).length); if (lusha && gotA && gotE) draw(); }).catch(() => {});
   db.doc('settings/me').get().then((d) => { if (d.exists && !me) { me = d.data(); if (!hunt) { form = null; if (gotA && gotE) draw(); } } }).catch(() => {});
   db.collection('accounts').orderBy('order').onSnapshot((s) => { accounts = s.docs.map((d) => ({ ...d.data(), id: d.id })); gotA = true; ready(); }, fail);
   db.collection('emails').onSnapshot((s) => { emails = s.docs.map((d) => ({ ...d.data(), id: d.id })); gotE = true; ready(); }, fail);

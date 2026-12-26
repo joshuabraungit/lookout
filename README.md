@@ -30,6 +30,7 @@ The emails work with Gmail, Outlook or anything else, and you don't have to conn
 - **You start in practice mode.** Every email goes to you until you turn on real sending.
 - **You okay every email.** Nothing goes out until you tap send.
 - **It checks its facts twice.** The second look runs while you read, and it tells you what it couldn't confirm.
+- **It finds their email.** Got Lusha connected? Tap once. With Apollo, ZoomInfo or Clay, say "Find the emails for my app" in the chat. No data provider? Type it in.
 - **It looks for a reply first.** If they wrote back, the rest of their emails stop.
 - **On a computer,** "Install as app" gives it its own window.
 
