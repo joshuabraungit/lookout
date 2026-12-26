@@ -1115,7 +1115,7 @@ function redraw() {
   $('view').replaceChildren(...(hunt?.on && !(me?.profile && screen === '') ? busy() : screen === 'start' ? start1() : screen === 'plan' ? plan() : theList()), madeBy());
   const again = held && scrollY > 0 && document.getElementById(held.id); if (again) scrollBy(0, again.getBoundingClientRect().top - top);
 }
-const GUIDE = 'https://joshbraun.com/courses/badass-b2b-growth-guide/';
+const GUIDE = 'https://joshbraun.com/shop';
 const madeBy = () => h('p', { class: 'soft ui', style: 'margin-top:44px' }, 'Lookout is by Josh Braun, creator of the ', link(GUIDE, 'Badass B2B Growth Guide'), '.');
 const busy = () => [h('h1', {}, 'Looking.'), wait(hunt.step, hunt.began), theLog(), h('p', { class: 'soft ui say' }, 'Keep this open while it works.'), bare('Stop', () => hunt.stop.abort())];
 const field = (key, label, props) => { const i = h('input', { id: `f-${key}`, value: form[key], oninput: (ev) => { form[key] = ev.target.value; }, ...props }); return [h('label', { htmlFor: i.id }, label), i]; };
