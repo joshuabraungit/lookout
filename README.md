@@ -50,7 +50,7 @@ A thin week gets a short note. It never pads the list. If something big happens 
 2. **Checks every day:** job posts, news, SEC filings, earnings calls, company websites, and what companies say about new laws, for new accounts and for the ones you upload.
 3. **Ranks what it finds.** Fresh beats old. Signals that stack beat one big one. An account you've seen only comes back if something new happened. The math is in [`lib/score.js`](lib/score.js), in plain sight.
 4. **Opens every source again** before an account makes your list. No link, no signal.
-5. **Writes three or four emails**, each with its own problem and its own template, using [Braun's cold email skills](rules/email-rules.md).
+5. **Writes three or four emails**, each with its own problem, sent to the person who lives with it. They're modeled on a [swipe file of 15 emails](rules/email-rules.md) that works, and a second reader checks each one before you see it.
 6. **Learns.** Reply "not a fit" or "stop showing me banks" and it remembers.
 
 It also posts to Slack, HubSpot, Salesforce or any webhook, has a small API, and plugs into Claude so you can ask, "Who should I contact today?"

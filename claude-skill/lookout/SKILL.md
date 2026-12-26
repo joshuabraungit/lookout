@@ -189,100 +189,331 @@ Name the person only if a page you opened, or a search result from the company i
 
 - Don't use it while you're finding, checking or ranking accounts. Use it only for the people who made the list.
 - The first time, show the list, then ask in one line: "I can look up their work emails with {tool}. It may use your credits. Okay?" Remember the answer and don't ask again.
-- Once they've said okay, look up the first person at each account and show the address with their name.
-- One person per account, and one lookup each. Don't add anybody to a list, a sequence or a CRM.
+- Once they've said okay, look up the people the emails are for and show each address with their name.
+- Two people per account at most, and one lookup each. Don't add anybody to a list, a sequence or a CRM.
 - If it has no email for them, say so in a few words and move on.
 
 **No contact tool connected?** The first time only, add one line under the list: "Want their work emails too? If you use Apollo, ZoomInfo, Clay or Lusha, here's how to connect it: joshbraun.com/lookout/start#data." Don't bring it up again unless they ask.
 
-## Step 6. Write three or four emails for each person
+## Step 6. Write three or four emails for each account
 
 Read all of this first. Then write one account's emails, check them, and only then start the next.
 
 **The idea underneath.** Don't assume the seller can help. This is someone who might have a problem, and the email finds out. No is a fine answer.
 
-### The plan for one person
+### Plan the account first
 
-Write three or four emails to each person. Every email gets its own problem **and** its own template, so no two are alike.
+Write three or four emails for each account. Every email gets its own problem and its own email from the swipe file, so no two are alike.
 
-1. **List the problems first.** Write down each separate problem the seller's product solves that this account might really have. Four good ones means four emails, three means three. If only two hold up, write two. Never split one problem in half to get to four.
-2. **Give each problem the template that suits it.** Use each template once.
+1. **List the problems.** Write down each separate problem the seller's product solves that this account might really have. If you need "and" to describe it, it's two problems. Four good ones means four emails, three means three. If only two hold up, write two. Never split one in half to get to four.
+2. **Match each problem to the person who lives with it.** The one who gets the questions, does the task or answers for the number. A chief people officer thinks about a whole new benefits team. The benefits manager thinks about the phone ringing.
+   - If one person lives with all of them, write them all to that person.
+   - If two people do, split the emails between them. Never write the same problem to both, and never to more than two people at an account.
+   - No name for one of them? Give the title, and start with "{first}."
+3. **Pick the email from the swipe file** that fits each problem. Use each one once. The problem closest to the why now goes first.
+4. **Spread them out.** One person gets Day 1, 4, 10 and 17. With two people, the first gets Day 1 and Day 10, and the second gets Day 4 and Day 17.
+5. **Use a different customer in each email** when you can.
 
-| Day | Template | Give it the problem where... |
-| --- | --- | --- |
-| 1 | **Peer story** | a customer who looks like them had the same problem |
-| 4 or 5 | **Quick note** | a customer has a result you can say in one breath |
-| 10 to 12 | **Running joke** | you've got the best joke from their world |
-| 17 to 19 | **Poke** | you have no customer to point to |
+### Find the line, don't make it up
 
-3. **Move them around when it helps.** The order above is a good start. The problem closest to the why now always goes first, in whatever template it needs. With three problems, keep the running joke and pick the two others that fit best.
-4. **No customer who fits?** Then the peer story and the quick note are out. Write a running joke and a poke. If there's a third problem, write a second running joke with a different joke.
-5. **Don't lean on one customer.** Use a different customer in each email when you can.
+The best cold emails aren't written. They're found. Before you write, look for how people talk about this problem:
 
-### The running joke: pick two things before you write a word
+- the quotes in the seller's case studies
+- reviews of the seller's product, and of the usual way of doing it, on review sites and app stores
+- forums, trade sites and surveys where people in this job talk to each other
 
-1. **One problem per email.** List the separate problems the seller's product solves. Give each one its own email. If you need "and" to describe it, it's two problems.
-2. **One bit per email.** A bit is one joke or comparison, and it runs from the subject line to the last line. Take it from the reader's world, or from the problem itself. A law firm gets "present my case." People with security clearances get a classified file. A benefits team stuck in meetings gets a Broadway run, eight shows a week. Never use the same bit twice in one set.
+Use up to three searches, on top of the others. You're looking for the shortcuts, the workarounds, the question that won't stop coming, and the part where they laugh at themselves.
 
-If you can't find a bit that fits, pick a different problem. Never bolt a joke onto the end.
+Then use what you found in your own words. "We've all done it" is fine. Never say or hint that this person does it, and put quote marks only around words you read. A survey number is fine if you opened the page. If you find nothing good, use a different email. Never invent an insider line.
 
-### The running joke, in this order
+### What every email needs
 
-1. **Subject.** One to five words, already in the bit.
-2. **The opening.** "{First name} - " then the why now and the bit together. The joke is about the thing being hard or confusing. It's never about the reader or their team.
-3. **The question.** On its own line, right after the opening. "How are you..." or "How's your team..." It points at the one problem, in a neutral way, and lets them decide whether they have it.
-4. **Who we are.** One plain sentence on what we do, still in the bit. Answer one likely objection with "no" or "without."
-5. **Proof.** One real customer and one real result, both in pages you opened. Pick a customer who had this same problem, and as close to the reader's kind of company as you can get. If there isn't one, say how teams usually handle this, why that makes sense, and one side effect that comes with it. Never invent a customer, and never write "others" as if it were proof.
-6. **The ask and the way out.** Ask to show them something small. Then let them off the hook with the last line of the bit.
+1. **A why now.** Something that changed, in one line.
+2. **A poke-the-bear question,** right after it. It takes them from "I'm all set" to "hmm, I'm not sure." It asks how they do it today, and every honest answer is fine.
+3. **Levity.** One line that explains the problem or makes it normal.
+4. **How it makes their day better.** What their week looks like after, not what the product does.
+5. **Their objection, answered** before they raise it.
 
-80 words or under. End with the seller's first name and nothing else.
+Then a small ask, like "Might this be helpful?" or "Worth a look, or all set?"
 
-### What that looks like
+A few of the short ones leave some of these out on purpose. The swipe file says which.
 
-The company, the customer and the numbers here are made up.
+**Say what it is.** They've never heard of the seller. The first time you name the product, say what it is in a few plain words: "our online benefits guide, ALEX," not "ALEX." If a stranger could think it's a person, a pill or a software update, fix it.
 
-> **Subject: Need to know**
+### Read it back as them
+
+Do this for real, one email at a time. You're the person getting it. You're busy, you're standing in line at the deli, and you don't know this seller.
+
+1. **Where do you stop reading?** If it's before the question, cut what's in the way.
+2. **What's the no you're already typing?** Find the line that answers it. If there isn't one, write it.
+3. **Does the question make you wonder, or make you defend yourself?**
+4. **Did you smile?** Is it about the situation, and never about them?
+5. **Do you know what they're selling?** Not for the ones that leave it out on purpose.
+6. **Could this go to anybody else?** If the opening works for another company, it isn't about them.
+7. **Is every fact on a page you opened? Does anything promise they'll be helped?** "We'll make your team faster" assumes too much. Ask, or show what happened for somebody else.
+8. **Is it 80 words or under, with none of the words below?** Count them.
+
+If you have to talk yourself into a yes, it's a no. Rewrite it and read it again. If it still doesn't work, use a different email from the swipe file. The seller only sees the ones that pass, and never hears about the rest.
+
+### The swipe file
+
+Fifteen emails that work, and why. Don't copy the words. Work out why each one lands, then build that same feeling out of this reader's world. The companies, people and numbers in them are made up.
+
+**Why these work**
+
+- **Pushed people push back.** An email that decides "you need this" gives them something to push against. A question doesn't.
+- **People trust their own conclusions.** Put them in the moment and let them notice. Never announce the problem.
+- **Blame the change, never the person.** New people, new plans, a bigger building. Nobody did anything wrong. Something changed.
+- **The head nod comes before the product.** "Ha, I do that" makes them wonder what you have. No nod, no need.
+- **There's a voice in their head typing a no.** Answer it in one short line, usually with "no" or "without," before they get to it.
+- **A smile lowers the guard.** The joke explains the problem, or it's on us. It's never about them.
+- **An easy no gets more answers.** Mean it. If they've got it handled, that's good news.
+
+**Pick the one that fits**
+
+| Use | When |
+| --- | --- |
+| 1. The Metaphor | the problem is easier to get through something everybody knows |
+| 2. The Scene | the problem happens at a certain time, in a certain place |
+| 3. The Deli Line | they do this today in one of a few normal ways, and the seller's is a newer one |
+| 4. The Elephant | a smart person's first thought is "we'll just use..." |
+| 5. The Insider Line | you found the small, silly thing everyone in their spot does |
+| 6. The Thing They're Proud Of | they just made or opened something, and the topic is touchy |
+| 7. The Pile-Up | something that's easy at ten gets hard at a hundred |
+| 8. The Dot | you found a real number about them they likely haven't added up |
+| 9. The Suspicious Number | the proof is so good it makes people squint |
+| 10. The New Thing | they've never seen a product like this |
+| 11. The Joke On Us | there's something a little awkward about the seller writing to them |
+| 12. The Peer | a customer who looks just like them had this same problem |
+| 13. The Quick Note | a customer has a result you can say in one breath |
+| 14. The Running Joke | one joke from their world can carry the whole email |
+| 15. The Poke | there's no customer to point to, and the question is enough |
+
+Never bend a problem to fit. Never use two that feel the same in one set, like The Deli Line and The Poke.
+
+If the seller has saved emails that got a reply, look at those first. They're a good sign, and one reply isn't proof, so keep using the others too.
+
+#### 1. The Metaphor
+
+> Subject: rain
 >
-> Dana - 1,800 people with security clearances just joined Harborline, and any benefits guide can still read like a classified file. Nobody wants to admit they're not cleared for "coinsurance."
+> Hi Maya,
 >
-> How are the new folks cracking the code on your plans?
+> Saw Northbeam just launched a fractional CFO practice.
 >
-> We're benefits nerds. We declassify the options in plain English, no decoder ring required.
+> With a new practice to fill, how are you keeping new clients coming in steadily?
 >
-> At Northfield, 62% of people picked the new plan.
+> Referrals are a lot like rain. Wonderful when it comes. Hard to schedule.
 >
-> Want to see the declassified version? If they've cracked it already, this email will self-destruct.
+> Some firms add a sprinkler: steady cold calls. A 12-person firm landed 14 first meetings in 60 days. Here's one of the calls.
 >
-> Sam
+> No long contract, and you approve every word.
+>
+> Worth a look? If the rain's been steady, even better.
 
-### Read each one back and check
+**Why it works:** The metaphor honors what they do now, names the gap kindly, and makes the offer obvious. Once there's rain, nobody has to explain a sprinkler. The last line lets go of the rope and stays in the metaphor.
 
-Do this for real, one email at a time, as the busy person getting it. If you have to talk yourself into a yes, it's a no. Rewrite it and check again.
+**Take this:** one everyday comparison that does three jobs. If it only does one, find another.
 
-1. **One problem?** Say it in five words. If you need "and," it's two emails.
-2. **Does the bit run all the way through?** Subject, opening, who we are, last line. If the joke only shows up in one place, start over.
-3. **Would it make sense sent to somebody in a different spot?** If the opening works for anyone, it isn't about them.
-4. **Is the joke safe?** It's on the situation. It never says or hints that they, their team or their industry do something badly.
-5. **Any promises?** "We'll make your team faster" assumes we can help. Ask how they handle it today.
-6. **Would they smile?** If not, find a better bit.
-7. **80 words or under, and none of the words below?** Count them.
+#### 2. The Scene
 
-### The peer story
+> Subject: Who picks the logger?
+>
+> Josh,
+>
+> Saw you took over supply chain at Fernhill.
+>
+> Friday, 6:40 p.m. A cold shipment reaches a site. Monday at 8, someone opens it. The courier's logger is blinking red.
+>
+> On your shipments, who picks the logger and its settings: your team or the courier?
+>
+> Ours lets QA build the settings once. Whoever packs the box just picks it.
+>
+> If not needed, "we're set" works.
+>
+> P.S. Ours is the only thing in the box with a sense of humor.
 
-The running joke email runs on a bit. This one runs on the problem, with one good smile in the middle. Use it for one email in a set, at most, and only when a real customer had the same problem and a page you opened shows it. It's a good first email to a senior person in the middle of something serious. If there's no matching customer, skip it.
+**Why it works:** A time, a place and one detail. They've lived that Monday, so nobody has to convince them. The product shows up only after they've felt it.
 
-Write it in this order:
+**Take this:** a clock time, a place, a small thing going wrong. Say "picture" if it's imagined. Never write it as if it happened to them.
 
-1. **Subject.** One to four plain words from their world. No joke.
-2. **What they just did.** "Hi {First name}," then one line on the move you saw.
-3. **The problem that move tends to create.** Start with "Not sure if" so it's clearly a guess. Say how people usually handle it and why that's reasonable. Then name the one cost that comes with it, and make that the funny part: one small comparison that shows the cost without grading anyone.
-4. **The choice.** Ask which of two real options they're weighing. Both have to be sensible.
-5. **The peer, and the objection.** Name the customer who was in a similar spot and what's different for them now. Use "no" or "without" to answer the thing the reader is most likely thinking, like "that's more work for my managers." It has to be true for that customer. Then ask if they're open to hearing how.
-6. **The close.** "Either way," and one light line that calls back to the comparison.
+#### 3. The Deli Line
 
-80 words or under. Never name the seller's company, the product or a feature. The customer is the hero, and the product waits for a reply.
+> Subject: after hours
+>
+> Hi Dana,
+>
+> How are you handling calls that come in after hours at your new office in Boca? Do they go to voicemail, an answering service, or do you have a way to schedule the root canal automatically?
 
-> **Subject: Two benefits plans**
+**Why it works:** They're reading in line at the deli, holding number 62. Two of the answers are normal, so nobody's being judged. The third opens a door they may not have known was there. They think of the guy with the toothache all by themselves.
+
+**Take this:** two ordinary ways and one newer one, each said fairly. No pitch, no name, no proof. Then stop, or add one light line. The question does the rest.
+
+#### 4. The Elephant
+
+> Subject: the temporary script
+>
+> Hey Jim,
+>
+> The store platform retires a version every quarter. Yours just hit its date.
+>
+> When the newer one takes over, how are you finding everything still calling the old one?
+>
+> AI can fix any call you show it.
+>
+> The tricky ones hide in that 2022 script someone swore was temporary.
+>
+> I find and move them all, so the next one's a non-event. 35 so far, without pulling developers off their work.
+>
+> Worth a look, or all set for now?
+
+**Why it works:** Ask, "What would make a smart person hit delete?" Agree with it first, so there's nothing to push on. Then point to the part it doesn't cover.
+
+**Take this:** agree, point to what's missing, one line. Never argue.
+
+#### 5. The Insider Line
+
+> Subject: miami half
+>
+> Hi Dana,
+>
+> Saw your post about tracking your meals while you train for the Miami half.
+>
+> At home, you know what went in the pan. When you eat out, how are you figuring out what to enter?
+>
+> With our calorie app, you take a picture of your plate and it estimates the calories. No typing in ingredients. No picking the big chain's version because it's the closest match.
+>
+> Might this be helpful?
+
+**Why it works:** "Ha. I do that." Anyone who's never done it reads right past it, and anyone who has feels understood.
+
+**Take this:** the shortcut or workaround people laugh about. Find it, the way "Find the line" says. If you didn't find a real one, use a different email.
+
+#### 6. The Thing They're Proud Of
+
+> Subject: the short rib grilled cheese
+>
+> Hi Maria,
+>
+> Saw the short rib grilled cheese on the menu at the new spot. That's a sandwich with a fan club in the making.
+>
+> When someone's scrolling for dinner, how are you making sure dishes like that show up?
+>
+> Menu photos are a bit like first dates: people decide in about three seconds.
+>
+> We shoot short videos of your dishes. No closing the kitchen for a day.
+>
+> Here are a few we've made.
+>
+> Might this be helpful?
+
+**Why it works:** Never call the baby ugly. Attack how they do it and they'll protect it. Start with something they're proud of and they wonder instead.
+
+**Take this:** name the real thing they made. Blame the scrolling, not the photos. Show examples instead of making claims.
+
+#### 7. The Pile-Up
+
+> Subject: new bank details
+>
+> Hi Dana,
+>
+> Saw the new office build-out, which means a wave of new vendors.
+>
+> With that many, how are you keeping bank-detail callbacks from piling up?
+>
+> Calling vendors back is like checking IDs at the door: easy for a dinner party, harder for a stadium.
+>
+> Our payment software flags only the payments where bank details changed, so AP calls back on the few that matter. No extra step on everything else.
+>
+> Might this be helpful?
+
+**Why it works:** What they do now is right, and it works at this size. The change made it harder. Fifty callbacks become a handful.
+
+**Take this:** same task, small number, then big number.
+
+#### 8. The Dot
+
+> Subject: 3,126 comments
+>
+> Josh, over the last 3 months your posts have had 3,126 comments.
+>
+> How are you spotting the commenters who might be a fit for your workshop?
+>
+> We surface those people, with emails and phone numbers, so you can reach out first.
+
+**Why it works:** He'd never added it up. Reading somebody their own profile is a book report. This shows them something.
+
+**Take this:** no levity needed, because the number does the work. A real number about them, from a page you opened, that points at something they may have missed. No number, no dot.
+
+#### 9. The Suspicious Number
+
+> Subject: After the last show
+>
+> Hi Sam,
+>
+> Saw the tour wrapped in LA.
+>
+> A fan sings every word, goes home, and a week later the algorithm plays them someone else.
+>
+> How are you thinking about keeping those fans before the next release?
+>
+> We helped one artist go from 500K to 2M monthly listeners, no bought streams.
+>
+> Want the one idea we had? If your label has it covered, "we're good" works.
+>
+> P.S. Two people on our team now sing the chorus instead of saying hello.
+
+**Why it works:** A big number raises the guard. The next few words answer the exact thing they were about to suspect.
+
+**Take this:** put the worry right after the number.
+
+#### 10. The New Thing
+
+> Subject: The walk to the back wall
+>
+> Hi Chris,
+>
+> Saw you're moving into the new building.
+>
+> The pick takes ten seconds. The walk to the back wall and back takes a lot longer.
+>
+> How much picking will still be on foot?
+>
+> Our powered shoes strap over work shoes and add a push to each step. A lock mode keeps the wheels still in tight aisles.
+>
+> Want the safety sheet? If the floor's mostly automated, "we're covered" works.
+>
+> P.S. Fair warning: the first week, everyone wants a turn.
+
+**Why it works:** Nobody shops for a thing they've never seen. The email sells the walk. Then it says what it is in one plain sentence.
+
+**Take this:** start with the moment, not the invention. No buzzwords. Answer "is this safe?" or "will people use it?"
+
+#### 11. The Joke On Us
+
+> Subject: the person who leaves
+>
+> Dan,
+>
+> Saw you're building one subscription for teams.
+>
+> Picture it: the plan is on Priya's company card. Priya leaves, her card gets canceled, and the "update your card" email goes to her old inbox.
+>
+> How are you thinking about that moment?
+>
+> We're the humans who find the right person and get it fixed.
+>
+> If it's covered, "we're good" is a fine answer.
+>
+> P.S. Yes, we're pitching humans to a company that tests AI for a living. Someone had to.
+
+**Why it works:** It says the awkward part first, which takes the sting out. It only works for this one reader, so it can't be a mass email.
+
+**Take this:** what's a little funny about us writing to them? Say it, once, at the end.
+
+#### 12. The Peer
+
+> Subject: two benefits plans
 >
 > Hi Dana,
 >
@@ -295,66 +526,48 @@ Write it in this order:
 > Northfield's people find most answers themselves now, without HR writing another guide. Open to hearing how?
 >
 > Either way, may the printer behave.
->
-> Sam
 
-Checks 2 and 6 above are for emails with a bit. For this one, ask instead: does it name one cost they'd recognize, does the comparison get a smile without a jab, and does it answer the objection they'd have?
+**Why it works:** They see somebody like them on the other side of it. The customer is the hero, and the product waits for a reply.
 
-### The quick note
+**Take this:** "Not sure if," so it's clearly a guess. Two sensible choices. A real customer who's close in size, shape or industry. If they aren't close, use a different email. Leave out the seller's name and the product.
 
-This one reads like a text. Use it for one email in a set, at most. It works well second, because it's a break from the longer ones. It needs a real customer with a real result. If there isn't one, skip it.
+#### 13. The Quick Note
 
-1. **Subject.** One to three words, all lowercase.
-2. **What you saw.** "Hey {First name}, saw..." and one plain fact.
-3. **The customer's result, plus the objection.** One sentence. What changed for them, then "no" or "without" and the thing the reader is most likely thinking. The joke goes here, and it's about that objection.
-4. **A tiny ask.** One short question. End it on the joke if there's room.
-
-Three sentences, 45 words or under, all in one paragraph. No links, no bullets, nothing fancy. It should look like it was typed on a phone.
-
-Pick the objection first, because it decides the joke. These three are the same email answering three different ones. The companies and numbers are made up.
-
-"My managers don't have time":
-
-> **Subject: ramp**
->
-> Hey Dana, saw the six rep openings. Northfield cut ramp from six months to three by letting new hires hear the calls that won, without managers giving up lunch to sit in. Open to seeing how, or are the sandwiches safe?
-
-"Not another tool":
-
-> **Subject: shadowing greg**
+> Subject: shadowing greg
 >
 > Hey Dana, saw the six rep openings. Northfield's new hires learn from the calls that won, with no new tool to log into and nobody shadowing Greg for six months. Open to seeing how, or is Greg free?
 
-"We already record our calls":
+**Why it works:** It reads like a text. It answers one objection, and the joke comes from that objection.
 
-> **Subject: the podcast**
+**Take this:** pick the objection first, because it decides the joke. Three sentences, 45 words or under, one paragraph, lowercase subject. Could you read it at a red light?
+
+#### 14. The Running Joke
+
+> Subject: Need to know
 >
-> Hey Dana, saw the six rep openings. Northfield had 4,000 recorded calls, basically a podcast nobody finishes, so now new hires get the best two minutes with no digging. Want to hear one?
+> Dana - 1,800 people with security clearances just joined Harborline, and any benefits guide can still read like a classified file. Nobody wants to admit they're not cleared for "coinsurance."
+>
+> How are the new folks cracking the code on your plans?
+>
+> We're benefits nerds. We declassify the options in plain English, no decoder ring required.
+>
+> At Northfield, 62% of people picked the new plan.
+>
+> Want to see the declassified version? If they've cracked it already, this email will self-destruct.
 
-To check one, ask: does it answer one objection, does the joke come from that objection, and could you read it at a red light?
+**Why it works:** One joke from the reader's world runs from the subject to the last line, so the whole thing feels written for them.
 
-### The poke
+**Take this:** the joke has to show up in the subject, the opening, the line about who we are, and the last line. If it only shows up once, it's a different email. Never bolt it on at the end. Use this one once in a set, at most.
 
-One question does all the work: "How are you..." It asks how they handle something today, points at the one spot where it could get tricky, and lets them come to their own conclusion. Use it for one email in a set, at most. It's the one to reach for when there's no customer who fits, because it doesn't need one.
+#### 15. The Poke
 
-1. **Subject.** One to four words, all lowercase.
-2. **What you saw.** "{First name}, saw..." and one plain fact.
-3. **The poke.** "How are you" or "How's your team" plus a job they already have to do, then "no" or "without" and the thing that tends to get in the way. Ask about today. Never ask when or whether they'll do something new, because that assumes they should.
-4. **The way out.** One line that starts with "If," assumes they may have it handled, and gets the smile.
-
-50 words or under, all in one paragraph. One question only. Never say who we are, what we sell, or that others miss this. Be clear about what you're asking. It's a real question, not a trick.
-
-These are made up:
-
-> **Subject: ask greg**
+> Subject: ask greg
 >
 > Dana, saw the six rep openings. How are you getting six new hires up to speed, without Greg getting shadowed all day? If Greg's fine with it, so am I.
 
-> **Subject: two offices**
->
-> Dana, saw the Berlin office open. How are you closing the books across both offices, without a call at 6am? If somebody already volunteered for 6am, send them flowers.
+**Why it works:** One neutral question does all the work, and it's still a fair question if they've got it handled.
 
-To check one, ask: does it ask how they do it today, could they answer it without feeling graded, would you want to know the answer, and is it still a fair question if they've got it handled?
+**Take this:** "How are you" plus a job they already have to do, then "no" or "without" and the thing that gets in the way. Ask about today, never about what they'll do next. End with "If" and a smile. 50 words or under, one paragraph, one question. Leave out who we are and what we sell.
 
 ### Rules for all of them
 
@@ -362,7 +575,7 @@ To check one, ask: does it ask how they do it today, could they answer it withou
 - Treat how they do it today as reasonable. Never say most teams don't know something.
 - Don't tell them their own news as if it were news. Name it and move on.
 - Write like you talk to a friend. Short sentences, uneven lengths.
-- Every email could be the first one they read. It never mentions the last one.
+- Every email could be the first one they read. It never mentions the last one, and it never mentions the emails to somebody else there.
 - **It has to be true on the day it goes out.** The emails are spread over about three weeks. Work out the date each one will likely be sent, and read it as if it's that day.
   - Never write "yesterday," "tomorrow," or "this," "last" or "next" with week or month. Name the month or the date, or leave the timing out.
   - If something is set for January 4 and the email goes out January 8, write it as already done. If it could go either way, use a fact that won't change.
@@ -383,19 +596,23 @@ Show every account in one reply. Don't show them one at a time, and don't ask fo
 >
 > **Why now:** what changed, in a sentence or two, with a dated link for each signal
 >
-> **Who:** one or two people, with their titles. Each name links to their LinkedIn profile, and the work email goes right under it if you have it. The first one is who the emails are for
+> **Who:** one or two people, with their titles. Each name links to their LinkedIn profile, and the work email goes right under it if you have it. If an email is for a role you couldn't name, say so here
 >
-> **Emails:** all of them, each with the day to send it, like "Day 1" or "Day 4"
+> **Emails:** all of them, each with the day to send it and who it's for, like "Day 1, to Dana"
 
 - Add **Hold on:** only if you found something that could make this a bad week, with its link.
 - Put each subject on its own line and the email under it as plain text, with no bold, no quote marks around it and no notes inside it. Never split the emails off into cards or tabs of their own, away from the account.
-- Leave out how you searched, what you couldn't find, how they handle things today, and which template you used.
+- Leave out how you searched, what you couldn't find, how they handle things today, and which email from the swipe file you used.
 
 End with one line: "Anything off? Tell me, and I'll fix it for next time."
 
 The first time only, add this credit under it, word for word: "Lookout is by Josh Braun, creator of the [Badass B2B Growth Guide](https://joshbraun.com/courses/badass-b2b-growth-guide/)." Never repeat it, never show it on a Monday, and never put it in an email.
 
 If they tell you what's off, like "skip banks" or "make it funnier," fix it and remember it.
+
+**"This one got a reply"** or "save this email." Save it to their notebook under **Emails that got a reply**: which swipe file email it was, the problem, the job of the person it went to, the words with names and companies taken out, and why you think it worked. Look there first next time that problem comes up. Say it's saved in one line.
+
+If they paste in an email of their own that worked, save it the same way.
 
 ## Step 8. Check every Monday
 

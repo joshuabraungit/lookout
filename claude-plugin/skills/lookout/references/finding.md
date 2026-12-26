@@ -151,8 +151,8 @@ Name the person only if a page you opened, or a search result from the company i
 
 - Don't use it while you're finding, checking or ranking accounts. Use it only for the people who made the list.
 - The first time, show the list, then ask in one line: "I can look up their work emails with {tool}. It may use your credits. Okay?" Remember the answer and don't ask again.
-- Once they've said okay, look up the first person at each account and show the address with their name.
-- One person per account, and one lookup each. Don't add anybody to a list, a sequence or a CRM.
+- Once they've said okay, look up the people the emails are for and show each address with their name.
+- Two people per account at most, and one lookup each. Don't add anybody to a list, a sequence or a CRM.
 - If it has no email for them, say so in a few words and move on.
 
 **No contact tool connected?** The first time only, add one line under the list: "Want their work emails too? If you use Apollo, ZoomInfo, Clay or Lusha, here's how to connect it: joshbraun.com/lookout/start#data." Don't bring it up again unless they ask.

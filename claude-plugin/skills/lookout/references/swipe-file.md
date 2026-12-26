@@ -1,0 +1,313 @@
+# The swipe file
+
+Fifteen emails that work, and why. Don't copy the words. Work out why each one lands, then build that same feeling out of this reader's world. The companies, people and numbers in them are made up.
+
+**Why these work**
+
+- **Pushed people push back.** An email that decides "you need this" gives them something to push against. A question doesn't.
+- **People trust their own conclusions.** Put them in the moment and let them notice. Never announce the problem.
+- **Blame the change, never the person.** New people, new plans, a bigger building. Nobody did anything wrong. Something changed.
+- **The head nod comes before the product.** "Ha, I do that" makes them wonder what you have. No nod, no need.
+- **There's a voice in their head typing a no.** Answer it in one short line, usually with "no" or "without," before they get to it.
+- **A smile lowers the guard.** The joke explains the problem, or it's on us. It's never about them.
+- **An easy no gets more answers.** Mean it. If they've got it handled, that's good news.
+
+**Pick the one that fits**
+
+| Use | When |
+| --- | --- |
+| 1. The Metaphor | the problem is easier to get through something everybody knows |
+| 2. The Scene | the problem happens at a certain time, in a certain place |
+| 3. The Deli Line | they do this today in one of a few normal ways, and the seller's is a newer one |
+| 4. The Elephant | a smart person's first thought is "we'll just use..." |
+| 5. The Insider Line | you found the small, silly thing everyone in their spot does |
+| 6. The Thing They're Proud Of | they just made or opened something, and the topic is touchy |
+| 7. The Pile-Up | something that's easy at ten gets hard at a hundred |
+| 8. The Dot | you found a real number about them they likely haven't added up |
+| 9. The Suspicious Number | the proof is so good it makes people squint |
+| 10. The New Thing | they've never seen a product like this |
+| 11. The Joke On Us | there's something a little awkward about the seller writing to them |
+| 12. The Peer | a customer who looks just like them had this same problem |
+| 13. The Quick Note | a customer has a result you can say in one breath |
+| 14. The Running Joke | one joke from their world can carry the whole email |
+| 15. The Poke | there's no customer to point to, and the question is enough |
+
+Never bend a problem to fit. Never use two that feel the same in one set, like The Deli Line and The Poke.
+
+If the seller has saved emails that got a reply, look at those first. They're a good sign, and one reply isn't proof, so keep using the others too.
+
+#### 1. The Metaphor
+
+> Subject: rain
+>
+> Hi Maya,
+>
+> Saw Northbeam just launched a fractional CFO practice.
+>
+> With a new practice to fill, how are you keeping new clients coming in steadily?
+>
+> Referrals are a lot like rain. Wonderful when it comes. Hard to schedule.
+>
+> Some firms add a sprinkler: steady cold calls. A 12-person firm landed 14 first meetings in 60 days. Here's one of the calls.
+>
+> No long contract, and you approve every word.
+>
+> Worth a look? If the rain's been steady, even better.
+
+**Why it works:** The metaphor honors what they do now, names the gap kindly, and makes the offer obvious. Once there's rain, nobody has to explain a sprinkler. The last line lets go of the rope and stays in the metaphor.
+
+**Take this:** one everyday comparison that does three jobs. If it only does one, find another.
+
+#### 2. The Scene
+
+> Subject: Who picks the logger?
+>
+> Josh,
+>
+> Saw you took over supply chain at Fernhill.
+>
+> Friday, 6:40 p.m. A cold shipment reaches a site. Monday at 8, someone opens it. The courier's logger is blinking red.
+>
+> On your shipments, who picks the logger and its settings: your team or the courier?
+>
+> Ours lets QA build the settings once. Whoever packs the box just picks it.
+>
+> If not needed, "we're set" works.
+>
+> P.S. Ours is the only thing in the box with a sense of humor.
+
+**Why it works:** A time, a place and one detail. They've lived that Monday, so nobody has to convince them. The product shows up only after they've felt it.
+
+**Take this:** a clock time, a place, a small thing going wrong. Say "picture" if it's imagined. Never write it as if it happened to them.
+
+#### 3. The Deli Line
+
+> Subject: after hours
+>
+> Hi Dana,
+>
+> How are you handling calls that come in after hours at your new office in Boca? Do they go to voicemail, an answering service, or do you have a way to schedule the root canal automatically?
+
+**Why it works:** They're reading in line at the deli, holding number 62. Two of the answers are normal, so nobody's being judged. The third opens a door they may not have known was there. They think of the guy with the toothache all by themselves.
+
+**Take this:** two ordinary ways and one newer one, each said fairly. No pitch, no name, no proof. Then stop, or add one light line. The question does the rest.
+
+#### 4. The Elephant
+
+> Subject: the temporary script
+>
+> Hey Jim,
+>
+> The store platform retires a version every quarter. Yours just hit its date.
+>
+> When the newer one takes over, how are you finding everything still calling the old one?
+>
+> AI can fix any call you show it.
+>
+> The tricky ones hide in that 2022 script someone swore was temporary.
+>
+> I find and move them all, so the next one's a non-event. 35 so far, without pulling developers off their work.
+>
+> Worth a look, or all set for now?
+
+**Why it works:** Ask, "What would make a smart person hit delete?" Agree with it first, so there's nothing to push on. Then point to the part it doesn't cover.
+
+**Take this:** agree, point to what's missing, one line. Never argue.
+
+#### 5. The Insider Line
+
+> Subject: miami half
+>
+> Hi Dana,
+>
+> Saw your post about tracking your meals while you train for the Miami half.
+>
+> At home, you know what went in the pan. When you eat out, how are you figuring out what to enter?
+>
+> With our calorie app, you take a picture of your plate and it estimates the calories. No typing in ingredients. No picking the big chain's version because it's the closest match.
+>
+> Might this be helpful?
+
+**Why it works:** "Ha. I do that." Anyone who's never done it reads right past it, and anyone who has feels understood.
+
+**Take this:** the shortcut or workaround people laugh about. Find it, the way "Find the line" says. If you didn't find a real one, use a different email.
+
+#### 6. The Thing They're Proud Of
+
+> Subject: the short rib grilled cheese
+>
+> Hi Maria,
+>
+> Saw the short rib grilled cheese on the menu at the new spot. That's a sandwich with a fan club in the making.
+>
+> When someone's scrolling for dinner, how are you making sure dishes like that show up?
+>
+> Menu photos are a bit like first dates: people decide in about three seconds.
+>
+> We shoot short videos of your dishes. No closing the kitchen for a day.
+>
+> Here are a few we've made.
+>
+> Might this be helpful?
+
+**Why it works:** Never call the baby ugly. Attack how they do it and they'll protect it. Start with something they're proud of and they wonder instead.
+
+**Take this:** name the real thing they made. Blame the scrolling, not the photos. Show examples instead of making claims.
+
+#### 7. The Pile-Up
+
+> Subject: new bank details
+>
+> Hi Dana,
+>
+> Saw the new office build-out, which means a wave of new vendors.
+>
+> With that many, how are you keeping bank-detail callbacks from piling up?
+>
+> Calling vendors back is like checking IDs at the door: easy for a dinner party, harder for a stadium.
+>
+> Our payment software flags only the payments where bank details changed, so AP calls back on the few that matter. No extra step on everything else.
+>
+> Might this be helpful?
+
+**Why it works:** What they do now is right, and it works at this size. The change made it harder. Fifty callbacks become a handful.
+
+**Take this:** same task, small number, then big number.
+
+#### 8. The Dot
+
+> Subject: 3,126 comments
+>
+> Josh, over the last 3 months your posts have had 3,126 comments.
+>
+> How are you spotting the commenters who might be a fit for your workshop?
+>
+> We surface those people, with emails and phone numbers, so you can reach out first.
+
+**Why it works:** He'd never added it up. Reading somebody their own profile is a book report. This shows them something.
+
+**Take this:** no levity needed, because the number does the work. A real number about them, from a page you opened, that points at something they may have missed. No number, no dot.
+
+#### 9. The Suspicious Number
+
+> Subject: After the last show
+>
+> Hi Sam,
+>
+> Saw the tour wrapped in LA.
+>
+> A fan sings every word, goes home, and a week later the algorithm plays them someone else.
+>
+> How are you thinking about keeping those fans before the next release?
+>
+> We helped one artist go from 500K to 2M monthly listeners, no bought streams.
+>
+> Want the one idea we had? If your label has it covered, "we're good" works.
+>
+> P.S. Two people on our team now sing the chorus instead of saying hello.
+
+**Why it works:** A big number raises the guard. The next few words answer the exact thing they were about to suspect.
+
+**Take this:** put the worry right after the number.
+
+#### 10. The New Thing
+
+> Subject: The walk to the back wall
+>
+> Hi Chris,
+>
+> Saw you're moving into the new building.
+>
+> The pick takes ten seconds. The walk to the back wall and back takes a lot longer.
+>
+> How much picking will still be on foot?
+>
+> Our powered shoes strap over work shoes and add a push to each step. A lock mode keeps the wheels still in tight aisles.
+>
+> Want the safety sheet? If the floor's mostly automated, "we're covered" works.
+>
+> P.S. Fair warning: the first week, everyone wants a turn.
+
+**Why it works:** Nobody shops for a thing they've never seen. The email sells the walk. Then it says what it is in one plain sentence.
+
+**Take this:** start with the moment, not the invention. No buzzwords. Answer "is this safe?" or "will people use it?"
+
+#### 11. The Joke On Us
+
+> Subject: the person who leaves
+>
+> Dan,
+>
+> Saw you're building one subscription for teams.
+>
+> Picture it: the plan is on Priya's company card. Priya leaves, her card gets canceled, and the "update your card" email goes to her old inbox.
+>
+> How are you thinking about that moment?
+>
+> We're the humans who find the right person and get it fixed.
+>
+> If it's covered, "we're good" is a fine answer.
+>
+> P.S. Yes, we're pitching humans to a company that tests AI for a living. Someone had to.
+
+**Why it works:** It says the awkward part first, which takes the sting out. It only works for this one reader, so it can't be a mass email.
+
+**Take this:** what's a little funny about us writing to them? Say it, once, at the end.
+
+#### 12. The Peer
+
+> Subject: two benefits plans
+>
+> Hi Dana,
+>
+> Saw Harborline brought in 1,800 people.
+>
+> Not sure if you're seeing this: HR usually answers plan questions one at a time. People appreciate it. It's also a bit like being the only person who knows how the office printer works.
+>
+> Are you weighing extra help vs. giving people a way to find answers themselves?
+>
+> Northfield's people find most answers themselves now, without HR writing another guide. Open to hearing how?
+>
+> Either way, may the printer behave.
+
+**Why it works:** They see somebody like them on the other side of it. The customer is the hero, and the product waits for a reply.
+
+**Take this:** "Not sure if," so it's clearly a guess. Two sensible choices. A real customer who's close in size, shape or industry. If they aren't close, use a different email. Leave out the seller's name and the product.
+
+#### 13. The Quick Note
+
+> Subject: shadowing greg
+>
+> Hey Dana, saw the six rep openings. Northfield's new hires learn from the calls that won, with no new tool to log into and nobody shadowing Greg for six months. Open to seeing how, or is Greg free?
+
+**Why it works:** It reads like a text. It answers one objection, and the joke comes from that objection.
+
+**Take this:** pick the objection first, because it decides the joke. Three sentences, 45 words or under, one paragraph, lowercase subject. Could you read it at a red light?
+
+#### 14. The Running Joke
+
+> Subject: Need to know
+>
+> Dana - 1,800 people with security clearances just joined Harborline, and any benefits guide can still read like a classified file. Nobody wants to admit they're not cleared for "coinsurance."
+>
+> How are the new folks cracking the code on your plans?
+>
+> We're benefits nerds. We declassify the options in plain English, no decoder ring required.
+>
+> At Northfield, 62% of people picked the new plan.
+>
+> Want to see the declassified version? If they've cracked it already, this email will self-destruct.
+
+**Why it works:** One joke from the reader's world runs from the subject to the last line, so the whole thing feels written for them.
+
+**Take this:** the joke has to show up in the subject, the opening, the line about who we are, and the last line. If it only shows up once, it's a different email. Never bolt it on at the end. Use this one once in a set, at most.
+
+#### 15. The Poke
+
+> Subject: ask greg
+>
+> Dana, saw the six rep openings. How are you getting six new hires up to speed, without Greg getting shadowed all day? If Greg's fine with it, so am I.
+
+**Why it works:** One neutral question does all the work, and it's still a fair question if they've got it handled.
+
+**Take this:** "How are you" plus a job they already have to do, then "no" or "without" and the thing that gets in the way. Ask about today, never about what they'll do next. End with "If" and a smile. 50 words or under, one paragraph, one question. Leave out who we are and what we sell.

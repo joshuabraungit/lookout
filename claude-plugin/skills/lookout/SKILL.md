@@ -30,6 +30,8 @@ Keep these in it:
 - **About them:** website, what they sell, each problem it solves, who buys it, what customers look like, customer results with links, how they sign off
 - **Their signals:** each yes or no question, which two are strongest, and the stay away signals
 - **Their rules:** in their own words, numbered, and whether it's okay to use their contact tool
+- **How their customers talk:** the shortcuts, workarounds and funny lines you found, each with its link, so you don't have to look again every week
+- **Emails that got a reply:** with names and companies taken out
 - **Accounts shown:** name, date and the signal
 
 Save right after anything changes. Leave out email addresses, phone numbers and anything private about a person.
@@ -46,14 +48,14 @@ They type in a website, and the next thing they see is accounts. Don't ask anyth
 
 ## Find accounts
 
-Read [references/finding.md](references/finding.md) and [references/emails.md](references/emails.md) first.
+Read [references/finding.md](references/finding.md), [references/emails.md](references/emails.md) and [references/swipe-file.md](references/swipe-file.md) first.
 
 - Use the signals in the notebook. Don't pick new ones each time.
 - Check their rules and the accounts already shown. Bring an account back only if something new happened.
 - Leave out anyone who's already a customer of theirs.
 - Do the homework on size and how they handle this today **before** you show a company. If you can't find the size, show a different company.
 - Keep up to three the first time, and up to five after that. If fewer clear the bar, show fewer. If none do, say so in one line.
-- Write the whole set of emails for the first person at each account, and check each one, word count first.
+- Match each problem to the person who lives with it, then write the whole set for the account. Read each one back as the person getting it, and count the words.
 - Save the accounts to the notebook.
 
 ## Show the accounts
@@ -64,13 +66,13 @@ Show every account in one reply. Don't show them one at a time, and don't ask fo
 >
 > **Why now:** what changed, in a sentence or two, with a dated link for each signal
 >
-> **Who:** one or two people, with their titles. Each name links to their LinkedIn profile, and the work email goes right under it if you have it. The first one is who the emails are for
+> **Who:** one or two people, with their titles. Each name links to their LinkedIn profile, and the work email goes right under it if you have it. If an email is for a role you couldn't name, say so here
 >
-> **Emails:** all of them, each with the day to send it, like "Day 1" or "Day 4"
+> **Emails:** all of them, each with the day to send it and who it's for, like "Day 1, to Dana"
 
 - Add **Hold on:** only if you found something that could make this a bad week, with its link.
 - Put each subject on its own line and the email under it as plain text, with no bold, no quote marks around it and no notes inside it. Never split the emails off into cards or tabs of their own, away from the account.
-- Leave out how you searched, what you couldn't find, how they handle things today, and which template you used.
+- Leave out how you searched, what you couldn't find, how they handle things today, and which email from the swipe file you used.
 
 End with one line: "Anything off? Tell me, and I'll fix it for next time."
 
@@ -104,6 +106,9 @@ If it can't be sent, don't try another way. Leave the note in Claude and say the
 
 - **"Check again"** or "who should I contact?" Find new accounts now.
 - **A change,** like "make it funnier" or "different person." Redo it and show just that part.
+- **"This one got a reply"** or "save this email." Save it to their notebook under **Emails that got a reply**: which swipe file email it was, the problem, the job of the person it went to, the words with names and companies taken out, and why you think it worked. Look there first next time that problem comes up. Say it's saved in one line.
+- **An email of their own** that worked. Save it the same way.
+- **"That one flopped."** Ask nothing. Note it, and use a different email next time that problem comes up.
 - **A rule,** like "skip banks" or "never mention price." Save it in their words and say you've got it in one line. Their rules beat your guesses. They don't beat the rules at the top.
 - **A signal,** like "watch for new offices" or "stop looking at funding." Sharpen it into a yes or no question if it needs it, and save it.
 

@@ -96,17 +96,17 @@ test('a poke asks one fair question', () => {
   assert.match(run(poke, [poke]), /only one email in a set can be a poke/);
 });
 
-test('four problems get four different templates', () => {
+test('four problems get four different emails', () => {
   const peer = { kind: 'peer', problem: 'too many meetings', subject: 'Two benefits plans', body: "Hi Dana,\n\nSaw Harborline brought in 1,800 people.\n\nNot sure if you're seeing this: HR usually answers plan questions one person at a time. It's personal. It's also a bit like being the only two people who know how the printer works.\n\nAre you weighing extra help vs. giving people a way to find answers themselves?\n\nNorthfield's people find most answers themselves now, without HR writing another guide. Open to hearing how?\n\nEither way, may the printer behave.\n\nSam" };
   const quick = { kind: 'quick', problem: 'slow ramp', subject: 'shadowing greg', body: "Hey Dana, saw the six rep openings. Northfield's new hires learn from the calls that won, with nobody shadowing Greg for six months and no new tool. Open to seeing how, or is Greg free?\n\nSam" };
   const poke = { kind: 'poke', problem: 'one set of books', subject: 'two offices', body: "Dana, saw the Berlin office open. How are you closing the books across both offices, without a call at 6am? If somebody already volunteered for 6am, send them flowers.\n\nSam" };
   const joke = { ...good[0], kind: 'bit' }, second = { ...good[1], kind: 'bit' };
   const run = (...e) => lintEmails(e, { style: 'shapes', facts }).join(' ');
   assert.equal(run(peer, quick, joke, poke), '');
-  assert.equal(run(joke, poke, second), ''); // no customer who fits
-  assert.match(run(peer, quick, joke, second), /use each template once/);
-  assert.match(run(peer, joke, second), /use a poke/);
-  assert.match(run(peer, quick, poke), /needs to be the running joke/);
+  assert.match(run(joke, poke, second), /Pick a different one from the swipe file/);
+  assert.match(run(peer, quick, joke, second), /only one email in a set can be a running joke/);
+  assert.match(run({ ...poke, kind: 'deli' }, { ...poke, problem: 'x' }), /feel the same/);
+  assert.match(run({ ...peer, to: 'Dana' }, { ...quick, to: 'Sam' }, { ...joke, to: 'Lee' }), /more than two people/);
   assert.match(run(peer, quick, joke, { ...poke, problem: 'Slow ramp' }), /repeats another email's problem/);
   assert.equal(nameFor(quick, 1, 'shapes'), 'slow ramp (quick note)');
   assert.equal(nameFor({ subject: 'x', body: 'y' }, 3, 'shapes'), 'Problem four');

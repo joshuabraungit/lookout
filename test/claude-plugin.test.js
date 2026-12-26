@@ -2,16 +2,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { bannedWords } from '../lib/lint.js';
+import { bannedWords, KINDS, lintEmails } from '../lib/lint.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const rules = (s) => s.slice(s.indexOf('**The idea underneath.**')).split('## Step 7.')[0].trim();
+const noSwipe = (s) => (s.includes('### The swipe file') ? s.slice(0, s.indexOf('### The swipe file')) + s.slice(s.indexOf('### Rules for all of them')) : s);
 const skill = read('claude-plugin/skills/lookout/SKILL.md');
 
 test('both Claude versions have the same email rules, and the same words to leave out', () => {
   const a = rules(read('claude-plugin/skills/lookout/references/emails.md'));
   assert.ok(a.length > 5000);
-  assert.equal(a, rules(read('claude-skill/lookout/SKILL.md')));
+  assert.equal(a, noSwipe(rules(read('claude-skill/lookout/SKILL.md'))));
   const list = a.split('**Words to leave out:**')[1].toLowerCase();
   assert.deepEqual(bannedWords().filter((w) => !list.includes(w.toLowerCase())), []);
 });
@@ -79,4 +80,29 @@ test('both Claude versions treat laws, tool changes and company websites the sam
     assert.equal(cut(a, from, to), cut(b, from, to));
   }
   for (const f of ['claude-plugin/skills/lookout/references/emails.md', 'claude-skill/lookout/SKILL.md', 'rules/email-rules.md']) assert.match(read(f), /never say or hint that they're behind on it/);
+});
+
+test('every version has the same swipe file, and each email in it follows the rules', () => {
+  const cut = (s, a, b) => s.slice(s.indexOf(a), b ? s.indexOf(b) : undefined).trim().replace(/^#+ /gm, '# ');
+  const plugin = cut(read('claude-plugin/skills/lookout/references/swipe-file.md'), '# The swipe file');
+  assert.equal(plugin, cut(read('claude-skill/lookout/SKILL.md'), '### The swipe file', '### Rules for all of them'));
+  const emails = (s) => [...s.matchAll(/^# \d+\. .*\n\n((?:>.*\n)+)/gm)].map((m) => m[1].replace(/^> ?/gm, '').trim());
+  const all = emails(plugin);
+  assert.equal(all.length, 15);
+  assert.deepEqual(all, emails(cut(read('rules/email-rules.md'), '## The swipe file', '## Rules for all of them')));
+  all.forEach((e, i) => {
+    const [, subject, body] = e.match(/^Subject: (.*)\n+([\s\S]*)$/);
+    const kind = Object.keys(KINDS)[i];
+    assert.deepEqual(lintEmails([{ kind, bit: kind === 'bit' ? 'x' : '', subject, body }], { style: 'shapes', facts: e }), [], kind);
+  });
+});
+
+test('it says what the product is, reads each email back, and saves the ones that work', () => {
+  for (const f of ['claude-plugin/skills/lookout/references/emails.md', 'claude-skill/lookout/SKILL.md', 'rules/email-rules.md']) {
+    assert.match(read(f), /\*\*Say what it is\.\*\*/);
+    assert.match(read(f), /## Read it back as them/);
+    assert.match(read(f), /Match each problem to the person who lives with it/);
+    assert.match(read(f), /Never invent an insider line/);
+  }
+  for (const f of ['claude-plugin/skills/lookout/SKILL.md', 'claude-skill/lookout/SKILL.md']) assert.match(read(f), /This one got a reply/);
 });
