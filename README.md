@@ -18,7 +18,7 @@ That's it. You get the company, why now, who to reach and the emails, all in one
 
 **New to this?** The [step-by-step tutorial](https://joshbraun.com/lookout/start/) has a picture for every step.
 
-**Got Apollo, ZoomInfo, Clay or Lusha?** [Connect it](https://joshbraun.com/lookout/start/#data) before you run it. Lookout finds the companies, the people and their LinkedIn. Your data provider adds each person's work email. It asks before it uses your credits. No data provider? Skip it. Everything else works the same.
+**Got Apollo, ZoomInfo, Clay or Lusha?** [Connect it](https://joshbraun.com/lookout/start/#data) before you run it. Lookout finds the companies and the people. Your data provider helps it find the right person and adds their work email. It asks before it uses your credits. No data provider? Skip it. Everything else works the same.
 
 The emails work with Gmail, Outlook or anything else, and you don't have to connect anything. The Monday run needs a paid Claude plan, and uses some of it.
 

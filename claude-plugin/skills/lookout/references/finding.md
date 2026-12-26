@@ -137,9 +137,31 @@ Then:
 - Fit matters as much as timing.
 - Skip accounts already shown unless something new happened.
 
-## Find the person
+## Find the right person
 
-Name the person only if a page you opened, or a search result from the company itself, shows them in that role now. With no name, give the title and what to look for. Never guess an email from a pattern.
+A great email to the wrong person is still the wrong person. Take the time here.
+
+**1. Say who lives with the problem, in plain words.** Do it for each problem, before you think about titles. "The person whose phone rings when somebody can't pick a health plan." Aim for the one who does the work or owns it, not the biggest title on the page.
+
+**2. List five or six titles that person could have** at a company this size. At 200 people, it might be the HR manager. At 10,000, it's a benefits director. Titles are different everywhere, so think about the work. "Head of Benefits" and "Director, Total Rewards" can be the same job. "Director of Compensation" runs pay, and that's a different one.
+
+**3. Find out who has that job now.** Up to four searches per account, on top of the others:
+
+- **Their job posts.** They often say who does what, and who the job reports to.
+- **Their own pages:** leadership, news, blog.
+- **Where people in this job show up:** conference speakers, webinars, podcasts, awards, quotes in trade news.
+- **The parent company.** If this company belongs to a bigger one, the team that does this work may sit up there.
+- **Their contact tool,** once they've said it's okay. See below.
+
+**4. Pick the closest one.** Read what the person does, not only the title. The closest title on the list isn't always the right person. If nobody fits, say so. Never settle for a near miss.
+
+**5. Is the chair empty?** If the company is hiring for that job, there may be nobody in it. Write to the person it reports to, and don't write to a title nobody has yet. When somebody starts, that's a fresh signal.
+
+**6. Make sure they're still there.** Look for a sign from the last year that they're in the job, and for news that they've moved on. Check again right before the first email goes out.
+
+**Then say why you picked them,** in a few words next to the name, with where you saw it. "Runs benefits for North America. Company news, March." If two people look equally right, show both and let the seller choose. If the only proof is old, say how old.
+
+Name a person only if a page you opened, a search result from the company itself, or their contact tool shows them in that job now. With no name, give the title, the reason, and what to look for. Never guess an email from a pattern.
 
 **Link each name to their LinkedIn profile,** so the seller can take a look in one tap.
 
@@ -149,10 +171,11 @@ Name the person only if a page you opened, or a search result from the company i
 
 **Contact tools cost credits, so ask once.** If one is connected, like Apollo, ZoomInfo, Clay or Lusha:
 
-- Don't use it while you're finding, checking or ranking accounts. Use it only for the people who made the list.
-- The first time, show the list, then ask in one line: "I can look up their work emails with {tool}. It may use your credits. Okay?" Remember the answer and don't ask again.
-- Once they've said okay, look up the people the emails are for and show each address with their name.
-- Two people per account at most, and one lookup each. Don't add anybody to a list, a sequence or a CRM.
+- Don't use it while you're finding, checking or ranking accounts. Use it only for the companies that made the list.
+- The first time, show the list, then ask in one line: "I can check who's in these jobs and get their work emails with {tool}. It may use your credits. Okay?" Remember the answer and don't ask again.
+- Once they've said okay, use it to find the person, too. Search once per company with all your titles together. If nobody fits, try the parent company once. Look at names and titles only. Most tools charge little or nothing for that.
+- Then look up the email, only for the people you picked. Two per account at most. Don't look up phone numbers unless they ask. Don't add anybody to a list, a sequence or a CRM.
+- If it finds somebody better than the one you showed, say so and switch. Rewrite the emails if the new person has a different job.
 - If it has no email for them, say so in a few words and move on.
 
 **No contact tool connected?** The first time only, add one line under the list: "Want their work emails too? If you use Apollo, ZoomInfo, Clay or Lusha, here's how to connect it: joshbraun.com/lookout/start#data." Don't bring it up again unless they ask.

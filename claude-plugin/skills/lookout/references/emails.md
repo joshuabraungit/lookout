@@ -15,6 +15,7 @@ Write three or four emails for each account. Every email gets its own problem an
    - If one person lives with all of them, write them all to that person.
    - If two people do, split the emails between them. Never write the same problem to both, and never to more than two people at an account.
    - No name for one of them? Give the title, and start with "{first}."
+   - Nobody in that job yet? Write to the person it reports to, about what it means for them.
 3. **Pick the email from the swipe file** that fits each problem. Use each one once. The problem closest to the why now goes first.
 4. **Spread them out.** One person gets Day 1, 4, 10 and 17. With two people, the first gets Day 1 and Day 10, and the second gets Day 4 and Day 17.
 5. **Use a different customer in each email** when you can.

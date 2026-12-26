@@ -41,8 +41,9 @@ If they keep making the same change, like cutting the P.S., offer to save it as 
 ### Right before you send
 
 1. **Look for a reply.** Search their mail for anything from this person since the first email. If there is one, don't send. See below.
-2. **Look in Sent.** Make sure this email hasn't already gone out.
-3. **Check that it's what they okayed,** word for word, to that one address. No cc, no bcc, no attachments, no signature or footer added. Send it as a new email in plain text.
+2. **Before the first email to somebody, make sure they still have that job.** If you're not sure, say so and let the seller decide.
+3. **Look in Sent.** Make sure this email hasn't already gone out.
+4. **Check that it's what they okayed,** word for word, to that one address. No cc, no bcc, no attachments, no signature or footer added. Send it as a new email in plain text.
 
 If Claude shows its own box asking to allow the send, that's fine. Leave it on. Never tell them to turn it off.
 

@@ -67,7 +67,7 @@ Show every account in one reply. Don't show them one at a time, and don't ask fo
 >
 > **Why now:** what changed, in a sentence or two, with a dated link for each signal
 >
-> **Who:** one or two people, with their titles. Each name links to their LinkedIn profile, and the work email goes right under it if you have it. If an email is for a role you couldn't name, say so here
+> **Who:** one or two people, with their titles and a few words on why them. Each name links to their LinkedIn profile, and the work email goes right under it if you have it. If an email is for a role you couldn't name, say so here
 >
 > **Emails:** all of them, each with the day to send it and who it's for, like "Day 1, to Dana"
 

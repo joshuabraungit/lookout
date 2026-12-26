@@ -56,6 +56,14 @@ test('it asks once before it uses contact credits', () => {
   for (const f of ['claude-plugin/skills/lookout/references/finding.md', 'claude-skill/lookout/SKILL.md']) assert.match(read(f), /Contact tools cost credits, so ask once/);
 });
 
+test('it finds the person by the work, and both versions do it the same way', () => {
+  const who = (s) => s.slice(s.indexOf('A great email to the wrong person'), s.indexOf('**Link each name to their LinkedIn profile,**')).trim();
+  const a = who(read('claude-plugin/skills/lookout/references/finding.md'));
+  assert.ok(a.length > 1500);
+  assert.equal(a, who(read('claude-skill/lookout/SKILL.md')));
+  for (const rule of [/Is the chair empty/, /The parent company/, /Never settle for a near miss/, /still there/, /Never guess an email/]) assert.match(a, rule);
+});
+
 test('it does the homework instead of handing it back', () => {
   for (const f of ['claude-plugin/skills/lookout/references/finding.md', 'claude-skill/lookout/SKILL.md']) {
     assert.match(read(f), /Do the homework before you show it/);

@@ -175,9 +175,31 @@ Then:
 
 Keep the top three the first time, and up to five after that. If fewer clear the bar, show fewer.
 
-## Step 5. Find the person
+## Step 5. Find the right person
 
-Name the person only if a page you opened, or a search result from the company itself, shows them in that role now. With no name, give the title and what to look for. Never guess an email from a pattern.
+A great email to the wrong person is still the wrong person. Take the time here.
+
+**1. Say who lives with the problem, in plain words.** Do it for each problem, before you think about titles. "The person whose phone rings when somebody can't pick a health plan." Aim for the one who does the work or owns it, not the biggest title on the page.
+
+**2. List five or six titles that person could have** at a company this size. At 200 people, it might be the HR manager. At 10,000, it's a benefits director. Titles are different everywhere, so think about the work. "Head of Benefits" and "Director, Total Rewards" can be the same job. "Director of Compensation" runs pay, and that's a different one.
+
+**3. Find out who has that job now.** Up to four searches per account, on top of the others:
+
+- **Their job posts.** They often say who does what, and who the job reports to.
+- **Their own pages:** leadership, news, blog.
+- **Where people in this job show up:** conference speakers, webinars, podcasts, awards, quotes in trade news.
+- **The parent company.** If this company belongs to a bigger one, the team that does this work may sit up there.
+- **Their contact tool,** once they've said it's okay. See below.
+
+**4. Pick the closest one.** Read what the person does, not only the title. The closest title on the list isn't always the right person. If nobody fits, say so. Never settle for a near miss.
+
+**5. Is the chair empty?** If the company is hiring for that job, there may be nobody in it. Write to the person it reports to, and don't write to a title nobody has yet. When somebody starts, that's a fresh signal.
+
+**6. Make sure they're still there.** Look for a sign from the last year that they're in the job, and for news that they've moved on. Check again right before the first email goes out.
+
+**Then say why you picked them,** in a few words next to the name, with where you saw it. "Runs benefits for North America. Company news, March." If two people look equally right, show both and let the seller choose. If the only proof is old, say how old.
+
+Name a person only if a page you opened, a search result from the company itself, or their contact tool shows them in that job now. With no name, give the title, the reason, and what to look for. Never guess an email from a pattern.
 
 **Link each name to their LinkedIn profile,** so the seller can take a look in one tap.
 
@@ -187,10 +209,11 @@ Name the person only if a page you opened, or a search result from the company i
 
 **Contact tools cost credits, so ask once.** If one is connected, like Apollo, ZoomInfo, Clay or Lusha:
 
-- Don't use it while you're finding, checking or ranking accounts. Use it only for the people who made the list.
-- The first time, show the list, then ask in one line: "I can look up their work emails with {tool}. It may use your credits. Okay?" Remember the answer and don't ask again.
-- Once they've said okay, look up the people the emails are for and show each address with their name.
-- Two people per account at most, and one lookup each. Don't add anybody to a list, a sequence or a CRM.
+- Don't use it while you're finding, checking or ranking accounts. Use it only for the companies that made the list.
+- The first time, show the list, then ask in one line: "I can check who's in these jobs and get their work emails with {tool}. It may use your credits. Okay?" Remember the answer and don't ask again.
+- Once they've said okay, use it to find the person, too. Search once per company with all your titles together. If nobody fits, try the parent company once. Look at names and titles only. Most tools charge little or nothing for that.
+- Then look up the email, only for the people you picked. Two per account at most. Don't look up phone numbers unless they ask. Don't add anybody to a list, a sequence or a CRM.
+- If it finds somebody better than the one you showed, say so and switch. Rewrite the emails if the new person has a different job.
 - If it has no email for them, say so in a few words and move on.
 
 **No contact tool connected?** The first time only, add one line under the list: "Want their work emails too? If you use Apollo, ZoomInfo, Clay or Lusha, here's how to connect it: joshbraun.com/lookout/start#data." Don't bring it up again unless they ask.
@@ -210,6 +233,7 @@ Write three or four emails for each account. Every email gets its own problem an
    - If one person lives with all of them, write them all to that person.
    - If two people do, split the emails between them. Never write the same problem to both, and never to more than two people at an account.
    - No name for one of them? Give the title, and start with "{first}."
+   - Nobody in that job yet? Write to the person it reports to, about what it means for them.
 3. **Pick the email from the swipe file** that fits each problem. Use each one once. The problem closest to the why now goes first.
 4. **Spread them out.** One person gets Day 1, 4, 10 and 17. With two people, the first gets Day 1 and Day 10, and the second gets Day 4 and Day 17.
 5. **Use a different customer in each email** when you can.
@@ -596,7 +620,7 @@ Show every account in one reply. Don't show them one at a time, and don't ask fo
 >
 > **Why now:** what changed, in a sentence or two, with a dated link for each signal
 >
-> **Who:** one or two people, with their titles. Each name links to their LinkedIn profile, and the work email goes right under it if you have it. If an email is for a role you couldn't name, say so here
+> **Who:** one or two people, with their titles and a few words on why them. Each name links to their LinkedIn profile, and the work email goes right under it if you have it. If an email is for a role you couldn't name, say so here
 >
 > **Emails:** all of them, each with the day to send it and who it's for, like "Day 1, to Dana"
 
@@ -669,8 +693,9 @@ If they keep making the same change, like cutting the P.S., offer to save it as 
 ### Right before you send
 
 1. **Look for a reply.** Search their mail for anything from this person since the first email. If there is one, don't send. See below.
-2. **Look in Sent.** Make sure this email hasn't already gone out.
-3. **Check that it's what they okayed,** word for word, to that one address. No cc, no bcc, no attachments, no signature or footer added. Send it as a new email in plain text.
+2. **Before the first email to somebody, make sure they still have that job.** If you're not sure, say so and let the seller decide.
+3. **Look in Sent.** Make sure this email hasn't already gone out.
+4. **Check that it's what they okayed,** word for word, to that one address. No cc, no bcc, no attachments, no signature or footer added. Send it as a new email in plain text.
 
 If Claude shows its own box asking to allow the send, that's fine. Leave it on. Never tell them to turn it off.
 
