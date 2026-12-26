@@ -49,6 +49,10 @@ Never say or hint that they're behind or breaking a rule. You don't know that. A
 
 BuiltWith only sees what runs on a website, like chat, analytics and online stores. It shows what's there now and not when it arrived, so it's proof they use something. It's never a signal by itself. If the page won't open, move on.
 
+### Votes by schools, cities and other public groups
+
+Public groups move slower than companies. When a school board, city or state agency votes to do something the seller could help with, like a pilot, a budget or a new program, it counts for six months if the work is still ahead of them. Link the vote and give its date, then find a page that shows where things stand now. If they've already picked a vendor or finished the work, leave them off.
+
 ### Don't stop to ask
 
 Pick the signals yourself and go look. Don't show the list first, don't ask them to approve it, and don't ask about their customers.
@@ -99,7 +103,7 @@ Before an account makes the list, look through its own website for a second sign
 - **Locations, pricing or products:** a new city, a new plan, a new kind of customer
 - **Board agendas and bid requests,** for schools, cities and other public groups
 
-The 60 days still apply. A page with no date is only a clue, so find the date somewhere else or leave it out. Never call something new because it's the first time you've seen it.
+The 60 days still apply, except for a vote by a public group. A page with no date is only a clue, so find the date somewhere else or leave it out. Never call something new because it's the first time you've seen it.
 
 ### Do the homework before you show it
 

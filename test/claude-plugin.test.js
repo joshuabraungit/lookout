@@ -74,7 +74,7 @@ test('both Claude versions link to LinkedIn the same way, and never open it', ()
 test('both Claude versions treat laws, tool changes and company websites the same way', () => {
   const cut = (s, a, b) => s.slice(s.indexOf(a), s.indexOf(b)).trim();
   const a = read('claude-plugin/skills/lookout/references/finding.md'), b = read('claude-skill/lookout/SKILL.md');
-  for (const [from, to] of [['### Laws, and changes to a tool', "### Don't stop to ask"], ['### Look through their own website', '### Do the homework before you show it']]) {
+  for (const [from, to] of [['### Laws, and changes to a tool', "### Don't stop to ask"], ['### Votes by schools, cities', "If they tell you anything about recent customers"], ['### Look through their own website', '### Do the homework before you show it']]) {
     assert.ok(cut(a, from, to).length > 500);
     assert.equal(cut(a, from, to), cut(b, from, to));
   }

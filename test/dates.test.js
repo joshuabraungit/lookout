@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { lintEmails } from '../lib/lint.js';
 
-const stale = (line) => lintEmails([{ kind: 'poke', problem: 'x', subject: 'two offices', body: `Dana, ${line} How would you know when it's time to share one set of books, without a call at 6am? If it's handled, carry on.` }], { style: 'shapes', facts: '' }).filter((p) => /the day it goes out/.test(p));
+const stale = (line) => lintEmails([{ kind: 'poke', problem: 'x', subject: 'two offices', body: `Dana, ${line} How are you closing the books, without a call at 6am? If it's handled, carry on.` }], { style: 'shapes', facts: '' }).filter((p) => /the day it goes out/.test(p));
 
 test('timing words that go stale get sent back', () => {
   for (const s of ['saw the Berlin office open this month.', 'saw the Berlin office opens next week.', 'saw the news yesterday.']) assert.equal(stale(s).length, 1);

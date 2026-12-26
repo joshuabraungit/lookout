@@ -85,11 +85,11 @@ test('a quick note stays the size of a text', () => {
 });
 
 test('a poke asks one fair question', () => {
-  const body = "Dana, saw the six rep openings. How would you know when it's time for new hires to learn from more people than Greg, without taking Greg away from them? If Greg's fine with it, so am I.\n\nSam";
-  const poke = { kind: 'poke', subject: 'how would you know', body };
+  const body = "Dana, saw the six rep openings. How are you getting six new hires up to speed, without Greg getting shadowed all day? If Greg's fine with it, so am I.\n\nSam";
+  const poke = { kind: 'poke', subject: 'ask greg', body };
   const run = (e, more = []) => lintEmails([e, ...more], { style: 'shapes', facts, seller: 'Acme' }).join(' ');
   assert.equal(run(poke, [good[0]]), '');
-  assert.match(run({ ...poke, body: body.replace('How would you know when', 'Do you know if') }), /How would you know/);
+  assert.match(run({ ...poke, body: body.replace('How are you getting', "How would you know when it's time to get") }), /How are you/);
   assert.match(run({ ...poke, body: body.replace("If Greg's fine with it, so am I.", 'Acme can help.') }), /way out.*can't name Acme/);
   assert.match(run({ ...poke, body: body.replace('so am I.', 'so am I. Worth a chat?') }), /one question/);
   assert.match(run(poke, [poke]), /only one email in a set can be a poke/);
@@ -98,7 +98,7 @@ test('a poke asks one fair question', () => {
 test('four problems get four different templates', () => {
   const peer = { kind: 'peer', problem: 'too many meetings', subject: 'Two benefits plans', body: "Hi Dana,\n\nSaw Harborline brought in 1,800 people.\n\nNot sure if you're seeing this: HR usually answers plan questions one person at a time. It's personal. It's also a bit like being the only two people who know how the printer works.\n\nAre you weighing extra help vs. giving people a way to find answers themselves?\n\nNorthfield was in a similar spot. Their people find most answers themselves now, without HR writing another guide. Open to hearing how?\n\nEither way, may the printer behave.\n\nSam" };
   const quick = { kind: 'quick', problem: 'slow ramp', subject: 'shadowing greg', body: "Hey Dana, saw the six rep openings. Northfield's new hires learn from the calls that won, with nobody shadowing Greg for six months and no new tool. Open to seeing how, or is Greg free?\n\nSam" };
-  const poke = { kind: 'poke', problem: 'one set of books', subject: 'two offices', body: "Dana, saw the Berlin office open. How would you know when it's time to put both offices on one set of books, without a call at 6am? If somebody already volunteered for 6am, send them flowers.\n\nSam" };
+  const poke = { kind: 'poke', problem: 'one set of books', subject: 'two offices', body: "Dana, saw the Berlin office open. How are you closing the books across both offices, without a call at 6am? If somebody already volunteered for 6am, send them flowers.\n\nSam" };
   const joke = { ...good[0], kind: 'bit' }, second = { ...good[1], kind: 'bit' };
   const run = (...e) => lintEmails(e, { style: 'shapes', facts }).join(' ');
   assert.equal(run(peer, quick, joke, poke), '');
