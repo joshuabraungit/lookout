@@ -75,6 +75,8 @@ When something looks good, open the page and confirm:
 - **It says what you think it says.** Note the exact words worth using.
 - **The company fits.** Check size and team shape. If you don't know yet, find out. See the homework below.
 - **They aren't a competitor.** If the company sells something close to what the seller sells, flag it.
+- **They don't already have it.** Search for both names together, and look at the seller's customer list and the company's job posts. If a page says they're a customer, or they use something that does the same job, say so with the link. Look in all three places before you give up on it. Still nothing? Say where you looked, and never guess.
+- **Nobody's losing a job over it.** Layoffs, a closing or a deal that promises cost savings all count. Tell the seller, and go easy.
 
 Then look for a second signal from a different family at the same company.
 

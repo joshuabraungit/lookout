@@ -41,12 +41,13 @@ Always one email first, then offer the next. They'll fix something, and the next
 
 1. **Find the news.** Up to four searches: their newsroom, job posts, trade press, local news. Openings, deals, new leaders and job posts work best. Open the page and check it's the right company and the date is right.
 2. **Check that it lands on them.** Who really does the work or pays for it? If franchise owners opened the restaurants, headquarters doesn't have their invoices, so write to an owner who opened two. If a deal still needs a court or a vote, say so. If the person hasn't started yet, say when to send it.
-3. **No news?** Stop. Say: "I looked, and there's no sign in the window at {company} right now." Offer two things: look for companies like it, or check again in a few weeks. Don't write the email.
-4. **Pick one person.** The one whose own week gets harder because of this exact news. Up to two searches for a name. No name? Give the title.
-5. **Find the problem.** One problem the news brings on that the seller works on. If one plain sentence can't get from the news to the problem, it's the wrong news or the wrong problem.
-6. **Find real words.** Up to three searches for somebody with the same job, or who works with them every day, saying what's hard. Look in podcasts, interviews, newsletters and forums first. Use the seller's own customer stories only when those come up empty. Word searches the way a frustrated person talks. Open the page. Check the words are there, letter for letter, and **check what they were talking about.** Then read a few lines before and after, since the better words are often next door. Real words about a different problem don't count. Neither does a demo or a sample.
-7. **None that fit?** Search once more for that exact problem, worded two or three other ways, before you write a word. Anybody with this job counts, at any company. Still none? Say so above the email, and say the line is yours. Never pass off your own words as theirs.
-8. **Write it, check it, show it.**
+3. **Do they already have it?** One search, with both names together. Check the seller's customer list and the company's job posts, too. If a page says they're already a customer, or they use something that does the same job, say so with the link before the email. If you can't tell, say that. Never guess.
+4. **No news?** Stop. Say: "I looked, and there's no sign in the window at {company} right now." Offer two things: look for companies like it, or check again in a few weeks. Don't write the email.
+5. **Pick one person.** The one whose own week gets harder because of this exact news. Up to two searches for a name. No name? Give the title.
+6. **Find the problem.** One problem the news brings on that the seller works on. If one plain sentence can't get from the news to the problem, it's the wrong news or the wrong problem.
+7. **Find real words.** Up to three searches for somebody with the same job, or who works with them every day, saying what's hard. Look in podcasts, interviews, newsletters and forums first. Customer stories on a company's own site have been polished, so use one only when everything else comes up empty, and tell the seller that's where it's from. Word searches the way a frustrated person talks. Open the page. Check the words are there, letter for letter, and **check what they were talking about.** Then read a few lines before and after, since the better words are often next door. Real words about a different problem don't count. Neither does a demo or a sample.
+8. **None that fit?** Search once more for that exact problem, worded two or three other ways, before you write a word. Anybody with this job counts, at any company. Still none? Say so above the email, and say the line is yours. Never pass off your own words as theirs.
+9. **Write it, check it, show it.**
 
 ## The email, when you have good real words
 
@@ -75,7 +76,7 @@ Say you couldn't find real words you'd trust. Then:
 - "Hi {first name}," on its own line.
 - Plain English, like a text to a friend. Cut every word that isn't doing a job.
 - **Blame the change, never a person.** Never say or hint they're doing it wrong, or that they're not in the know. Same for their team: nobody forgot, missed, lost or messed up anything, even kindly, like "even good reps freeze." "More forgotten receipts" blames somebody. "Receipts coming in from all over" doesn't. If the real words you found blame somebody, find different ones.
-- No jokes about layoffs, closings, illness or money trouble. If the news is sad, be kind and skip the picture.
+- No jokes about layoffs, closings, illness or money trouble. A deal that promises cost savings or "synergies" counts, too, since that can mean job cuts. Tell the seller, and say skipping them is fine. If they still want one, write it with no picture and no joke, end on a plain "Is that a thing for you?" and never bring up the cuts. Stay off problems about reviewing, measuring or cutting people.
 - About a job post, say only what the post says. Never guess the pay, why it's open or whether it's hard to fill.
 - Never use: but, love, congrats, quietly, nudge, curious, random question, sounds like, honestly, closer, quick question, just checking in, hope you're well, magic wand. No em dashes.
 
@@ -83,6 +84,7 @@ Say you couldn't find real words you'd trust. Then:
 
 Read it once as that busy person, in line for coffee. Fix anything that fails, and don't mention it.
 
+- Could this news cost anybody there their job? Then there's no picture and no joke.
 - Does the first line get from the news to the problem with no gap?
 - Are the borrowed words on the page, about this same problem? Did you leave out who said them?
 - Would anybody on their team read it and feel blamed?
@@ -102,6 +104,8 @@ Read it once as that busy person, in line for coffee. Fix anything that fails, a
 > **What changed:** one line, with a dated link
 >
 > **Who:** the title, the name if you have it, and why them
+>
+> **Already have it?** only if you found something, or if you couldn't tell
 >
 > **Subject:** ...
 >

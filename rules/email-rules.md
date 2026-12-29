@@ -28,7 +28,7 @@ The best cold emails aren't written. They're found. Before you write, ask one qu
 - podcasts and interviews where somebody who runs this kind of team talks about their own people
 - forums, communities and question sites where people in this job talk to each other
 
-Use up to four searches, on top of the others. Word them the way a frustrated person talks, like "I spend more time" or "my reps just." Skip ads, and skip what a company says about itself unless it's quoting a real person.
+Use up to four searches, on top of the others. Word them the way a frustrated person talks, like "I spend more time" or "my reps just." Skip ads, and skip what a company says about itself unless it's quoting a real person. Customer stories on a company's own site have been polished, so use one only when the other places come up empty, and tell the seller that's where it's from.
 
 Then find the root cause. Look at all of it together and ask, "Why would this happen to anybody, even somebody good who's been trained?" What people see usually isn't the cause. Write about the cause, at the most specific moment where it shows up. Assume this company already works on it.
 
@@ -438,7 +438,7 @@ The picture has to explain the problem. If you could cut it and lose nothing, us
   - Never write "yesterday," "tomorrow," or "this," "last" or "next" with week or month. Name the month or the date, or leave the timing out.
   - If something is set for January 4 and the email goes out January 8, write it as already done. If it could go either way, use a fact that won't change.
 - Never apologize, never chase, never say it's the last email, never ask for time.
-- No jokes about layoffs, somebody's illness or money trouble. Keep it warm and plain there.
+- No jokes about layoffs, closings, somebody's illness or money trouble. A deal that promises cost savings or "synergies" counts, too, since that can mean job cuts. Write one plain, kind email with no picture and no joke, and never bring up the cuts. Skipping them is fine, too.
 - If a law is the reason you're writing, never say or hint that they're behind on it. Ask how they're deciding what goes first.
 - Use only facts from the confirmed list. Every number and name has to be in it.
 - If something is a guess, ask about it. Don't state it.
