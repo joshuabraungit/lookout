@@ -28,10 +28,10 @@ No quotes, no email. It tells you it's not a fit and stops, because it'd be maki
 
 1. **Analyzes your case studies.** It picks one with a good quote, then goes back to the page to check the words.
 2. **Finds similar companies.** The kind that look like that customer did before they bought.
-3. **Finds a why now.** Something that just happened there, like a job post, with a dated link. It skips companies that already use you, already have a tool like yours, or had layoffs.
+3. **Finds a why now.** Something that just happened there, with a dated link. They changed how they charge, dropped a vendor, bought a company, or posted a job. It skips companies that already use you, already have a tool like yours, or had layoffs.
 4. **Writes the email.** One company, one job title, one email, about 80 words.
 
-Above the email, you get notes just for you: why now, why it might be a problem, how it connects to what you sell, and what might feel scary about it. Tap the button again and it starts from your next case study.
+Above the email, you get notes just for you: why now, why it might be a problem, how it connects to what you sell, and what they might worry about. Tap the button again and it starts from your next case study.
 
 It never sends anything. It uses your own Claude plan. To get the newest version later, say, "Update my Lookout app."
 
@@ -41,21 +41,20 @@ It never sends anything. It uses your own Claude plan. To get the newest version
 >
 > Hi [first name],
 >
-> Saw you're hiring a Commissions Analyst. Payday's the one day every salesperson is great at math.
+> Saw you started charging by usage this month. Somewhere, a commission spreadsheet just grew six new tabs.
 >
-> You've probably got a commission spreadsheet. Some salespeople keep their own. Funny how theirs always comes out higher.
+> You've probably got a spreadsheet wizard on it. When a number looks off, how often does it land in your Slack?
 >
-> When this happens, how often does it land in your Slack?
->
-> Skyler's in sales ops at Ramp. They found a way for the math to show up before the question does. Now people look it up "instead of pinging us for numbers."
+> Skyler's in sales ops at Ramp. They found a way for the math to show up before the question, no matter how often the plans change. Now people look it up "instead of pinging us for numbers."
 >
 > Open to hearing how?
 
 It's an example, if you sold for CaptivateIQ. The quote's real. It's from [their case study](https://www.captivateiq.com/customers/ramp).
 
 - **A joke you can't miss,** right in the first line.
-- **Credit for how they do it today,** so they don't have to say, "We already have something."
+- **Credit for how they do it today,** when there's room, so they don't have to say, "We already have something."
 - **One question** they can answer from the gut.
+- **One worry, taken care of.** "Our plans are too complicated" is answered by "no matter how often the plans change." It never names the worry, since that plants a doubt.
 - **A real person's exact words,** in quotation marks.
 - **No math.** Facts don't convince people. If there's a number in the case study, it's in your notes.
 

@@ -35,7 +35,8 @@ test('the example email follows its own rules', () => {
   assert.ok(body.split(/\s+/).length <= 85, body);
   assert.match(body, /"instead of pinging us for numbers\."/);
   assert.match(body, /Open to hearing how\?$/);
-  assert.doesNotMatch(body, /\d|%|without|\u2014/);
+  assert.match(body, /no matter how often the plans change/);
+  assert.doesNotMatch(body, /\d|%|if you're thinking|\u2014/);
 });
 
 test('it blames the change and never a person', () => {

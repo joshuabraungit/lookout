@@ -31,11 +31,16 @@ test('every email needs a real quote, checked letter for letter', () => {
   assert.match(app, /!inRow\(qs\[0\], m\.said\.quote\)/);
 });
 test('the app and the chat go by the same example', () => {
-  for (const line of ["Payday's the one day every salesperson is great at math", 'instead of pinging us for numbers', 'Open to hearing how?']) for (const s of [app, paste]) assert.ok(s.includes(line), line);
+  for (const line of ["a commission spreadsheet just grew six new tabs", 'instead of pinging us for numbers', 'Open to hearing how?']) for (const s of [app, paste]) assert.ok(s.includes(line), line);
 });
 test('both versions make the app first, and fall back to the chat', () => {
   for (const s of [paste, read('claude-plugin/skills/lookout/SKILL.md')]) {
     assert.match(s, /make the app right away/);
     assert.match(s, /If you can't make it, say so in one line, and go straight to the chat/);
   }
+});
+test('it takes care of one worry without naming it, and the news is a mix', () => {
+  assert.match(app, /it names the worry/);
+  assert.match(app, /Two of the five can be job posts, at the most/);
+  for (const s of [paste]) assert.match(s, /\*\*Take care of one worry\.\*\*/);
 });

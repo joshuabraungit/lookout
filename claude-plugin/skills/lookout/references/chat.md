@@ -32,7 +32,7 @@ Go back to the page and check that the words are there, letter for letter. No qu
 
 ## 2. Find a company in the same spot
 
-Who else looks like that customer, before they bought? Look for the same kind of company and about the same size, where something just happened that would bring on that same headache. A job post for somebody to do that exact work is the best one.
+Who else looks like that customer, before they bought? Look for the same kind of company and about the same size, where something just happened that would bring on that same headache. Mix it up. It could be a new way of charging, a vendor or a plan they dropped, a company they bought, new locations, a new rule, a leader saying the headache out loud, or a job post for that exact work. Start with whatever was going on right before that customer went looking.
 
 Skip a company that:
 
@@ -41,7 +41,7 @@ Skip a company that:
 - had layoffs in the last six months
 - is much bigger or smaller than that customer
 
-If you have to explain how the news and the headache connect, it's the wrong news. If you can't find anybody, say so, and offer to try another case study. If they named the company and nothing's going on there, say, "I looked, and there's no sign in the window at {company} right now." Don't write the email.
+If one short sentence can't connect the news and the headache, it's the wrong news. If you can't find anybody, say so, and offer to try another case study. If they named the company and nothing's going on there, say, "I looked, and there's no sign in the window at {company} right now." Don't write the email.
 
 ## 3. Pick who gets it
 
@@ -52,17 +52,24 @@ Use the job title of the person who had this headache in the case study. If the 
 People don't get convinced by facts, logic and reason. So there's no math. They see themselves, smile, and wonder how somebody like them did it. Each part goes on its own line:
 
 1. **The news, with a joke right there in the opening.** A compliment or a wink, never a dig. It has to be obvious. If somebody has to look for the joke, it isn't one yet. Think of five and use the best one. "Payday's the one day every salesperson is great at math" works.
-2. **How they do it today, and what some people do anyway.** "You've probably got..." and the usual way. Then "Some..." and what happens anyway. It gives them credit, and it says "we already have something" before they have to. Name the real thing, like "health plan guide." Never say or hint that their way falls short.
-3. **The question.** "When this happens, how often does..." and something they'd see or hear, like "somebody end up at your door."
-4. **Somebody like them, a tease, and what's better now.** A real person by first name, what they do and where. Then the one thing that's different about the new way. The reader shouldn't be able to say, "We already have that." Then what's better in their day, in that person's exact words, in quotation marks. Never explain how it works.
+2. **If there's room, how they do it today.** "You've probably got a spreadsheet wizard on it." It gives them credit, and it says "we already have something" before they have to. Name the real thing, like "health plan guide." Never say or hint that their way falls short. Skip it when it isn't helping.
+3. **The question.** "When a number looks off, how often does it land in your Slack?" It's always something they'd see or hear, and they can answer it from the gut.
+4. **Somebody like them, a tease, and what's better now.** A real person by first name, what they do and where. Then the one thing that's different about the new way. The reader shouldn't be able to say, "We already have that." Then what's better in their day, with a customer's exact words in quotation marks. Never explain how it works.
 5. **"Open to hearing how?"** Nothing after it.
+
+**Take care of one worry.** Think of up to three things somebody who knows about this kind of solution would worry about, like "our plans are too complicated" or "nobody will use it." Pick the biggest one that a page can answer. Then, in part 4:
+
+- If there's a result that couldn't have happened if the worry were true, that's the answer. "Now they get half as many knocks" means people used it.
+- If not, use "without," "no" or "no matter" to say what they don't have to do anymore, or that it holds up.
+- Never name the worry. "If you're thinking nobody will use it" plants a doubt they may not have had.
+- If no page answers any of them, leave it alone.
 
 And:
 
 - About 80 words, never over 85, not counting the hello.
 - The subject is two or three plain words naming the problem. No joke there.
 - Never name the seller or the product.
-- No percentages, minutes, hours or dollars. No "without."
+- No percentages, minutes, hours or dollars.
 - The quote belongs to the person or team you name. If the page gives no name, use the team. If you don't know if somebody's a he or a she, say "they."
 - About a job post, say only what the post says.
 - Anything you say about when something happened: It has to be true on the day it goes out.
@@ -83,6 +90,8 @@ Then read it once as that busy person, in line for coffee. Fix anything that nee
 >
 > **How it connects to what you sell:** one or two plain sentences
 >
+> **What they might worry about:** the worry, and the words in the email that take care of it
+>
 > **Subject:** ...
 >
 > the email, starting with "Hi [first name],"
@@ -95,19 +104,17 @@ If they say "shorter" or "different joke," show the whole email again with the c
 
 ## An example
 
-They sell commission software. The company is hiring a Commissions Analyst.
+They sell commission software. The company just changed how it charges, so the pay plans have to change too. The worry is "our plans are too complicated," and "no matter how often the plans change" takes care of it.
 
 > **Subject:** commission questions
 >
 > Hi [first name],
 >
-> Saw you're hiring a Commissions Analyst. Payday's the one day every salesperson is great at math.
+> Saw you started charging by usage this month. Somewhere, a commission spreadsheet just grew six new tabs.
 >
-> You've probably got a commission spreadsheet. Some salespeople keep their own. Funny how theirs always comes out higher.
+> You've probably got a spreadsheet wizard on it. When a number looks off, how often does it land in your Slack?
 >
-> When this happens, how often does it land in your Slack?
->
-> Skyler's in sales ops at Ramp. They found a way for the math to show up before the question does. Now people look it up "instead of pinging us for numbers."
+> Skyler's in sales ops at Ramp. They found a way for the math to show up before the question, no matter how often the plans change. Now people look it up "instead of pinging us for numbers."
 >
 > Open to hearing how?
 
