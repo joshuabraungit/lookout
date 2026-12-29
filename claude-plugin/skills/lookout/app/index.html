@@ -685,12 +685,25 @@ const line = (text, queued) => { const mark = h('span', { class: queued ? 'dot n
   return { say: (t) => { begin(); if (t && t !== last) { last = t; steps.append(h('small', {}, t)); } }, done: (t, good = true) => { begin(); stop(good ? 'ok' : 'no', good ? '\u2713' : '\u2013', t); }, skip: () => stop('no', '\u2013', 'Saved for next time. You have enough to start with') }; };
 const theLog = (tight) => h('ul', { id: 'log', class: tight ? 'tight' : '' }, ...hunt.log);
 const fill = () => { form ||= { site: me?.site || '', buys: me?.buys || '', rules: me?.rules || '', list: accounts().map((a) => (a.site ? `${a.name}, ${a.site}` : a.name)).join('\n'), said: '' }; };
+// The strongest new company gets its emails right away. The rest wait for a tap, so nobody burns through their plan.
+let firstUp = '', pinned = '', topId = '';
+const already = (c) => c.check?.uses?.kind === 'customer' || list(me?.profile?.customers).some((x) => same(x) === same(c.name));
+async function draftBest(ids) {
+  const pool = ids.map((id) => companies.find((c) => c.id === id)).filter((c) => c && !c.off && !list(c.deck).length && !already(c)).sort((a, b) => gentle(a) - gentle(b) || (scoreOf(b)?.n ?? -1) - (scoreOf(a)?.n ?? -1) || a.order - b.order);
+  for (const x of pool) {
+    firstUp = pinned = x.id; draw();
+    for (let n = 0; explaining[x.id] && n < 300; n++) await new Promise((ok) => setTimeout(ok, 400));
+    const c = live(x); if (hunt?.on) break; if (c.told !== 3 || !current(c).length) continue; // couldn't write that one up, so try the next
+    firstUp = ''; await writeThree(c); break;
+  }
+  firstUp = ''; draw();
+}
 async function run(kind, work) {
   if (hunt?.on) return;
   fill(); hunt = { on: true, kind, step: 'Getting started', text: '', log: [], stop: new AbortController(), began: Date.now() }; redraw(); scrollTo(0, 0);
   try { await getMe(hunt.stop.signal); screen = ''; if (EMAILS) titles(hunt.stop.signal).catch(() => {}); hunt.text = await work(hunt.stop.signal) || ''; form = null; }
   catch (err) { hunt.text = oops(err); if (!me?.profile) screen = 'start'; }
-  finally { hunt.on = false; draw(); waitingChecks.splice(0).forEach((f) => f()); writeRest(); }
+  finally { hunt.on = false; draw(); waitingChecks.splice(0).forEach((f) => f()); writeRest(); if (list(hunt.fresh).length) draftBest(hunt.fresh); }
 }
 
 // ---- One to three flames. The page works them out from things you can check, so it's the same every time ----
@@ -740,6 +753,7 @@ const find = () => run('find', async (signal) => {
   if (got.length < 2) step('Taking a second look');
   if (got.length < 2) await look('Looking wider', ` A first look came up short, so go wider now. The signals above are examples, and other news counts if it could plainly put one of this seller's problems on somebody's desk. Look at mid-size companies and press releases, not only famous names.${got.length ? ` Already found: ${got.map((c) => c.name).join(', ')}.` : ''}${lost.length ? ` These came up without a dated page to back them, so check them again and give the page and the date, or leave them out: ${lost.join(', ')}.` : ''}`);
   while (spare.length && got.length < 5) await show(spare.shift());
+  hunt.fresh = got.map((c) => c.id).filter(Boolean);
   keepMe({ later: skipped, lastFind: { at: new Date().toISOString(), times, took: Math.round((Date.now() - hunt.began) / 1000), first, shown: got.length } }).catch(() => {});
   return got.length ? '' : "I looked twice and didn't find anybody with fresh news I could back up with a link. Try again, or change what I look for.";
 });
@@ -1304,19 +1318,19 @@ const whose = (c, body) => { const b = ` ${plainWords(body).join(' ')} `, loose 
   const got = [...list(c.said?.at === c.foundAt ? c.said.list : []), ...list(me.profile.gripes)].filter((x) => x.quote && (borrowed(body, x.quote) || b.includes(` ${plainWords(x.quote).join(' ')} `) || b2.includes(` ${loose(x.quote)} `))).slice(0, 4);
   return got.length ? h('div', { class: 'ui soft', style: 'margin-top:12px' }, h('b', {}, 'Real words in this email'), h('p', { class: 'ui soft', style: 'margin-top:4px' }, "Here's who said them. The email doesn't mention it."), ...got.map((x) => h('p', { style: 'margin-top:4px' }, `\u201c${x.quote}\u201d `, [x.who, x.where].filter(Boolean).join(', '), ' ', link(x.url, 'Source'), polished(x) ? ' This one\'s from a customer story, so it\'s been polished a little.' : ''))) : ''; };
 function theDeck(c) {
-  const have = c.deckV === 7 ? list(c.deck).map((e) => ({ ...e, body: OWN_END.includes(e.style) ? e.body : endWith(c, Math.max(0, list(c.plan).findIndex((p) => p.problem === e.problem)), e.body) })) : [], d = desk[c.id];
+  const have = c.deckV === 7 ? list(c.deck).map((e) => ({ ...e, body: OWN_END.includes(e.style) ? e.body : endWith(c, Math.max(0, list(c.plan).findIndex((p) => p.problem === e.problem)), e.body) })) : [];
+  if (!desk[c.id] && c.id === topId && have.length && c.deckDone) desk[c.id] = { who: c.who, slots: have.map((email) => ({ problem: email.problem, email })), said: '' }; // the one on top is already open
+  const d = desk[c.id];
+  if (!d && firstUp === c.id) return wait('Getting ready to write the emails', explaining[c.id] || Date.now());
   if (!d) return h('div', { class: 'row' }, h('button', { class: 'go', onclick: () => { if (have.length && c.deckDone) { desk[c.id] = { who: c.who, slots: have.map((email) => ({ problem: email.problem, email })), said: '' }; redraw(); } else writeThree(c); } }, have.length ? 'See the cold emails' : 'Draft the cold emails'));
   const shown = d.slots.map((s, n) => [s, n]).filter(([s]) => !s.gone);
+  const parts = shown.map(([s, n], k) => { const p = s.email || s.part; return h('section', { class: 'prob' }, k ? h('h4', {}, s.problem) : '', s.miss && !d.busy ? h('p', { class: 'say ui' }, "This one didn't come out right, so I left it out. Tap Draft the rest and I'll try it again.") :
+      h('div', { class: 'letter', id: `sk-${c.id}-${n}` }, h('p', { class: 'top' }, h('span', {}, p ? 'Subject' : 'Email'), s.email ? copier('Copy subject', s.email.subject) : h('span', { class: s.step === 'Up next' ? '' : 'on' }, s.step)), h('p', { class: 'subj' }, p?.subject || ''), h('p', { class: !s.email && s.step === 'Writing it' ? 'body live' : 'body' }, p?.body ? greet(k, p.body) : ''), s.email ? h('div', { class: 'row' }, copier('Copy email', greet(k, s.email.body), null, '')) : '', s.email ? whose(c, s.email.body) || h('p', { class: 'ui soft', style: 'margin-top:12px' }, /typically means/i.test(s.email.body) ? 'No real words in this one. I wrote the "typically means" line myself.' : 'No real words in this one. I wrote it all myself.') : '')); });
   return h('section', { class: 'deck' },
-    d.who?.title && (d.busy || shown.length) ? h('div', { class: 'whom' }, h('h3', {}, d.who.title), h('p', { class: 'ui soft' }, d.who.feel)) : '',
     d.busy ? wait(d.reading ? d.reading : !d.who ? `Working out who feels this most at ${c.name}` : !d.planned ? 'Finding the problems on their desk' : shown.some(([s]) => s.email) ? `${shown.filter(([s]) => s.email).length} of ${shown.length} ready` : 'Drafting the emails, all at once', d.began) : '',
-    ...shown.map(([s, n], k) => { const p = s.email || s.part; return h('section', { class: 'prob' }, h('p', { class: 'ui soft' }, `Problem ${k + 1}`), h('h4', {}, s.problem), ((u) => (u ? h('p', { class: 'ui soft', style: 'margin-top:4px' }, link(u, 'A complaint like this one')) : ''))(list(live(c).plan).find((x) => x.problem === s.problem)?.src), s.miss && !d.busy ? h('p', { class: 'say ui' }, "This one didn't come out right, so I left it out. Tap Draft the rest and I'll try it again.") :
-      h('div', { class: 'letter', id: `sk-${c.id}-${n}` }, h('p', { class: 'top' }, h('span', {}, p ? 'Subject' : 'Email'), s.email ? copier('Copy subject', s.email.subject) : h('span', { class: s.step === 'Up next' ? '' : 'on' }, s.step)), h('p', { class: 'subj' }, p?.subject || ''), h('p', { class: !s.email && s.step === 'Writing it' ? 'body live' : 'body' }, p?.body ? greet(k, p.body) : ''), s.email ? h('div', { class: 'row' }, copier('Copy email', greet(k, s.email.body), null, '')) : '', s.email ? whose(c, s.email.body) || h('p', { class: 'ui soft', style: 'margin-top:12px' }, /typically means/i.test(s.email.body) ? 'No real words in this one. I wrote the "typically means" line myself.' : 'No real words in this one. I wrote it all myself.') : '')); }),
-    !d.busy && list(live(c).said?.list).length ? fold(`said-${c.id}`, 'What people in this job say about this', h('ul', { class: 'plan' }, ...live(c).said.list.map((x) => h('li', {}, h('div', {}, h('b', {}, x.gripe), x.line ? h('small', {}, `\u201c${x.line}\u201d`) : '', h('small', {}, [x.who, x.where].filter(Boolean).join(', '), ' ', link(x.url, 'Source')))))), h('p', { class: 'ui soft' }, `This is about the job, not about ${c.name}.`)) : '', d.said ? h('p', { class: 'say ui', role: 'status' }, d.said) : '', !d.busy && (!shown.length || d.more) ? bare(d.more ? 'Draft the rest' : 'Try again', () => writeThree(c)) : '',
-    !d.busy && shown.filter(([s]) => s.email).length > 1 ? h('div', { class: 'row', style: 'margin-top:18px' }, copier(shown.filter(([s]) => s.email).length === 2 ? 'Copy both' : `Copy all ${shown.filter(([s]) => s.email).length}`, shown.map(([s], k) => (s.email ? `Email ${k + 1}\nSubject: ${s.email.subject}\n\n${greet(k, s.email.body)}` : '')).filter(Boolean).join('\n\n\n'), null, '')) : '',
-    !d.busy && shown[0]?.[0].email && !whose(c, shown[0][0].email.body) ? h('p', { class: 'ui soft', style: 'margin-top:14px' }, "I couldn't find anybody's exact words I could back up for the first email, so that line is mine. If you've found some on Reddit, paste them in under What I look for. They'll help me pick better problems.") : '',
-    !d.busy && shown.length > 1 ? h('p', { class: 'ui soft', style: 'margin-top:14px' }, 'One problem per email. Send them a few days apart.') : '',
-    !d.busy && shown.length ? h('p', { class: 'ui soft', style: 'margin-top:6px' }, 'These follow the cold email principles Josh teaches in the ', link(GUIDE, 'Badass B2B Growth Guide'), '.') : '');
+    ...parts.slice(0, 1),
+    parts.length > 1 ? fold(`rest-${c.id}`, `${parts.length - 1} more ${parts.length === 2 ? 'email' : 'emails'}${d.busy ? ' on the way' : ', for later'}`, h('p', { class: 'ui soft' }, 'A different problem in each one. Send them a few days apart.'), ...parts.slice(1), !d.busy && shown.filter(([s]) => s.email).length > 1 ? h('div', { class: 'row', style: 'margin-top:18px' }, copier(shown.filter(([s]) => s.email).length === 2 ? 'Copy both' : `Copy all ${shown.filter(([s]) => s.email).length}`, shown.map(([s], k) => (s.email ? `Email ${k + 1}\nSubject: ${s.email.subject}\n\n${greet(k, s.email.body)}` : '')).filter(Boolean).join('\n\n\n'), null, '')) : '') : '',
+    d.said ? h('p', { class: 'say ui', role: 'status' }, d.said) : '', !d.busy && (!shown.length || d.more) ? bare(d.more ? 'Draft the rest' : 'Try again', () => writeThree(c)) : '');
 }
 
 // ---- What's on the screen ----
@@ -1343,14 +1357,14 @@ const GUIDE = 'https://joshbraun.com/shop', HOWTO = 'https://joshbraun.com/looko
 // Ask a question about Lookout. Claude answers from these notes, right here.
 const IDEAS = 'https://joshbraun.com/lookout/ideas/';
 const HELP = `What Lookout does: it reads the seller's website and customer stories, works out up to six signals to look for, finds companies where one just happened, and drafts up to three cold emails for each.
-Finding companies: type in your website and tap Find companies. It reads the website, picks up to six signals and starts looking right away. It can take a few minutes, so keep the app open. Find more looks for more.
+Finding companies: type in your website and tap Find companies. It reads the website, picks up to six signals and starts looking right away. When it's done, it writes the emails for the strongest company by itself. The others have a Draft the cold emails button. It can take a few minutes, so keep the app open. Find more looks for more.
 Changing the website: tap Change next to the website at the top. Each website keeps its own list.
 Changing the signals: tap What I look for at the top, tap Take out on any that don't fit, then Find companies. There's no box for adding your own signal.
 What people complain about: before it picks signals, Lookout looks for the biggest problems the seller's buyers talk about, and each signal starts from one of them. It looks again, with the company's news in mind, when you draft emails. To see the list, tap What I look for, then open What people in this job complain about. Lookout does this by itself, and you can paste in what you find on Reddit or hear from customers. It uses that to pick the problems, and it never quotes anybody.
 Before you write: when Lookout checks the news a second time, it also looks for whether the company already uses the seller or something like it, and says so when it can't tell. If the news could cost people their jobs, like layoffs, a closing or a deal that promises cost savings, it writes one plain email with no joke. It looks for real words on podcasts, reviews and forums first. A customer story comes last, and the card says when it used one. It skips anything said by a company that sells what the seller sells. Then somebody who never saw the interview reads the line. If it isn't clear, Lookout uses plain English and says so.
 Flames: up to three. More flames means a stronger, fresher reason to reach out and a better fit. Three means start here.
-"What's harder now" is a guess. "What changed" comes from a page, and the link goes to it. It's AI and it can be wrong, so click the link and check the date the thing happened.
-Emails: tap Draft the cold emails on a company. It picks one job title and finds up to three problems that person might have. Each problem gets its own email, about 80 words. If one doesn't come out right, tap Draft the rest.
+Each card shows what changed, who to write to and the email. Tap Why this one? for the rest, like the job to be done, what's harder now and what people in that job say. "What's harder now" is a guess. "What changed" comes from a page, and the link goes to it. It's AI and it can be wrong, so click the link and check the date the thing happened.
+Emails: tap Draft the cold emails on a company. It picks one job title and finds up to three problems that person might have. Each problem gets its own email, about 80 words. The first one shows, and the others are tucked under it. If one doesn't come out right, tap Draft the rest.
 Using the emails: tap Copy email, or the button at the bottom to copy them all, subject lines too. Put the person's name where it says [first name]. Read it out loud and change anything you wouldn't say. Then paste it into your own email. You change the words after you paste, not in the app.
 Sending: Lookout can't send emails. That's on purpose. Send one, wait a few days, then send the next. Each one brings up a different problem, so there's no need to write "just checking in."
 Finding the person: Lookout gives the job title. You find the person and their email address.
@@ -1393,6 +1407,7 @@ const said = () => (hunt?.text ? h('p', { class: 'say ui', role: 'status' }, hun
 function start1() {
   fill(); const mineToo = tab === 'watch';
   return [h('h1', {}, EMAILS ? 'Who to reach out to, why now, and what to say.' : 'Know who to email this week and what to say.'),
+    mineToo ? '' : h('p', { class: 'say' }, "Paste in your website. I'll find companies that might be in the market for what you sell, and write the cold emails."),
     h('form', { noValidate: true, onsubmit: (ev) => { ev.preventDefault(); document.activeElement?.blur(); mineToo ? check(true) : find(); } },
       ...field('site', 'Your website', { placeholder: 'yourcompany.com', inputMode: 'url', autocapitalize: 'none', autocomplete: 'url' }),
       ...(mineToo ? listBox() : []),
@@ -1417,13 +1432,14 @@ const gripesBox = () => { const g = list(me.profile.gripes), t = h('textarea', {
     h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => { const v = str(heardText ?? heard(), 8000); keepMe({ heard: { ...(me.heard || {}), [me.site]: v } }).then(() => { heardText = null; learnSaid = 'Saved.'; redraw(); }).catch(() => { learnSaid = "That didn't save. Try it again."; redraw(); }); } }, 'Save')), learnSaid ? h('p', { class: 'ui say', role: 'status' }, learnSaid) : ''); };
 const go = (t) => { tab = t; screen = ''; if (!hunt?.on) { hunt = null; form = null; } redraw(); };
 function theList() {
-  const on = hunt?.on, isW = tab === 'watch', all = mine().filter((c) => (isW ? c.watched && watching(c) : !c.watched)), shown = all.filter((c) => !c.off), off = all.filter((c) => c.off);
+  const on = hunt?.on, isW = tab === 'watch', all = mine().filter((c) => (isW ? c.watched && watching(c) : !c.watched)), shown = all.filter((c) => !c.off), off = all.filter((c) => c.off), sorted = isW ? shown : [...shown].sort((a, b) => (b.id === pinned) - (a.id === pinned) || (scoreOf(b)?.n ?? -1) - (scoreOf(a)?.n ?? -1) || a.order - b.order), writing = !on && !isW && shown.find((c) => c.id === pinned && (firstUp === c.id || desk[c.id]?.busy));
+  topId = !on && sorted[0]?.id || '';
   return [h('h1', {}, EMAILS ? 'Who to reach out to, why now, and what to say.' : 'Know who to email this week and what to say.'),
     h('p', { class: 'for ui' }, h('span', {}, h('span', { class: 'soft' }, 'For '), h('b', {}, me.site)), on ? '' : bare('Change', () => { form = null; hunt = null; screen = 'start'; redraw(); scrollTo(0, 0); }), on ? '' : bare('What I look for', () => { form = null; hunt = null; if (me.profile.v !== 6 || me.profile.pv !== 2) { find(); return; } screen = 'plan'; redraw(); scrollTo(0, 0); })),
     h('div', { class: 'tabs' }, ...[['find', 'Companies'], ['watch', 'My accounts']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(tab === k), onclick: () => go(k) }, t))),
     on ? wait(hunt.step, hunt.began) : '', on && hunt.looking ? h('p', { class: 'soft ui say' }, list(me.profile.hunts).length === 1 ? "Here's the one thing I'm looking for. You can change it any time in What I look for." : `Here are the ${list(me.profile.hunts).length} things I'm looking for. You can change them any time in What I look for.`) : '', on ? theLog(shown.length) : '', on ? h('p', { class: 'soft ui say' }, 'Keep this open while it works.') : '', on ? bare('Stop', () => hunt.stop.abort()) : '',
-    ...(isW ? watchTop(on) : []), on ? '' : said(),
-    ...(isW ? shown : [...shown].sort((a, b) => (scoreOf(b)?.n ?? -1) - (scoreOf(a)?.n ?? -1) || a.order - b.order)).map(card),
+    writing ? h('p', { class: 'say', role: 'status' }, `Found some. Now I'm writing the emails for the strongest one, ${writing.name}. Keep this open.`) : '', ...(isW ? watchTop(on) : []), on ? '' : said(),
+    ...sorted.map(card),
     !on && hunt?.log?.length ? fold('log', 'See what I checked', theLog(true)) : '',
     isW ? '' : on ? '' : h('div', { class: 'row' }, h('button', { class: shown.length ? '' : 'go', onclick: find }, shown.length ? 'Find more' : 'Try again')),
     off.length && !on ? fold(`off-${tab}`, `Not a fit (${off.length})`, ...off.map((c) => h('p', { class: 'ui' }, `${c.name} `, bare('Put it back', () => save(c, { off: false }).then(redraw).catch(() => {}))))) : ''];
@@ -1456,6 +1472,8 @@ const picked = {}; // which title is open on each company
 const headsUp = (c) => { const k = c.check, u = k?.uses, mineToo = list(me.profile.customers).some((x) => same(x) === same(c.name)), name = me.profile.seller || 'you', say = (b, t, url) => h('p', { class: 'say ui' }, h('b', {}, b), t, url ? ' ' : '', url ? link(url, 'Source') : '');
   return [u?.kind === 'customer' || mineToo ? say('Looks like a customer already. ', `They seem to use ${name}, so check with whoever has the account first.`, u?.kind === 'customer' ? u.url : '') : u ? say('They already have something. ', `Looks like they use ${u.name}.`, u.url) : k?.asked ? h('p', { class: 'soft ui', style: 'margin-top:6px' }, `I couldn't tell if they already use ${name}. Look them up before you write.`) : '',
     gentle(c) ? say('Go easy here. ', `${k?.careful?.says || 'This news could cost people their jobs.'} So it's one plain email with no joke. Skipping them is fine, too.`, k?.careful?.url) : '']; };
+const drafting = (c) => !!desk[c.id]?.busy; // inside a card, "desk" means something else
+const desk2 = (c) => desk[c.id]?.who || (list(c.deck).length ? c.who : null);
 function card(c) {
   const sc = c.watched ? null : scoreOf(c), b = doing[c.id], fits = list(c.fits), k = c.check, bad = list(k?.wrong), isNew = c.watched && list(watch?.last?.ids).includes(c.id), on = Math.min(picked[c.id] ?? 0, fits.length - 1);
   const mail = (e) => h('div', { class: 'mail' }, h('div', {}, h('span', {}, h('span', { class: 'soft' }, 'Subject: '), e.subject), copier('Copy', e.subject)), h('p', {}, e.body));
@@ -1464,16 +1482,16 @@ function card(c) {
     : h('section', { class: 'desk on' }, h('h3', {}, f.title), h('p', {}, h('b', {}, 'The job: '), f.job), h('p', {}, h('b', {}, 'Potential problem: '), f.problem), mail(f), h('div', { class: 'row' }, copier('Copy email', f.body, mark, 'go')),
       moreFor(f).length ? fold(`more-${c.id}-${i}`, `${moreFor(f).length} more for this person`, ...moreFor(f).flatMap((e, n) => [h('p', { class: 'ui soft', style: 'margin-top:12px' }, WHEN[n]), mail(e), h('div', { class: 'row' }, copier('Copy this one', e.body, mark, ''))])) : '');
   if (!EMAILS) {
-    const busyWhy = explaining[c.id], good = c.told === 3, row = (label, ...kids) => h('p', { class: 'part' }, h('b', {}, `${label} `), ...kids);
+    const busyWhy = explaining[c.id], good = c.told === 3, met = desk2(c), to = met?.title || c.title, first = (list(c.plan).find((x) => !x.gone) || {}).problem, saidList = list(c.said?.at === c.foundAt ? c.said.list : []), row = (label, ...kids) => h('p', { class: 'part' }, h('b', {}, `${label} `), ...kids);
     return h('article', { class: 'co', id: `co-${c.id}` }, h('h2', {}, c.name, sc ? h('i', { class: 'flames', role: 'img', 'aria-label': `${sc.flames} of 3 flames` }, '\u{1F525}'.repeat(sc.flames)) : isNew ? h('i', {}, 'New') : ''),
-      sc ? h('p', { class: 'ui soft', style: 'margin-top:4px' }, h('b', {}, `${sc.says}. `), `${sc.why}.`) : '',
-      good ? row('Job to be done:', c.job) : '', 
       row('What changed:', c.short || c.why.slice(0, 2).map((w) => w.text).join(' ')), h('p', { class: 'ui soft srcs' }, ...c.why.slice(0, 3).map((w) => link(w.url, w.when || 'Source'))),
-      good ? row("What's harder now:", c.harder) : '',
-      busyWhy ? wait('Writing it up', busyWhy) : checking[c.id] ? h('p', { class: 'soft ui', role: 'status', style: 'margin-top:14px' }, 'Double-checking the news.') : good && c.check && !bad.length ? h('p', { class: 'soft ui', style: 'margin-top:14px' }, '\u2713 News checked twice.') : '',
+      good && to ? row('Who to write to:', to) : '',
+      busyWhy ? wait('Writing it up', busyWhy) : checking[c.id] && !drafting(c) ? h('p', { class: 'soft ui', role: 'status', style: 'margin-top:14px' }, 'Double-checking the news.') : '',
       ...bad.map((x) => h('p', { class: 'say ui' }, h('b', {}, k.fixed ? 'I fixed a fact. ' : 'This looks off. '), x.says, ' ', link(x.url, 'Source'))),
       ...(good && !checking[c.id] ? headsUp(c) : []), note[c.id] && !good ? h('p', { class: 'say ui', role: 'status' }, note[c.id]) : '', !busyWhy && !good && !hunt?.on ? bare('Try again', () => { delete note[c.id]; explain(c); }) : '',
-      good && !current(c).length ? h('p', { class: 'say ui' }, c.why.some((w) => w.closed) ? "That job isn't posted anymore, so I'd wait for something new there." : "This news is over 60 days old, so I'd wait for something new there.") : '', good && (current(c).length || list(c.deck).length) ? theDeck(c) : '');
+      good && !current(c).length ? h('p', { class: 'say ui' }, c.why.some((w) => w.closed) ? "That job isn't posted anymore, so I'd wait for something new there." : "This news is over 60 days old, so I'd wait for something new there.") : '', good && (current(c).length || list(c.deck).length) ? theDeck(c) : '',
+      good ? fold(`why-${c.id}`, 'Why this one?', sc ? h('p', { class: 'part' }, h('b', {}, `${sc.says}. `), `${sc.why}.`) : '', row('Job to be done:', c.job), row("What's harder now:", c.harder), first && list(c.deck).length ? row('The problem in the first email:', first) : '', h('p', { class: 'ui soft', style: 'margin-top:12px' }, `What's harder now is a guess.${c.check && !bad.length ? ' The news was checked twice.' : ''}`),
+        saidList.length ? h('div', { class: 'part' }, h('b', {}, 'What people in this job say'), h('ul', { class: 'plan' }, ...saidList.map((x) => h('li', {}, h('div', {}, h('b', {}, x.gripe), x.line ? h('small', {}, `\u201c${x.line}\u201d`) : '', h('small', {}, [x.who, x.where].filter(Boolean).join(', '), ' ', link(x.url, 'Source')))))), h('p', { class: 'ui soft' }, `This is about the job, not about ${c.name}.`)) : '') : '');
   }
   return h('article', { class: 'co', id: `co-${c.id}` }, h('h2', {}, c.name, sc ? h('i', { class: 'flames', role: 'img', 'aria-label': `${sc.flames} of 3 flames` }, '\u{1F525}'.repeat(sc.flames)) : c.copied ? h('i', {}, 'Email copied') : isNew ? h('i', {}, 'New') : ''), sc ? h('p', { class: 'ui soft', style: 'margin-top:4px' }, h('b', {}, `${sc.says}. `), `${sc.why}.${c.copied ? ' Email copied.' : ''}`) : '', aboutOf(c) ? h('p', { class: 'soft ui', style: 'margin-top:4px' }, aboutOf(c)) : '',
     list(c.signals).length ? h('p', { class: 'lab', style: 'margin-top:12px' }, c.signals.join(' + ')) : '',

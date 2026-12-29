@@ -36,9 +36,10 @@ No plugin? Copy [this file](claude-skill/lookout-chat/SKILL.md) into a Claude ch
 
 ## The app
 
-- **Signals made for what you sell.** It reads your site and customer stories first, then shows you up to six things it'll look for, strongest first. Take out any that don't fit.
+- **Signals made for what you sell.** It reads your site and customer stories first, then picks up to six things to look for, strongest first. Take out any that don't fit, any time.
 - **One to three flames.** Three means start here. It goes by how strong the signal is, how fresh it is, and how well the company fits.
-- **Every company says what changed,** in plain words, with a dated link. It checks the news a second time.
+- **One tap, finished emails.** The strongest company comes back with its emails already written. The others are a tap away.
+- **Every company says what changed,** in plain words, with a dated link, and who to write to. It checks the news a second time.
 - **Real people's words.** Before it writes, it looks for people with the same job saying what's hard about it, and borrows a few of their words. [Here's how](#where-the-words-come-from).
 - **One problem per email.** It picks the person who'd feel the news most, finds up to three separate problems on their desk, and writes one email for each. Each one uses a different template from the [swipe file](rules/email-rules.md), and they run about 80 words.
 - **Watch your own accounts.** Paste a list or upload a spreadsheet, and see which ones have something going on.
