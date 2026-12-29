@@ -1,88 +1,73 @@
 # Lookout
 
-**Know who to reach out to this week, and why.**
+**Know who to email this week, and what to say.**
 
-Type in your website. Lookout reads it, and your customer stories, and works out the signals that fit what **you** sell. Then it finds companies where one of those just happened, and writes the cold emails, one problem in each. You copy the ones you like.
+Your website in. One cold email out. Lookout starts with one of your case studies, finds a company in the same spot that customer was in, and writes one short email with a real quote from your customer in it. You copy it and send it.
 
 It's free and open source, for good. No trial and no paid version. You run it in your own accounts, and there's no Lookout server in the middle. Made by [Josh Braun](https://joshbraun.com).
 
-## Add it to Claude (just you, a few minutes)
+## Get it (a few minutes)
 
 No keys, no hosting. It runs in your own Claude account.
 
-1. Open [Plugins](https://claude.ai/plugins) in Claude. (If yours says Customize, click that, then Plugins.) Click **Add**, then **Add marketplace**.
-2. Paste `joshuabraungit/lookout`. Then open **Lookout** in the list and add it.
-3. Start a new chat and say, "Lookout, my website is yourcompany.com."
+1. Go to [joshbraun.com/lookout](https://joshbraun.com/lookout/#add), type in your website and tap **Copy the instructions**.
+2. Paste them into [Claude](https://claude.ai/new) and hit send. Claude makes a private app in your own account.
+3. Open it and tap **Write my email**.
 
-That's it. Claude makes a private app in your own account. Open it, type in your website and tap **Find who to email**.
+**New to this?** The [step-by-step guide](https://joshbraun.com/lookout/start/) has a picture for every step.
 
-**New to this?** The [step-by-step tutorial](https://joshbraun.com/lookout/start/) has a picture for every step.
+**Rather add it as a plugin?** Open [Plugins](https://claude.ai/plugins), click **Add**, then **Add marketplace**, and paste `joshuabraungit/lookout`. Then say, "Lookout, my website is yourcompany.com."
 
-You don't have to connect anything. The emails paste into Gmail, Outlook or whatever you use. New companies every Monday need a paid Claude plan, and use some of it.
+## What you need
 
-**Can't add plugins?** Copy [this file](claude-skill/lookout/SKILL.md) into a Claude chat with web search on, and add your website. You get the accounts and the emails, ready to copy.
+Case studies on your website, with quotes from your customers that sound like a person talking. "It's user-friendly" doesn't count. "Instead of pinging us for numbers" does.
 
-## Just ask, in the chat
+No quotes, no email. It tells you it's not a fit and stops, because it'd be making things up.
 
-Want an email right now? You don't need the app. Say what you sell, then do one of these:
+## What it does
 
-- **Name a company.** "I sell for yourcompany.com. Write to Harborline."
-- **Paste a list.** It checks up to 25, tells you which ones have something going on, and writes the email for the best one.
-- **Say "surprise me."** It finds three you haven't thought of, and writes the email for the best one.
+1. **Analyzes your case studies.** It picks one with a good quote, then goes back to the page to check the words.
+2. **Finds similar companies.** The kind that look like that customer did before they bought.
+3. **Finds a why now.** Something that just happened there, like a job post, with a dated link. It skips companies that already use you, already have a tool like yours, or had layoffs.
+4. **Writes the email.** One company, one job title, one email, about 80 words.
 
-You get one email at a time, with links to the news and the real words it borrowed. Talk back to it: "shorter," "different joke," "do the next one." If nothing's going on at a company, it says so.
-
-No plugin? Copy [this file](claude-skill/lookout-chat/SKILL.md) into a Claude chat with web search on.
-
-## The app
-
-- **Signals made for what you sell.** It reads your site and customer stories first, then picks up to six things to look for, strongest first. Take out any that don't fit, any time.
-- **One to three flames.** Three means start here. It goes by how strong the signal is, how fresh it is, and how well the company fits.
-- **One tap, finished emails.** The strongest company comes back with its emails already written. The others are a tap away.
-- **Every company says what changed,** in plain words, with a dated link, and who to write to. It checks the news a second time.
-- **Real people's words.** Before it writes, it looks for people with the same job saying what's hard about it, and borrows a few of their words. [Here's how](#where-the-words-come-from).
-- **One problem per email.** It picks the person who'd feel the news most, finds up to three separate problems on their desk, and writes one email for each. Each one uses a different template from the [swipe file](rules/email-rules.md), and they run about 80 words.
-- **Watch your own accounts.** Paste a list or upload a spreadsheet, and see which ones have something going on.
-- **On a computer,** "Install as app" gives it its own window.
+Above the email, you get notes just for you: why now, why it might be a problem, how it connects to what you sell, and what might feel scary about it. Tap the button again and it starts from your next case study.
 
 It never sends anything. It uses your own Claude plan. To get the newest version later, say, "Update my Lookout app."
 
-**Rather do it in the chat?** Say, "Lookout, do it in the chat." You get the companies, the people and the emails in one long reply.
+## What the email looks like
 
-## Where the words come from
+> **commission questions**
+>
+> Hi [first name],
+>
+> Saw you're hiring a Commissions Analyst. Payday's the one day every salesperson is great at math.
+>
+> You've probably got a commission spreadsheet. Some salespeople keep their own. Funny how theirs always comes out higher.
+>
+> When this happens, how often does it land in your Slack?
+>
+> Skyler's in sales ops at Ramp. They found a way for the math to show up before the question does. Now people look it up "instead of pinging us for numbers."
+>
+> Open to hearing how?
 
-This is how the app does it.
+It's an example, if you sold for CaptivateIQ. The quote's real. It's from [their case study](https://www.captivateiq.com/customers/ramp).
 
-**Where it looks.** Software reviews, podcasts and interviews, and forums. It searches the way a frustrated person talks. It skips ads, and companies talking about themselves. People who run the team go first, since they see it happen to everybody.
+- **A joke you can't miss,** right in the first line.
+- **Credit for how they do it today,** so they don't have to say, "We already have something."
+- **One question** they can answer from the gut.
+- **A real person's exact words,** in quotation marks.
+- **No math.** Facts don't convince people. If there's a number in the case study, it's in your notes.
 
-**How it checks.** It copies the words letter for letter, then goes back to the page and looks for them again. If they're not there, they're out. If none of them fit, it looks once more for that exact problem. If it still can't find good ones, it tells you and writes a plainer email. It never makes one up.
+## Already know who you want to write to?
 
-**Why it matters.** Sell something long enough and you start talking like the brochure. People nod when they read words they might've said themselves. It reads like you've been in the room.
+Do it right in the chat. Say, "Lookout, I sell for yourcompany.com. Write to Harborline." If nothing's going on there, it says so.
 
-**How they're used.** They help it pick the problems, so they shape the signals and the emails. Then a few of the words go right into the line that says what the news typically means. Somebody says, "The odd ones eat up my team's whole week." The email says, "That typically means a lot more invoices, and the odd ones eating up the team's whole week." There are no quotation marks, because nobody writes a friend, "A controller said." You see the whole quote, who said it and the link under "Real words in this email." If a line is somebody's own joke, Lookout leaves it alone. It's theirs. Emails two and three borrow words, too, when it finds some for their problem.
-
-**What the email looks like.** What changed, and what that typically means, in words people with that job use. A picture from everyday life that explains the problem, like getting friends to pay you back for dinner. A customer who's been there. Then one easy question.
-
-**Got your own?** Paste in what you've heard under "What I look for." It helps pick the problems. Those words stay out of the emails, since Lookout can't check who said them.
-
-## Send from the chat (optional)
-
-Copy and paste works with any email. If you'd like to skip it, connect yours and okay each email in Claude.
-
-1. In [Plugins](https://claude.ai/plugins), connect **Gmail**, or **Microsoft 365** for Outlook. On a company account, IT may need to turn on sending for Outlook.
-2. In the chat with your emails, say, "Send these from my email."
-3. Lookout shows you the whole email and asks, "Send it, change it, or skip it?"
-
-- **One yes, one email.** Change it, and it shows you the new one and asks again. There's no setting to skip the yes.
-- **It looks for a reply first.** If they wrote back, the rest of their emails stop.
-- **Say "what's due?"** to see the next ones. On a paid Claude plan, it can show you each weekday morning.
-- **It needs a work email.** Your data provider can find it, or you can type it in. It never guesses.
-
-The rules it follows are in [sending.md](claude-plugin/skills/lookout/references/sending.md).
+No plugin? Copy [this file](claude-skill/lookout-chat/SKILL.md) into a Claude chat with web search on.
 
 ## Run it for a team (about an hour)
 
-The team version checks every day, sends same-day alerts, works for several reps, and posts to Slack, HubSpot or Salesforce. It helps to have someone technical around.
+This is a separate, bigger one. It checks every day, writes a few emails for each account in its own style, sends same-day alerts, works for several reps, and posts to Slack, HubSpot or Salesforce. It helps to have someone technical around.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fjoshuabraungit%2Flookout&project-name=lookout&repository-name=lookout&env=ANTHROPIC_API_KEY,RESEND_API_KEY,FROM_EMAIL,SETUP_PASSWORD,CRON_SECRET&envDescription=Steps%201%20to%203%20of%20the%20setup%20guide%20show%20where%20each%20one%20comes%20from&envLink=https%3A%2F%2Fgithub.com%2Fjoshuabraungit%2Flookout%2Fblob%2Fmain%2Fdocs%2FSETUP.md&stores=%5B%7B%22type%22%3A%22integration%22,%22integrationSlug%22%3A%22supabase%22,%22productSlug%22%3A%22supabase%22,%22protocol%22%3A%22storage%22%7D%5D)
 
@@ -100,7 +85,7 @@ The team version checks every day, sends same-day alerts, works for several reps
 
 A thin week gets a short note. It never pads the list. If something big happens midweek, you get a same-day alert.
 
-## What it does
+## How the team version works
 
 1. **Reads your website** and works out who you sell to, then writes the 30 to 45 signals worth watching for you.
 2. **Checks every day:** job posts, news, SEC filings, earnings calls, company websites, and what companies say about new laws, for new accounts and for the ones you upload.
@@ -113,12 +98,12 @@ It also posts to Slack, HubSpot, Salesforce or any webhook, has a small API, and
 
 ## What it never does
 
-- Email a prospect on its own. The app has no way to send. In the chat, you okay each email first. The team version has no way to email a prospect at all. It only writes to people on your own team.
+- Email a prospect. It has no way to. The team version only writes to people on your own team.
 - Scrape LinkedIn. It gives you a link, and you do the looking.
 - Make up a trigger, a number or a name.
 - Show your accounts to anyone else. There's no shared server.
 
-## Make it yours
+## Make the team version yours
 
 | To change | Edit |
 | --- | --- |

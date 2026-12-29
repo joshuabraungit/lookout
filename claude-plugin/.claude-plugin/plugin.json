@@ -1,10 +1,18 @@
 {
   "name": "lookout",
-  "version": "2.0.0",
-  "description": "Know who to reach out to this week, and why. Type in your website and get signals that fit what you sell, companies where one just happened, and cold emails with one problem in each.",
-  "author": { "name": "Josh Braun", "url": "https://joshbraun.com" },
+  "version": "3.0.0",
+  "description": "Turn your website into one cold email. It starts from one of your case studies, finds a company in the same spot, and writes a short email with a real customer quote in it.",
+  "author": {
+    "name": "Josh Braun",
+    "url": "https://joshbraun.com"
+  },
   "homepage": "https://joshbraun.com/lookout",
   "repository": "https://github.com/joshuabraungit/lookout",
   "license": "MIT",
-  "keywords": ["sales", "prospecting", "signals", "cold email"]
+  "keywords": [
+    "sales",
+    "prospecting",
+    "signals",
+    "cold email"
+  ]
 }

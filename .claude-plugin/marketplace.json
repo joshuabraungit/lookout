@@ -1,12 +1,14 @@
 {
   "name": "joshbraun-lookout",
-  "description": "Lookout for Claude, by Josh Braun. Accounts with a reason to hear from you, and emails ready to edit.",
-  "owner": { "name": "Josh Braun" },
+  "description": "Lookout for Claude, by Josh Braun. Your website in, one cold email out.",
+  "owner": {
+    "name": "Josh Braun"
+  },
   "plugins": [
     {
       "name": "lookout",
       "source": "./claude-plugin",
-      "description": "Know who to reach out to this week, and why. Type in your website and get signals that fit what you sell, companies where one just happened, and cold emails with one problem in each."
+      "description": "Turn your website into one cold email. It starts from one of your case studies, finds a company in the same spot, and writes a short email with a real customer quote in it."
     }
   ]
 }

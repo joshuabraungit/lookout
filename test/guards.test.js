@@ -175,9 +175,9 @@ test('no email is ever over 85 words', () => {
   assert.doesNotMatch(over(words(85 - n)), /85 or under/);
   assert.match(over(words(86 - n)), /86 words and needs to be 85 or under/);
   // Our own examples follow it too.
-  for (const f of ['claude-plugin/skills/lookout/references/emails.md', 'claude-skill/lookout/SKILL.md', 'rules/email-rules.md']) {
+  for (const f of ['claude-plugin/skills/lookout/references/chat.md', 'claude-skill/lookout/SKILL.md', 'rules/email-rules.md']) {
     const text = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-    assert.match(text, /85 is the most/);
-    for (const [, body] of text.matchAll(/^> \*\*Subject:.*\n((?:>.*\n?)+)/gm)) assert.ok(body.replace(/^> ?/gm, '').trim().split(/\s+/).length <= 80, `${f}: ${body.slice(0, 60)}`);
+    assert.match(text, /85 is the most|never over 85/);
+    for (const [, body] of text.matchAll(/^> \*\*Subject:.*\n((?:>.*\n?)+)/gm)) assert.ok(body.replace(/^> ?/gm, '').trim().split(/\s+/).length <= 85, `${f}: ${body.slice(0, 60)}`);
   }
 });

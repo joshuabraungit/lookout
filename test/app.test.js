@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const app = read('claude-plugin/skills/lookout/app/index.html'), paste = read('claude-skill/lookout/SKILL.md');
-const body = (s) => s.slice(s.indexOf("The app reads a seller's website and customer stories")).replace(/3\. \*\*Get the file\.\*\*.*/, '').replace(/the way (SKILL\.md|Step 8) says/, '').trim();
+const setup = (s) => s.slice(s.indexOf('The app takes one website')).split('\n---\n')[0].replace(/3\. \*\*Get the file\.\*\*.*/, '').trim();
 
 test('both versions set up the app the same way', () => {
-  assert.equal(body(read('claude-plugin/skills/lookout/references/app.md')), body(paste));
+  assert.equal(setup(read('claude-plugin/skills/lookout/references/app.md')), setup(paste));
 });
 test('the file the copy and paste version downloads is really there', () => {
   const [, path] = paste.match(/raw\.githubusercontent\.com\/joshuabraungit\/lookout\/main\/([^`]+)`/);
@@ -18,26 +18,24 @@ test("the app starts empty, with nobody's address in it", () => {
 });
 test('the app never sends anything, and only uses what it says it uses', () => {
   for (const x of ['send_message', "use('mcp')", 'gmail', 'lusha']) assert.ok(!app.toLowerCase().includes(x.toLowerCase()), x);
-  const declared = JSON.parse(paste.slice(paste.indexOf('## Step 10')).match(/```json\n([\s\S]*?)\n```/)[1]);
-  assert.deepEqual(declared, { db: {}, desktop: {}, sample: { webSearch: true } });
+  const blocks = [...setup(paste).matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => JSON.parse(m[1]));
+  assert.deepEqual(blocks, [{ db: {}, desktop: {}, sample: { webSearch: true } }, { site: 'theircompany.com' }]);
 });
-test('the first email is always The Peer, and there are never more than three', () => {
-  assert.match(app, /const FIRST = 'The Peer'/);
-  assert.match(app, /list\(d\.problems\)\.slice\(0, 3\)/);
-  assert.match(app, /up to three separate problems/);
+test('the app reads the website the instructions save', () => {
+  assert.match(paste, /Save this as `settings\/now`/);
+  assert.match(app, /db\.doc\('settings\/now'\)\.get\(\)/);
 });
-test('the app writes from the same swipe file and rules', () => {
-  for (const [a, b] of [['### The swipe file', '## Step 7.'], ['### What every email needs', '### The swipe file']]) assert.ok(app.includes(paste.slice(paste.indexOf(a), paste.indexOf(b)).trim()));
+test('every email needs a real quote, checked letter for letter', () => {
+  assert.match(app, /No quotes, no email/);
+  assert.match(app, /there's no quote\./);
+  assert.match(app, /!inRow\(qs\[0\], m\.said\.quote\)/);
 });
-test('the example companies in the instructions are real JSON', () => {
-  const blocks = [...paste.slice(paste.indexOf('## Step 10')).matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => JSON.parse(m[1]));
-  assert.equal(blocks.length, 2);
-  assert.equal(blocks[1].site, 'theircompany.com');
+test('the app and the chat go by the same example', () => {
+  for (const line of ["Payday's the one day every salesperson is great at math", 'instead of pinging us for numbers', 'Open to hearing how?']) for (const s of [app, paste]) assert.ok(s.includes(line), line);
 });
 test('both versions make the app first, and fall back to the chat', () => {
   for (const s of [paste, read('claude-plugin/skills/lookout/SKILL.md')]) {
     assert.match(s, /make the app right away/);
-    assert.match(s, /If you can't make it, say so in one line, and go straight to finding accounts/);
-    assert.ok(s.indexOf('## Start here') < s.search(/## (Step 1\.|First time)/));
+    assert.match(s, /If you can't make it, say so in one line, and go straight to the chat/);
   }
 });

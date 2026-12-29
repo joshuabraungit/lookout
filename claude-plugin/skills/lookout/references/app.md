@@ -1,6 +1,6 @@
 # Put it in an app
 
-The app reads a seller's website and customer stories, works out the signals that fit what they sell, finds companies where one of those just happened, and writes the cold emails, one problem in each. It lives in their own Claude account. Only they can see it, nobody hosts anything, and it never sends anything.
+The app takes one website and gives back one email. It reads the seller's case studies, finds a company in the same spot one of their customers was in, finds a why now, picks the job title to write to, and writes one short email with a real customer quote in it. It lives in their own Claude account. Only they can see it, nobody hosts anything, and it never sends anything.
 
 ### Make it
 
@@ -13,28 +13,22 @@ The app reads a seller's website and customer stories, works out the signals tha
 {"db": {}, "desktop": {}, "sample": {"webSearch": true}}
 ```
 
-5. **Put in their website,** if they gave it to you, as below. That's all it needs.
-6. **Open it for them,** if you can, and tell them in one or two short lines: "Your app's ready. Type in your website and tap Find who to email." If they have a computer, "Install as app" gives it its own window. Then: "Want pictures? joshbraun.com/lookout/start."
-
-Never share it.
-
-### What goes in it
-
-`settings/me`, only if it isn't there yet, with only the parts they told you
+5. **Put in their website,** if they gave it to you. Save this as `settings/now`, and nothing else:
 
 ```json
-{"site": "theircompany.com", "rules": "Skip banks."}
+{"site": "theircompany.com"}
 ```
 
-The app fills in everything else. Don't add companies, signals or emails to it yourself.
+6. **Open it for them,** if you can, and tell them in one or two short lines: "Your app's ready. Tap Write my email." If they have a computer, "Install as app" gives it its own window. Then: "Want pictures? joshbraun.com/lookout/start."
+
+Never share it. Don't add companies or emails to it yourself.
 
 ### After that
 
-- **Stuck, lost, or asking how something works?** Answer in a line or two, then point them to the step-by-step guide, with a picture for every step: joshbraun.com/lookout/start. It has a "Stuck?" section at the bottom. Never tell them to email Josh.
-- **"How does it work?"** Tell them in plain words. It reads their site and customer stories. It picks up to six signals and starts looking right away. They can take any out later, under "What I look for." It finds companies and marks each one with one to three flames. For each one it picks the person who'd feel the news most, finds up to three separate problems, and writes one email for each. The strongest company gets its emails without a tap. The others have a "Draft the cold emails" button. They copy the ones they like.
-- **"Where do the quotes come from?"** Before it writes, the app looks at software reviews, podcasts, interviews and forums for people in that job saying what's hard, leaders first. It goes back to each page and checks the exact words, and drops any it can't find. When they fit, it borrows a few of the words for the line that says what the news typically means. There are no quotation marks, and the email doesn't say anybody said it. "Real words in this email" shows the seller the whole quote, who said it and the link. It leaves out anything that's somebody's own joke or slogan. People nod when they read words they might've said themselves. If it finds nothing good, it says so and never makes one up. They can paste in what they've heard under "What I look for." It helps pick the problems, and those words stay out of the emails.
-- **"Update my Lookout app."** Get the file again and publish it as a new version of the same artifact, with the same declaration. Don't touch what's saved in it. If theirs is an older one that sends from Gmail, tell them in one line that the new one has them copy the emails, and wait for a yes before you change it.
-- **Offer Mondays,** once, after they've got the app: "Want me to check every Monday, for new companies and the accounts you watch?" If they say yes, set it up the way SKILL.md says. You find them, check them and show them in the chat. A scheduled run never sends anything to a prospect.
+- **Stuck, lost, or asking how something works?** Answer in a line or two, then point them to the step-by-step guide: joshbraun.com/lookout/start. It has a "Stuck?" section at the bottom. The app has an "Ask a question" button, too. Never tell them to email Josh.
+- **"How does it work?"** Tell them in plain words. It reads their case studies and picks one with a good customer quote. It finds a company that looks like that customer, where something just happened. It gives them the company, the job title, why now, why it might be a problem, how it connects to what they sell, and one email. It takes a few minutes. Tap the button again and it starts from the next case study.
+- **"It says I'm not a fit."** It couldn't find a customer quote on their website that sounds like a person. Every email needs one, so it stops. If they add case studies with quotes, it can try again.
+- **"Update my Lookout app."** Get the file again and save it as a new version of the same artifact, with the same declaration. Don't touch what's saved in it. If theirs is an older one with a list of companies, signals or accounts, tell them in one line that the new one is simpler, one website in and one email out, and wait for a yes before you change it.
 - **Something in the app looks wrong?** Read what's saved in it first. Fix only what they asked about.
 
-The emails are ready to paste into Gmail, Outlook or anything else.
+The email is ready to paste into Gmail, Outlook or anything else.
