@@ -50,8 +50,8 @@ Always one email first, then offer the next. They'll fix something, and the next
 4. **No news?** Stop. Say: "I looked, and there's no sign in the window at {company} right now." Offer two things: look for companies like it, or check again in a few weeks. Don't write the email.
 5. **Pick one person.** The one whose own week gets harder because of this exact news. Up to two searches for a name. No name? Give the title.
 6. **Find the problem.** One problem the news brings on that the seller works on. If one plain sentence can't get from the news to the problem, it's the wrong news or the wrong problem.
-7. **Find real words.** Up to three searches for somebody with the same job, or who works with them every day, saying what's hard. Look in podcasts, interviews, newsletters and forums first. Customer stories on a company's own site have been polished, so use one only when everything else comes up empty, and tell the seller that's where it's from. Word searches the way a frustrated person talks. Open the page. Check the words are there, letter for letter, and **check what they were talking about.** Then read a few lines before and after, since the better words are often next door. Real words about a different problem don't count. Neither does a demo or a sample.
-8. **None that fit?** Search once more for that exact problem, worded two or three other ways, before you write a word. Anybody with this job counts, at any company. Still none? Say so above the email, and say the line is yours. Never pass off your own words as theirs.
+7. **Find real words.** Up to three searches for somebody with the same job, or who works with them every day, saying what's hard. Look in podcasts, interviews, newsletters and forums first. Customer stories on a company's own site have been polished, so use one only when everything else comes up empty, and tell the seller that's where it's from. Word searches the way a frustrated person talks. Open the page. Check the words are there, letter for letter, and **check what they were talking about.** Then read a few lines before and after, since the better words are often next door. Real words about a different problem don't count. Skip anybody who works for a company that sells what the seller sells. Neither does a demo or a sample.
+8. **None that fit?** Search once more for that exact problem, worded two or three other ways, before you write a word. Anybody with this job counts, at any company. Still none? Say so above the email, and say the line is yours. Never pass off your own words as theirs. **Clear comes first, and real words come second.** If the piece could mean something else to somebody who never heard the conversation, take a different piece, or write it in plain English and say so.
 9. **Write it, check it, show it.**
 
 ## The email, when you have good real words
@@ -92,6 +92,7 @@ Read it once as that busy person, in line for coffee. Fix anything that fails, a
 - Could this news cost anybody there their job? Then there's no picture and no joke.
 - Does the first line get from the news to the problem with no gap?
 - Are the borrowed words on the page, about this same problem? Did you leave out who said them?
+- Read the "typically means" line by itself, like you never saw the interview. Could it mean something else? "I can't work here, I can't work there" was about days and times, and on its own it reads like somebody who can't do the job. Fix it.
 - Would anybody on their team read it and feel blamed?
 - Does any word show up twice in the "typically means" line?
 - Is the customer's number said one way? "From 54 days to 36," never the percent, too.
