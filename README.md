@@ -14,7 +14,7 @@ No keys, no hosting. It runs in your own Claude account.
 2. Paste `joshuabraungit/lookout`. Then open **Lookout** in the list and add it.
 3. Start a new chat and say, "Lookout, my website is yourcompany.com."
 
-That's it. Claude makes a private app in your own account. Open it, type in your website and tap **Find companies**.
+That's it. Claude makes a private app in your own account. Open it, type in your website and tap **Find who to email**.
 
 **New to this?** The [step-by-step tutorial](https://joshbraun.com/lookout/start/) has a picture for every step.
 

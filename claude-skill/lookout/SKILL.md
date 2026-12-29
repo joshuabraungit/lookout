@@ -799,7 +799,7 @@ The app reads a seller's website and customer stories, works out the signals tha
 ```
 
 5. **Put in their website,** if they gave it to you, as below. That's all it needs.
-6. **Open it for them,** if you can, and tell them in one or two short lines: "Your app's ready. Type in your website and tap Find companies." If they have a computer, "Install as app" gives it its own window. Then: "Want pictures? joshbraun.com/lookout/start."
+6. **Open it for them,** if you can, and tell them in one or two short lines: "Your app's ready. Type in your website and tap Find who to email." If they have a computer, "Install as app" gives it its own window. Then: "Want pictures? joshbraun.com/lookout/start."
 
 Never share it.
 
