@@ -128,3 +128,8 @@ test('the chat version is the same everywhere, and the plugin knows when to use 
   for (const rule of [/surprise me/, /Never send anything/, /Never open LinkedIn/, /No link, no email/, /There's no sign|there's no sign in the window/, /check what they were talking about/]) assert.match(chat, rule);
   assert.match(skill, /references\/chat\.md/);
 });
+
+test('every version blames the change and never a person', () => {
+  for (const f of ['claude-plugin/skills/lookout/references/swipe-file.md', 'claude-skill/lookout/SKILL.md', 'rules/email-rules.md', 'claude-plugin/skills/lookout/app/index.html', 'claude-plugin/skills/lookout/references/chat.md']) assert.match(read(f), /"More forgotten receipts" (says somebody forgot|blames somebody)/, f);
+  for (const f of ['claude-plugin/skills/lookout/references/swipe-file.md', 'claude-skill/lookout/SKILL.md', 'rules/email-rules.md']) assert.doesNotMatch(read(f), /> .*Even good/, f);
+});

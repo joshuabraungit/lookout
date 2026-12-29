@@ -68,8 +68,8 @@ If the line is somebody's own joke, slogan or clever saying, leave it out. It's 
 Say you couldn't find real words you'd trust. Then:
 
 1. The news, and what it typically means.
-2. "No idea if this is a thing for you." Then the picture, on its own line, showing how this goes for anybody.
-3. One neutral question: "How are you making sure..." or "How are you keeping..." Every answer is fine.
+2. The picture, on its own line, showing how this goes for anybody.
+3. "No idea if this is a thing for you." Then one neutral question: "How are you making sure..." or "How are you keeping..." Every answer is fine.
 4. The customer, or what the seller makes, with one doubt answered.
 5. "Worth exploring?"
 
@@ -78,7 +78,7 @@ Say you couldn't find real words you'd trust. Then:
 - Subject: three words or fewer, plain and clear. No joke.
 - "Hi {first name}," on its own line.
 - Plain English, like a text to a friend. Cut every word that isn't doing a job.
-- Never say or hint they're doing it wrong, or that they're not in the know. It's the change that makes it hard.
+- **Blame the change, never a person.** Never say or hint they're doing it wrong, or that they're not in the know. Same for their team: nobody forgot, missed, lost or messed up anything, even kindly, like "even good reps freeze." "More forgotten receipts" blames somebody. "Receipts coming in from all over" doesn't. If the real words you found blame somebody, find different ones.
 - No jokes about layoffs, closings, illness or money trouble. If the news is sad, be kind and skip the picture.
 - About a job post, say only what the post says. Never guess the pay, why it's open or whether it's hard to fill.
 - Never use: but, love, congrats, quietly, nudge, curious, random question, sounds like, honestly, closer, quick question, just checking in, hope you're well, magic wand. No em dashes.
@@ -89,6 +89,7 @@ Read it once as that busy person, in line for coffee. Fix anything that fails, a
 
 - Does the first line get from the news to the problem with no gap?
 - Are the borrowed words on the page, about this same problem? Did you leave out who said them?
+- Would anybody on their team read it and feel blamed?
 - Does each line set up the next?
 - Is there exactly one question about them?
 - Is every number on a page, counting what you say it counts?

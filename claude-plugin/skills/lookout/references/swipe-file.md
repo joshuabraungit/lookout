@@ -6,7 +6,7 @@ Seventeen emails that work, and why. Don't copy the words. Work out why each one
 
 - **Pushed people push back.** An email that decides "you need this" gives them something to push against. A question doesn't.
 - **People trust their own conclusions.** Put them in the moment and let them notice. Never announce the problem.
-- **Blame the change, never the person.** New people, new plans, a bigger building. Nobody did anything wrong. Something changed.
+- **Blame the change, never the person.** New people, new plans, a bigger building. Nobody did anything wrong. Something changed. That goes for their team, too. "More forgotten receipts" says somebody forgot. "Receipts coming in from all over" doesn't. Never say or hint that anybody forgot, missed, lost, rushed or messed up anything. If the real words you found blame somebody, find different ones.
 - **The head nod comes before the product.** "Ha, I do that" makes them wonder what you have. No nod, no need.
 - **There's a voice in their head typing a no.** Answer it in one short line, usually with "no" or "without," before they get to it.
 - **A smile lowers the guard.** The joke explains the problem, or it's on us. It's never about them.
@@ -27,7 +27,7 @@ Seventeen emails that work, and why. Don't copy the words. Work out why each one
 | 9. The Suspicious Number | the proof is so good it makes people squint |
 | 10. The New Thing | they've never seen a product like this |
 | 11. The Joke On Us | there's something a little awkward about the seller writing to them |
-| 12. The Peer | there's one moment where the job gets hard for anybody, even somebody good |
+| 12. The Peer | you couldn't find real words you'd trust, or it's one plain problem anybody would have after this news |
 | 13. The Quick Note | a customer has a result you can say in one breath |
 | 14. The Running Joke | one joke from their world can carry the whole email |
 | 15. The Poke | there's no customer to point to, and the question is enough |
@@ -258,23 +258,23 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 
 #### 12. The Peer
 
-> Subject: after "not interested"
+> Subject: first live calls
 >
 > Hey Dana,
 >
-> Saw Harborline's 10 SDR jobs. That typically means lots of first calls.
+> Saw Harborline's 10 SDR jobs. That typically means a lot of people making their first live calls, all at once.
 >
-> No idea if this is a thing for you. In practice, "not interested" is easy. Nobody's turning you down. Then a VP says it, and it stings. It's human. Even good reps freeze, hang up, and tell themselves, "They weren't ready anyway."
+> It's like singing in the shower. It goes great until there's an audience.
 >
-> How are you making sure what they practiced holds up?
+> No idea if this is a thing for you. How are you making sure what they practiced holds up?
 >
 > We run a workshop on staying chill, so people are more likely to talk, without getting pushy.
 >
 > Worth exploring?
 
-**Why it works:** It assumes they're already working on this. The reason comes before the behavior, so by the time they read "freeze," they already get why. It's nobody's fault. The small details are what real people said they do, so it feels true. Then the question asks about the one spot where good training can still come up short.
+**Why it works:** Nobody did anything wrong. A lot of people are new at once, and that's what makes it hard. The picture says it's normal and gets a smile, so the question feels fair. "No idea if this is a thing for you" makes no an easy answer.
 
-**Take this:** in this order. What changed, in one line, and what that typically means, ending on the problem. "No idea if this is a thing for you." When this part of the job is easy, and why. Then the moment it gets hard for anybody. A few words that make it normal, like "It's human." What even good people do next, in two or three small details, using words real people said. One poke the bear question, "how are you making sure..." or "how are you keeping...", about what they already do holding up. A real customer who was in a similar spot, or what the seller does and what people get out of it, with their biggest doubt answered. A soft close. Every word about a customer has to be true. No jokes. Leave out the seller's name and the product's name.
+**Take this:** in this order. What changed, in one line, and what that typically means, ending on the problem. It's the change that makes it hard, never the people. "It's like..." and one picture from everyday life that anybody has lived through, on its own line. "No idea if this is a thing for you." Then one poke the bear question, "how are you making sure..." or "how are you keeping...", about what they already do holding up. A real customer who was in a similar spot, or what the seller does and what people get out of it, with their biggest doubt answered. A soft close. Never say what their people do, forget or get wrong, even kindly, like "even good reps freeze." No quotation marks. Every word about a customer has to be true. Leave out the seller's name and the product's name.
 
 #### 13. The Quick Note
 
