@@ -54,7 +54,7 @@ This is how the app does it.
 
 **Where it looks.** Software reviews, podcasts and interviews, and forums. It searches the way a frustrated person talks. It skips ads, and companies talking about themselves. People who run the team go first, since they see it happen to everybody.
 
-**How it checks.** It copies the words letter for letter, then goes back to the page and looks for them again. If they're not there, they're out. If it can't find good ones, it tells you and writes a plainer email. It never makes one up.
+**How it checks.** It copies the words letter for letter, then goes back to the page and looks for them again. If they're not there, they're out. If none of them fit, it looks once more for that exact problem. If it still can't find good ones, it tells you and writes a plainer email. It never makes one up.
 
 **Why it matters.** Sell something long enough and you start talking like the brochure. People nod when they read words they might've said themselves. It reads like you've been in the room.
 

@@ -45,7 +45,8 @@ Always one email first, then offer the next. They'll fix something, and the next
 4. **Pick one person.** The one whose own week gets harder because of this exact news. Up to two searches for a name. No name? Give the title.
 5. **Find the problem.** One problem the news brings on that the seller works on. If one plain sentence can't get from the news to the problem, it's the wrong news or the wrong problem.
 6. **Find real words.** Up to three searches for somebody with the same job, or who works with them every day, saying what's hard. Look in podcasts, interviews, newsletters and forums first. Use the seller's own customer stories only when those come up empty. Word searches the way a frustrated person talks. Open the page. Check the words are there, letter for letter, and **check what they were talking about.** Real words about a different problem don't count. Neither does a demo or a sample.
-7. **Write it, check it, show it.**
+7. **None that fit?** Search once more for that exact problem, worded two or three other ways, before you write a word. Anybody with this job counts, at any company. Still none? Say so above the email, and say the line is yours. Never pass off your own words as theirs.
+8. **Write it, check it, show it.**
 
 ## The email, when you have good real words
 
