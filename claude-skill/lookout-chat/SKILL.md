@@ -49,7 +49,7 @@ Always one email first, then offer the next. They'll fix something, and the next
 3. **No news?** Stop. Say: "I looked, and there's no sign in the window at {company} right now." Offer two things: look for companies like it, or check again in a few weeks. Don't write the email.
 4. **Pick one person.** The one whose own week gets harder because of this exact news. Up to two searches for a name. No name? Give the title.
 5. **Find the problem.** One problem the news brings on that the seller works on. If one plain sentence can't get from the news to the problem, it's the wrong news or the wrong problem.
-6. **Find real words.** Up to three searches for somebody with the same job, or who works with them every day, saying what's hard. Look in podcasts, interviews, newsletters and forums first. Use the seller's own customer stories only when those come up empty. Word searches the way a frustrated person talks. Open the page. Check the words are there, letter for letter, and **check what they were talking about.** Real words about a different problem don't count. Neither does a demo or a sample.
+6. **Find real words.** Up to three searches for somebody with the same job, or who works with them every day, saying what's hard. Look in podcasts, interviews, newsletters and forums first. Use the seller's own customer stories only when those come up empty. Word searches the way a frustrated person talks. Open the page. Check the words are there, letter for letter, and **check what they were talking about.** Then read a few lines before and after, since the better words are often next door. Real words about a different problem don't count. Neither does a demo or a sample.
 7. **None that fit?** Search once more for that exact problem, worded two or three other ways, before you write a word. Anybody with this job counts, at any company. Still none? Say so above the email, and say the line is yours. Never pass off your own words as theirs.
 8. **Write it, check it, show it.**
 
@@ -57,7 +57,7 @@ Always one email first, then offer the next. They'll fix something, and the next
 
 Four short parts, each on its own line, about 65 words, never over 80:
 
-1. **The news, and what it typically means.** "Saw..." and then "That typically means..." ending on the exact problem **in their words.** Borrow one short piece, about four to nine words. Only change what the sentence needs, like "take" to "taking" or "my" to "the." No quotation marks. Never say or hint that anybody said it. Somebody says, "The odd ones eat up my team's whole week." You write, "That typically means a lot more invoices, and the odd ones eating up the team's whole week." Always keep "typically," since you don't know if they have the problem.
+1. **The news, and what it typically means.** "Saw..." and then "That typically means..." ending on the exact problem **in their words.** Borrow one short piece, about four to nine words, that shows what the person has to do, never just a count. "Several hundred applications" is only a number. "Narrow the field before anybody sees it" is the good part. Only change what the sentence needs, like "take" to "taking" or "my" to "the." No quotation marks. Never say or hint that anybody said it. Somebody says, "The odd ones eat up my team's whole week." You write, "That typically means a lot more invoices, and the odd ones eating up the team's whole week." Always keep "typically," since you don't know if they have the problem.
 2. **The picture.** "It's like..." and one thing from everyday life anybody has lived through. One or two short sentences. It has to explain the problem. If you could cut it and lose nothing, find a better one. The joke's on the situation, never on them. A new one every time.
 3. **The customer.** They're the one who did it: "With {product}, Tidewell went from 300 invoices a month to 6,000." Never "{product} helped..." Answer one doubt with "no" or "without" if a page backs it up. No customer fits? One plain line on what the seller makes, with "more likely," never a promise.
 4. **The only question,** last line, said with the picture: "Is that a thing for you, or is your line moving fine?"
@@ -91,6 +91,9 @@ Read it once as that busy person, in line for coffee. Fix anything that fails, a
 - Does the first line get from the news to the problem with no gap?
 - Are the borrowed words on the page, about this same problem? Did you leave out who said them?
 - Would anybody on their team read it and feel blamed?
+- Does any word show up twice in the "typically means" line?
+- Is the customer's number said one way? "From 54 days to 36," never the percent, too.
+- Does every "without" answer a doubt they'd really have, and mean something out loud?
 - Does each line set up the next?
 - Is there exactly one question about them?
 - Is every number on a page, counting what you say it counts?
