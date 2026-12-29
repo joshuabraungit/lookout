@@ -710,7 +710,7 @@ const scoreOf = (c) => {
 // ---- Way 1: find me companies ----
 // Each seller gets their own list of things to look for, worked out from their website. One search for each.
 const find = () => run('find', async (signal) => {
-  tab = 'find'; if (!me.planned) { screen = 'plan'; return ''; }
+  tab = 'find'; hunt.looking = true;
   const all = list(me.profile.hunts).length; let done = 0;
   const count = () => step(`Checked ${done} of ${all} signals. ${got.length ? `${got.length === 1 ? '1 company' : `${got.length} companies`} so far` : 'Looking for companies'}`);
   const got = [], spare = [], lost = [], base = -Date.now(); let failed = [];
@@ -1327,9 +1327,9 @@ const GUIDE = 'https://joshbraun.com/shop', HOWTO = 'https://joshbraun.com/looko
 // Ask a question about Lookout. Claude answers from these notes, right here.
 const IDEAS = 'https://joshbraun.com/lookout/ideas/';
 const HELP = `What Lookout does: it reads the seller's website and customer stories, works out up to six signals to look for, finds companies where one just happened, and drafts up to three cold emails for each.
-Finding companies: type in your website and tap Find companies. It shows "Here's what I'll look for." Tap Take out on any signal that doesn't fit, then Start looking. It can take a few minutes, so keep the app open. Find more looks for more.
+Finding companies: type in your website and tap Find companies. It reads the website, picks up to six signals and starts looking right away. It can take a few minutes, so keep the app open. Find more looks for more.
 Changing the website: tap Change next to the website at the top. Each website keeps its own list.
-Changing the signals: tap What I look for at the top, tap Take out on any that don't fit, then Start looking. There's no box for adding your own signal.
+Changing the signals: tap What I look for at the top, tap Take out on any that don't fit, then Find companies. There's no box for adding your own signal.
 What people complain about: before it picks signals, Lookout looks for the biggest problems the seller's buyers talk about, and each signal starts from one of them. It looks again, with the company's news in mind, when you draft emails. To see the list, tap What I look for, then open What people in this job complain about. Lookout does this by itself, and you can paste in what you find on Reddit or hear from customers. It uses that to pick the problems, and it never quotes anybody.
 Before you write: when Lookout checks the news a second time, it also looks for whether the company already uses the seller or something like it, and says so when it can't tell. If the news could cost people their jobs, like layoffs, a closing or a deal that promises cost savings, it writes one plain email with no joke. It looks for real words on podcasts, reviews and forums first. A customer story comes last, and the card says when it used one.
 Flames: up to three. More flames means a stronger, fresher reason to reach out and a better fit. Three means start here.
@@ -1383,7 +1383,7 @@ function start1() {
       h('div', { class: 'row' }, h('button', { class: 'go', type: 'submit' }, mineToo ? 'Check my accounts' : 'Find companies'), me?.profile ? bare('Never mind', () => { form = null; hunt = null; screen = ''; redraw(); }) : ''),
       h('p', { class: 'say' }, mineToo ? 'No list? ' : 'Already have a list? ', bare(mineToo ? 'Find companies' : 'Watch my accounts', () => { tab = mineToo ? 'find' : 'watch'; redraw(); }))), said()];
 }
-// The things it's about to look for. They can take one out before it searches.
+// The things it looks for. They can take one out any time.
 function plan() {
   const hunts = list(me.profile.hunts);
   const keep = (next) => keepHunts(next).then(redraw).catch(() => { mineSaid = "That didn't save. Try it again."; redraw(); });
@@ -1392,7 +1392,7 @@ function plan() {
     h('ul', { class: 'plan' }, ...hunts.map((x, i) => h('li', {}, h('div', {}, h('b', {}, x.name), x.gripe ? h('small', {}, 'The problem: ', x.gripe.replace(/\.$/, ''), '. ', x.gsrc ? link(x.gsrc, 'Where people talk about it') : '') : '', x.why && !x.gripe ? h('small', {}, x.why) : '', x.from ? h('small', { class: 'from' }, 'From the ', link(x.url, x.from.replace(/\s*\((unnamed|anonymous|not named)[^)]*\)/i, '')), ' story') : ''), h('button', { class: 'bare', type: 'button', 'aria-label': `Take out ${x.name}`, onclick: () => keep(hunts.filter((_, n) => n !== i)) }, 'Take out')))),
     gripesBox(),
     mineSaid ? h('p', { class: 'ui say', role: 'status' }, mineSaid) : '',
-    h('div', { class: 'row' }, h('button', { class: 'go', type: 'button', disabled: !hunts.length, onclick: () => { mineSaid = ''; keepMe({ planned: true }).then(find).catch(() => { mineSaid = "That didn't save. Try it again."; redraw(); }); } }, 'Start looking'), bare('Back', () => { screen = mine().length ? '' : 'start'; form = null; hunt = null; redraw(); }))];
+    h('div', { class: 'row' }, h('button', { class: 'go', type: 'button', disabled: !hunts.length, onclick: () => { mineSaid = ''; find(); } }, 'Find companies'), bare('Back', () => { screen = mine().length ? '' : 'start'; form = null; hunt = null; redraw(); }))];
 }
 let mineSaid = '', heardText = null;
 const gripesBox = () => { const g = list(me.profile.gripes), t = h('textarea', { id: 'f-heard', maxLength: 8000, placeholder: "Paste what you've found on Reddit, or what customers tell you.", oninput: (ev) => { heardText = ev.target.value; } }); t.value = heardText ?? heard();
@@ -1405,7 +1405,7 @@ function theList() {
   return [h('h1', {}, EMAILS ? 'Who to reach out to, why now, and what to say.' : 'Know who to email this week and what to say.'),
     h('p', { class: 'for ui' }, h('span', {}, h('span', { class: 'soft' }, 'For '), h('b', {}, me.site)), on ? '' : bare('Change', () => { form = null; hunt = null; screen = 'start'; redraw(); scrollTo(0, 0); }), on ? '' : bare('What I look for', () => { form = null; hunt = null; if (me.profile.v !== 6 || me.profile.pv !== 2) { find(); return; } screen = 'plan'; redraw(); scrollTo(0, 0); })),
     h('div', { class: 'tabs' }, ...[['find', 'Companies'], ['watch', 'My accounts']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(tab === k), onclick: () => go(k) }, t))),
-    on ? wait(hunt.step, hunt.began) : '', on ? theLog(shown.length) : '', on ? h('p', { class: 'soft ui say' }, 'Keep this open while it works.') : '', on ? bare('Stop', () => hunt.stop.abort()) : '',
+    on ? wait(hunt.step, hunt.began) : '', on && hunt.looking ? h('p', { class: 'soft ui say' }, list(me.profile.hunts).length === 1 ? "Here's the one thing I'm looking for. You can change it any time in What I look for." : `Here are the ${list(me.profile.hunts).length} things I'm looking for. You can change them any time in What I look for.`) : '', on ? theLog(shown.length) : '', on ? h('p', { class: 'soft ui say' }, 'Keep this open while it works.') : '', on ? bare('Stop', () => hunt.stop.abort()) : '',
     ...(isW ? watchTop(on) : []), on ? '' : said(),
     ...(isW ? shown : [...shown].sort((a, b) => (scoreOf(b)?.n ?? -1) - (scoreOf(a)?.n ?? -1) || a.order - b.order)).map(card),
     !on && hunt?.log?.length ? fold('log', 'See what I checked', theLog(true)) : '',
