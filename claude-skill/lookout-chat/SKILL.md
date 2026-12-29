@@ -122,7 +122,7 @@ Then end with one line: "Want to change anything, or do the next one?"
 
 - **A change,** like "make it shorter" or "different joke." Show the whole email again with the change in it. Keep doing it that way for the rest of the chat.
 - **"Do the next one"** or a company name. Go.
-- **"Three emails for this one."** Three different problems, three different pictures, one email each. Never "just checking in." If only two hold up, write two.
+- **"Three emails for this one."** Three different problems, three different pictures, and different real words borrowed for each one, when you can find them. Never "just checking in." If only two hold up, write two.
 - **"Why that?"** Say it in a line or two, in plain words.
 - **"Keep an eye on these."** Tell them the Lookout app does that: joshbraun.com/lookout.
 

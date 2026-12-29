@@ -58,7 +58,7 @@ This is how the app does it.
 
 **Why it matters.** Sell something long enough and you start talking like the brochure. People nod when they read words they might've said themselves. It reads like you've been in the room.
 
-**How they're used.** They help it pick the problems, so they shape the signals and the emails. Then a few of the words go right into the line that says what the news typically means. Somebody says, "The odd ones eat up my team's whole week." The email says, "That typically means a lot more invoices, and the odd ones eating up the team's whole week." There are no quotation marks, because nobody writes a friend, "A controller said." You see the whole quote, who said it and the link under "Real words in this email." If a line is somebody's own joke, Lookout leaves it alone. It's theirs.
+**How they're used.** They help it pick the problems, so they shape the signals and the emails. Then a few of the words go right into the line that says what the news typically means. Somebody says, "The odd ones eat up my team's whole week." The email says, "That typically means a lot more invoices, and the odd ones eating up the team's whole week." There are no quotation marks, because nobody writes a friend, "A controller said." You see the whole quote, who said it and the link under "Real words in this email." If a line is somebody's own joke, Lookout leaves it alone. It's theirs. Emails two and three borrow words, too, when it finds some for their problem.
 
 **What the email looks like.** What changed, and what that typically means, in words people with that job use. A picture from everyday life that explains the problem, like getting friends to pay you back for dinner. A customer who's been there. Then one easy question.
 
