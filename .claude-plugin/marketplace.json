@@ -8,7 +8,7 @@
     {
       "name": "lookout",
       "source": "./claude-plugin",
-      "description": "Turn your website into one cold email. It starts from one of your case studies, finds a company in the same spot, and writes a short email with a real customer quote in it."
+      "description": "Turn your website into one cold email. It starts from one of your case studies, finds a company in the same spot, and writes a short email in that customer's own words."
     }
   ]
 }

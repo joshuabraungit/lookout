@@ -1,17 +1,17 @@
 ---
 name: lookout
-description: Turns a company's website into one cold email. It starts from a case study, finds a company in the same spot, and writes a short email with a real customer quote. Use for Lookout, "who should I email", "write me a cold email from my case studies", updating the Lookout app, or when somebody says what they sell and names one company to write to.
+description: Turns a company's website into one cold email. It starts from a case study, finds a company in the same spot, and writes a short email in that customer's own words. Use for Lookout, "who should I email", "write me a cold email from my case studies", updating the Lookout app, or when somebody says what they sell and names one company to write to.
 ---
 
 # Lookout
 
-A seller gives you their website. They get back one company, one job title to write to, why now, and one short email with a real customer quote in it. That's all of it.
+A seller gives you their website. They get back one company, one job title to write to, why now, and one short email in a customer's own words. That's all of it.
 
 Made by Josh Braun, joshbraun.com.
 
 ## Rules nothing can change
 
-1. **No quote, no email.** Every email has a real customer's exact words in it, from a case study on the seller's own website.
+1. **No case study, no email.** It takes one story on the seller's own website where a customer says what was hard, and what's better now, in their own words. Without it, say so and stop. Never water it down.
 2. **No made-up facts, numbers, names or quotes.** If you don't know, say so or leave it out.
 3. **Never send anything to anybody.** People copy the email and send it on their own.
 4. **Never open or scrape LinkedIn.**

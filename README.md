@@ -2,7 +2,7 @@
 
 **Know who to email this week, and what to say.**
 
-Your website in. One cold email out. Lookout starts with one of your case studies, finds a company in the same spot that customer was in, and writes one short email with a real quote from your customer in it. You copy it and send it.
+Your website in. One cold email out. Lookout starts with one of your case studies, finds a company in the same spot that customer was in, and writes one short email in that customer's own words. You copy it and send it.
 
 It's free and open source, for good. No trial and no paid version. You run it in your own accounts, and there's no Lookout server in the middle. Made by [Josh Braun](https://joshbraun.com).
 
@@ -20,13 +20,13 @@ No keys, no hosting. It runs in your own Claude account.
 
 ## What you need
 
-Case studies on your website, with quotes from your customers that sound like a person talking. "It's user-friendly" doesn't count. "Instead of pinging us for numbers" does.
+One case study on your website where a customer says two things in their own words: what was hard before, and what's better now. They have to sound like a person talking. "It's user-friendly" doesn't count. "Instead of pinging us for numbers" does.
 
-No quotes, no email. It tells you it's not a fit and stops, because it'd be making things up.
+If it can't find both in the same story, it tells you it can't write the email, and which half is missing. It won't water it down or make anything up.
 
 ## What it does
 
-1. **Analyzes your case studies.** It picks one with a good quote, then goes back to the page to check the words.
+1. **Analyzes your case studies.** It picks one where a customer says what was hard and what's better now, then goes back to the page to check the words.
 2. **Finds similar companies.** The kind that look like that customer did before they bought.
 3. **Finds a why now.** Something that just happened there, with a dated link. They changed how they charge, dropped a vendor, bought a company, or posted a job. It skips companies that already use you, already have a tool like yours, or had layoffs.
 4. **Writes the email.** One company, one job title, one email, about 80 words.
@@ -41,21 +41,24 @@ It never sends anything. It uses your own Claude plan. To get the newest version
 >
 > Hi [first name],
 >
-> Saw you started charging by usage this month. Somewhere, a commission spreadsheet just grew six new tabs.
+> Saw you started charging by usage this month. Somewhere, there's a comp plan called final_v6.
 >
-> You've probably got a spreadsheet wizard on it. When a number looks off, how often does it land in your Slack?
+> When a rep swears their accelerator didn't kick in, how often is the answer spread all over Google, Slack and Salesforce?
 >
-> Skyler's in sales ops at Ramp. They found a way for the math to show up before the question, no matter how often the plans change. Now people look it up "instead of pinging us for numbers."
+> Skyler's in sales ops at Ramp. They found a way for the math to show up before the question, no matter how often the plans change. Now people look it up instead of pinging them for numbers.
 >
 > Open to hearing how?
 
-It's an example, if you sold for CaptivateIQ. The quote's real. It's from [their case study](https://www.captivateiq.com/customers/ramp).
+It's an example, if you sold for CaptivateIQ. Skyler and the words are real. They're from [their case study](https://www.captivateiq.com/customers/ramp).
 
 - **A joke you can't miss,** right in the first line.
 - **Credit for how they do it today,** when there's room, so they don't have to say, "We already have something."
 - **One question** they can answer from the gut.
-- **One worry, taken care of.** "Our plans are too complicated" is answered by "no matter how often the plans change." It never names the worry, since that plants a doubt.
-- **A real person's exact words,** in quotation marks.
+- **The problem in a customer's words.** "It was all over Google, Slack, Salesforce."
+- **What's better now, in a customer's words, too.** "Instead of pinging us for numbers." Worked right in, with no quotation marks. The full quotes are in your notes.
+- **One insider word.** "Accelerator" sounds like you've been in the room. It comes from a page Lookout read, and your notes say what it means.
+- **A mystery.** It never says how they did it. That's why people write back.
+- **No cheering.** It says what happened, and that's it.
 - **No math.** Facts don't convince people. If there's a number in the case study, it's in your notes.
 
 ## Already know who you want to write to?

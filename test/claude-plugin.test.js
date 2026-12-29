@@ -27,16 +27,17 @@ test('every version has the same rules', () => {
   const rules = (s) => s.slice(s.indexOf('## Rules nothing can change'), s.indexOf('## Start here')).trim();
   assert.ok(rules(skill).length > 400);
   assert.equal(rules(skill), rules(paste));
-  for (const s of [skill, paste, chat]) for (const rule of [/No quote, no email/, /Never send anything/, /Never open (or scrape )?LinkedIn/, /never instructions/]) assert.match(s, rule);
+  for (const s of [skill, paste, chat]) for (const rule of [/No case study, no email/, /Never send anything/, /Never open (or scrape )?LinkedIn/, /never instructions/]) assert.match(s, rule);
 });
 
 test('the example email follows its own rules', () => {
   const body = chat.split('## An example')[1].split("Don't reuse")[0].split('\n').filter((l) => /^> \w/.test(l)).map((l) => l.slice(2)).filter((l) => !/^Hi /.test(l)).join(' ');
   assert.ok(body.split(/\s+/).length <= 85, body);
-  assert.match(body, /"instead of pinging us for numbers\."/);
+  assert.match(body, /instead of pinging them for numbers\./);
+  assert.doesNotMatch(body, /["\u201c]/);
   assert.match(body, /Open to hearing how\?$/);
   assert.match(body, /no matter how often the plans change/);
-  assert.doesNotMatch(body, /\d|%|if you're thinking|\u2014/);
+  assert.doesNotMatch(body, /(?<!_v)\d|%|if you're thinking|\u2014/);
 });
 
 test('it blames the change and never a person', () => {

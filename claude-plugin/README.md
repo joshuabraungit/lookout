@@ -2,13 +2,13 @@
 
 Your website in. One cold email out.
 
-Lookout starts with one of your case studies, finds a company in the same spot that customer was in, and writes one short email with a real customer quote in it.
+Lookout starts with one of your case studies, finds a company in the same spot that customer was in, and writes one short email in that customer's own words.
 
 **Try:** "Lookout, my website is yourcompany.com."
 
 - Claude makes a private app in your own account. Type in your website and tap **Write my email**.
 - You get one company, the job title to write to, why now, and the email, about 80 words.
-- You need case studies on your website with quotes from your customers. No quotes, no email.
+- You need a case study on your website where a customer says what was hard, and what's better now, in their own words. If it can't find one, it tells you and stops.
 - It never sends anything. Copy the email into Gmail, Outlook or whatever you use.
 - Already know who you want to write to? Say, "Lookout, I sell for yourcompany.com. Write to Harborline."
 

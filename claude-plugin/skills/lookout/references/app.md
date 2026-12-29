@@ -1,6 +1,6 @@
 # Put it in an app
 
-The app takes one website and gives back one email. It reads the seller's case studies, finds a company in the same spot one of their customers was in, finds a why now, picks the job title to write to, and writes one short email with a real customer quote in it. It lives in their own Claude account. Only they can see it, nobody hosts anything, and it never sends anything.
+The app takes one website and gives back one email. It reads the seller's case studies, finds a company in the same spot one of their customers was in, finds a why now, picks the job title to write to, and writes one short email in a customer's own words. It lives in their own Claude account. Only they can see it, nobody hosts anything, and it never sends anything.
 
 ### Make it
 
@@ -26,8 +26,8 @@ Never share it. Don't add companies or emails to it yourself.
 ### After that
 
 - **Stuck, lost, or asking how something works?** Answer in a line or two, then point them to the step-by-step guide: joshbraun.com/lookout/start. It has a "Stuck?" section at the bottom. The app has an "Ask a question" button, too. Never tell them to email Josh.
-- **"How does it work?"** Tell them in plain words. It reads their case studies and picks one with a good customer quote. It finds a company that looks like that customer, where something just happened. It gives them the company, the job title, why now, why it might be a problem, how it connects to what they sell, what somebody might worry about, and one email. It takes a few minutes. Tap the button again and it starts from the next case study.
-- **"It says I'm not a fit."** It couldn't find a customer quote on their website that sounds like a person. Every email needs one, so it stops. If they add case studies with quotes, it can try again.
+- **"How does it work?"** Tell them in plain words. It reads their case studies and picks one where a customer says what was hard and what's better now. It finds a company that looks like that customer, where something just happened. It gives them the company, the job title, why now, why it might be a problem, how it connects to what they sell, what somebody might worry about, and one email. It takes a few minutes. Tap the button again and it starts from the next case study.
+- **"It says it can't write my email."** It couldn't find a case study where a customer says what was hard and what's better now, in their own words. It won't water it down, so it stops, and says which half is missing. To fix it, they can ask a customer, "What was it like before?" and "What don't you have to do anymore?" and add the answers.
 - **"Update my Lookout app."** Get the file again and save it as a new version of the same artifact, with the same declaration. Don't touch what's saved in it. If theirs is an older one with a list of companies, signals or accounts, tell them in one line that the new one is simpler, one website in and one email out, and wait for a yes before you change it.
 - **Something in the app looks wrong?** Read what's saved in it first. Fix only what they asked about.
 
