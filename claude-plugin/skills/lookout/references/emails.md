@@ -22,15 +22,17 @@ Write three or four emails for each account. Every email gets its own problem an
 
 ### Find the line, don't make it up
 
-The best cold emails aren't written. They're found. Before you write, look for how people talk about this problem:
+The best cold emails aren't written. They're found. Before you write, ask one question: "What are the biggest problems people in this job have with this, and what real language do they use about it?" Look in three places:
 
-- the quotes in the seller's case studies
-- reviews of the seller's product, and of the usual way of doing it, on review sites and app stores
-- forums, trade sites and surveys where people in this job talk to each other
+- software reviews, where people in this job say what they didn't like about how they do it now
+- podcasts and interviews where somebody who runs this kind of team talks about their own people
+- forums, communities and question sites where people in this job talk to each other
 
-Use up to three searches, on top of the others. You're looking for the shortcuts, the workarounds, the question that won't stop coming, and the part where they laugh at themselves.
+Use up to four searches, on top of the others. Word them the way a frustrated person talks, like "I spend more time" or "my reps just." Skip ads, and skip what a company says about itself unless it's quoting a real person.
 
-Then use what you found in your own words. "We've all done it" is fine. Never say or hint that this person does it, and put quote marks only around words you read. A survey number is fine if you opened the page. If you find nothing good, use a different email. Never invent an insider line.
+Then find the root cause. Look at all of it together and ask, "Why would this happen to anybody, even somebody good who's been trained?" What people see usually isn't the cause. Write about the cause, at the most specific moment where it shows up. Assume this company already works on it.
+
+Use real people's words when you have them, in short bits, copied letter for letter from a page you opened. Put quote marks only around words you read. Say the person's job and company if it helps, never their name. Never say or hint that this reader does it. A survey number is fine if you opened the page. If you find nothing good, use a different email. Never invent an insider line.
 
 ### What every email needs
 

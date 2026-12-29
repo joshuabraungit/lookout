@@ -1,6 +1,6 @@
 # The swipe file
 
-Sixteen emails that work, and why. Don't copy the words. Work out why each one lands, then build that same feeling out of this reader's world. The companies, people and numbers in them are made up.
+Seventeen emails that work, and why. Don't copy the words. Work out why each one lands, then build that same feeling out of this reader's world. The companies, people and numbers in them are made up.
 
 **Why these work**
 
@@ -27,11 +27,12 @@ Sixteen emails that work, and why. Don't copy the words. Work out why each one l
 | 9. The Suspicious Number | the proof is so good it makes people squint |
 | 10. The New Thing | they've never seen a product like this |
 | 11. The Joke On Us | there's something a little awkward about the seller writing to them |
-| 12. The Peer | a customer who looks just like them had this same problem |
+| 12. The Peer | there's one moment where the job gets hard for anybody, even somebody good |
 | 13. The Quick Note | a customer has a result you can say in one breath |
 | 14. The Running Joke | one joke from their world can carry the whole email |
 | 15. The Poke | there's no customer to point to, and the question is enough |
 | 16. The Already Covered | they already have a way to do this, and it runs out at one certain spot |
+| 17. The Leader | somebody in the reader's own job said the problem out loud, about their own team |
 
 Never bend a problem to fit. Never use two that feel the same in one set, like The Deli Line and The Poke.
 
@@ -257,25 +258,23 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 
 #### 12. The Peer
 
-> Subject: two benefits plans
+> Subject: after "not interested"
 >
-> Hi Dana,
+> Hey Dana,
 >
-> Saw Harborline brought in 1,800 people.
+> Saw Harborline's 10 SDR jobs.
 >
-> No idea if this is a thing for you. HR usually answers plan questions one at a time. People appreciate it.
+> No idea if this is a thing for you. In practice, "not interested" is easy. Nobody's turning you down. Then a VP says it, and it stings. It's human. Even good reps freeze, hang up fast, and tell themselves, "They weren't ready anyway."
 >
-> With people in six offices, how are you making sure each one gets an answer before they pick a plan?
+> How are you making sure what they practiced holds up?
 >
-> Northfield's three-person HR team brought in an online tool, and questions dropped by half, without writing another guide.
+> We run a workshop on staying chill, so people are more likely to talk, without getting pushy.
 >
-> Open to hearing how?
->
-> Either way, may nobody ask you about deductibles at dinner.
+> Worth exploring?
 
-**Why it works:** It gives them credit for how they do it today, then asks about the one part they may not have pictured yet. They see somebody like them on the other side of it. It stays plain until the last line, so the joke never gets in the way of the question.
+**Why it works:** It assumes they're already working on this. The reason comes before the behavior, so by the time they read "freeze," they already get why. It's nobody's fault. The small details are what real people said they do, so it feels true. Then the question asks about the one spot where good training can still come up short.
 
-**Take this:** in this order. What changed, in one line. "No idea if this is a thing for you," how people usually handle it, and a few words of credit. One poke the bear question, "how are you making sure..." or "how are you keeping...", pointed at the spot where that gets hard. A real customer who was in a similar spot, what they brought in and what's different now, with the likely no answered with "no" or "without." "Open to hearing how?" Then "Either way," and one small, silly wish from their own workday, like "may nobody ask you about deductibles at dinner." That's the only smile in the email. Make up a new one each time. It's never about them, and never "settle in," "good luck" or "goes well." If the news is sad for anybody, make it kind instead. Every word about the customer has to be true. If no customer had the same problem, use a different email. Leave out the seller's name and the product's name.
+**Take this:** in this order. What changed, in one line. "No idea if this is a thing for you." When this part of the job is easy, and why. Then the moment it gets hard for anybody. A few words that make it normal, like "It's human." What even good people do next, in two or three small details, using words real people said. One poke the bear question, "how are you making sure..." or "how are you keeping...", about what they already do holding up. A real customer who was in a similar spot, or what the seller does and what people get out of it, with their biggest doubt answered. A soft close. Every word about a customer has to be true. No jokes. Leave out the seller's name and the product's name.
 
 #### 13. The Quick Note
 
@@ -334,3 +333,23 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 **Why it works:** "We already have something" gets said in the second line, before they can think it. The question points at the one spot where any guide runs out, so nobody did anything wrong. The wordplay is made of their own words, and it's sitting on lines that already have a job.
 
 **Take this:** in this order. What changed, plus one light line in their own trade's words that says what it means for them. "You probably have..." and the usual way people in this job do it. "How are you handling..." and one real person that way doesn't quite reach. A real customer who had the same setup, and what happened next. "No need to start over," or one short line like it. Then an easy no with one word from their world in quotes, and "Sorry, I couldn't resist." Make up new wordplay every time. If a good one doesn't come, end on a plain easy no and leave the apology out. With no customer who fits, use one plain line on what the seller makes, and never hint at a customer.
+
+#### 17. The Leader
+
+> Subject: after "hello"
+>
+> Hi Dana,
+>
+> Saw Harborline's 10 SDR jobs.
+>
+> This might not be a thing for you. A sales development manager at Northfield listened to her trained reps' calls and asked, "Are we really only focusing on the pitch?" It's human. Somebody finally picks up, and you want to get it all in.
+>
+> How are you making sure their good questions make it into the call?
+>
+> We run a three-hour workshop on slowing down, so people are more likely to open up.
+>
+> Open to a look?
+
+**Why it works:** It's one leader hearing from another. Nobody's telling them they have a problem. Somebody in their own chair said it out loud, about a team that was already trained, so it's normal.
+
+**Take this:** in this order. What changed, in one line. "This might not be a thing for you." Then the leader's job and company, never their name, and their exact words in quotation marks. Why it happens to anybody. One "how are you making sure" question. What the seller does about it, in one plain line. A soft close. Only use a quote you found on a page, letter for letter. No quote that checks out? Use a different email. No jokes.

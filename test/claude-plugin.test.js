@@ -103,7 +103,7 @@ test('every version has the same swipe file, and each email in it follows the ru
   assert.equal(plugin, cut(read('claude-skill/lookout/SKILL.md'), '### The swipe file', '### Rules for all of them'));
   const emails = (s) => [...s.matchAll(/^# \d+\. .*\n\n((?:>.*\n)+)/gm)].map((m) => m[1].replace(/^> ?/gm, '').trim());
   const all = emails(plugin);
-  assert.equal(all.length, 16);
+  assert.equal(all.length, 17);
   assert.deepEqual(all, emails(cut(read('rules/email-rules.md'), '## The swipe file', '## Rules for all of them')));
   all.forEach((e, i) => {
     const [, subject, body] = e.match(/^Subject: (.*)\n+([\s\S]*)$/);
