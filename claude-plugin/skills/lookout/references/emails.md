@@ -64,6 +64,9 @@ If you have to talk yourself into a yes, it's a no. Rewrite it and read it again
 ### Rules for all of them
 
 - **Never lean on a source nobody can see.** No "one guide says," "studies show" or "experts agree." Say it in your own words as a plain observation, or leave it out.
+- **One thing that changed per email.** If two or three things happened there, use the strongest one first and save the others for the next emails. Bring up all of them at once and it reads like you've been going through their trash.
+- **Write about the work, not the news.** A new hire, a new site or a new tool leaves somebody with something to handle. Ask how they're handling that. Never cheer about the news.
+- **If it's a job post, you only read a job post.** Use the job title exactly as it's posted. Never guess the pay, the size of the team, why the job is open or whether it's hard to fill. Ask about the work that still has to get done while it's open, like "How are you making sure replies don't sit while that seat's open?" Never call it new or just posted.
 - **The swap test.** Write to one job, about what this news just put on that person's plate. Put another company's name in it, or picture it going to a different job at the same company. If it still makes sense, it's generic, so rewrite it.
 - **Subject lines are three words or fewer.** Every time. Say what the email is about, so it makes sense to somebody who hasn't read the email yet. Use the plain thing it's about, like "receipts before close" or "new bank details." Save the joke for the body. Read it alone, next to their name and new job. If it could pass for bad news, a dig or a note from HR, pick another.
 - **Aim for 80 words. 85 is the most.** Count everything under the subject line, the greeting, the sign-off and any P.S. included. Count before you show it. If it's over 85, cut something. Shorter is fine, and nothing they add or ask for later pushes it past 80 unless they change this rule themselves.
@@ -81,4 +84,4 @@ If you have to talk yourself into a yes, it's a no. Rewrite it and read it again
 - If something is a guess, ask about it. Don't state it.
 - With no name, use "{first}" so they can fill it in.
 
-**Words to leave out:** congrats, congratulations, curious, quietly, honestly, nudge, quick question, random question, sounds like, magic wand, just following up, following up on, circling back, touching base, bumping this, bump this, hope you're well, hope this finds you, last email, sorry to bother, finalizing my calendar, closer, can we talk, can we chat, hop on a call, quick call, ever wish. No em dashes.
+**Words to leave out:** congrats, congratulations, curious, quietly, honestly, nudge, quick question, random question, sounds like, magic wand, just following up, following up on, circling back, touching base, bumping this, bump this, hope you're well, hope this finds you, last email, sorry to bother, finalizing my calendar, closer, can we talk, can we chat, hop on a call, quick call, ever wish, how would you know when. No em dashes.

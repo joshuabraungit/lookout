@@ -417,6 +417,9 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 ### Rules for all of them
 
 - **Never lean on a source nobody can see.** No "one guide says," "studies show" or "experts agree." Say it in your own words as a plain observation, or leave it out.
+- **One thing that changed per email.** If two or three things happened there, use the strongest one first and save the others for the next emails. Bring up all of them at once and it reads like you've been going through their trash.
+- **Write about the work, not the news.** A new hire, a new site or a new tool leaves somebody with something to handle. Ask how they're handling that. Never cheer about the news.
+- **If it's a job post, you only read a job post.** Use the job title exactly as it's posted. Never guess the pay, the size of the team, why the job is open or whether it's hard to fill. Ask about the work that still has to get done while it's open, like "How are you making sure replies don't sit while that seat's open?" Never call it new or just posted.
 - **The swap test.** Write to one job, about what this news just put on that person's plate. Put another company's name in it, or picture it going to a different job at the same company. If it still makes sense, it's generic, so rewrite it.
 - **Subject lines are three words or fewer.** Every time. Say what the email is about, so it makes sense to somebody who hasn't read the email yet. Use the plain thing it's about, like "receipts before close" or "new bank details." Save the joke for the body. Read it alone, next to their name and new job. If it could pass for bad news, a dig or a note from HR, pick another.
 - **Aim for 80 words. 85 is the most.** Count everything under the subject line, the greeting, the sign-off and any P.S. included. Count before you show it. If it's over 85, cut something. Shorter is fine, and nothing they add or ask for later pushes it past 80 unless they change this rule themselves.
@@ -434,7 +437,7 @@ If the seller has saved emails that got a reply, look at those first. They're a 
 - If something is a guess, ask about it. Don't state it.
 - With no name, use "{first}" so they can fill it in.
 
-**Words to leave out:** congrats, congratulations, curious, quietly, honestly, nudge, quick question, random question, sounds like, magic wand, just following up, following up on, circling back, touching base, bumping this, bump this, hope you're well, hope this finds you, last email, sorry to bother, finalizing my calendar, closer, can we talk, can we chat, hop on a call, quick call, ever wish. No em dashes.
+**Words to leave out:** congrats, congratulations, curious, quietly, honestly, nudge, quick question, random question, sounds like, magic wand, just following up, following up on, circling back, touching base, bumping this, bump this, hope you're well, hope this finds you, last email, sorry to bother, finalizing my calendar, closer, can we talk, can we chat, hop on a call, quick call, ever wish, how would you know when. No em dashes.
 
 </script>
 <script>
@@ -551,13 +554,16 @@ const seller = (p) => `The seller: ${JSON.stringify({ name: p.seller, sells: p.w
 
 
 // Every reason needs a link and a date from the last 60 days. The page checks that itself.
-const reasons = (v, seen) => list(v).map((x) => ({ text: brief(x?.text, 200), more: brief(x?.more, 420), url: str(x?.url, 600), date: str(x?.date, 10), source: str(x?.source, 40) }))
+const reasons = (v, seen) => list(v).map((x) => ({ text: brief(x?.text, 200), more: brief(x?.more, 420), url: str(x?.url, 600), date: str(x?.date, 10), source: str(x?.source, 40), role: str(x?.role, 90) }))
   .filter((x) => x.text && /^https:\/\//.test(x.url) && !/(^|\.)linkedin\.com\//.test(cleanUrl(x.url)) && /^\d{4}-\d\d-\d\d$/.test(x.date) && daysAgo(x.date) >= 0 && daysAgo(x.date) <= 60 && seen.has(cleanUrl(x.url)))
-  .map((x) => ({ text: x.text, more: x.more, url: x.url, date: x.date, when: `${x.source || 'Source'}, ${nice(x.date)}` }));
+  .map((x) => ({ text: x.text, more: x.more, url: x.url, date: x.date, when: `${x.source || 'Source'}, ${nice(x.date)}`, ...(x.role ? { role: x.role } : {}) }));
+// News goes stale after 60 days, or when a job isn't posted anymore. Only what's left counts.
+const current = (c) => list(c.why).filter((w) => !w.closed && (!w.date || daysAgo(w.date) <= 60));
+const POSTS = `If an event is an open job post, put the job title in "role," spelled exactly the way it's posted, and use the day it was posted as the date. Leave out any job the page says is filled or closed. For every other kind of event, leave "role" empty. Never guess the pay, the team size or why a job is open.`;
 
 
 const toCompany = (c, seen) => { const name = str(c?.name, 80), why = reasons(c?.events, seen); return name && why.length ? { name, website: str(c.website, 120), about: brief(c.about, 130), now: '', why } : null; };
-const CARD = '{"name":"","website":"","events":[{"text":"","url":"https://...","date":"YYYY-MM-DD","source":"Press release"}],"title":"","job":"","today":"","harder":"","help":"","fit":""}';
+const CARD = '{"name":"","website":"","events":[{"text":"","url":"https://...","date":"YYYY-MM-DD","source":"Press release","role":""}],"title":"","job":"","today":"","harder":"","help":"","fit":""}';
 const withWhy = (c, x, p) => { const y = crisp(c, x); return { ...c, ...y, told: FULL(y) ? 3 : 0 }; };
 // How every line on a card gets written. It's one small jobs to be done story: they're trying to do something, they've been
 // doing it a certain way, something happened, now it's harder, and here's what might help.
@@ -585,6 +591,7 @@ Leave a company out only if you saw one of these about that company: ${p.avoid.j
 ${rules ? `The seller's own rules, which come first: ${rules}\n` : ''}Leave these out: ${[...known(), ...p.customers, p.seller].join(', ')}. Leave out anybody who sells something close to what the seller sells.
 
 Every event needs a page with a date from the last 60 days. Go by the day it happened. Two different kinds of event at one company beat one. Give the best two, strongest first. Never pad.${wider}
+${POSTS}
 
 "fit" is how well the company matches the seller's goodFit on size and industry: "yes" if what you read shows both match, "maybe" if one does, "unknown" if you could not tell. If it plainly does not match, leave the company out.
 
@@ -596,7 +603,7 @@ ${VOICE}
   return { out, lost };
 };
 
-const BANNED = /\b(congrats|congratulations|curious|quietly|honestly|nudge|quick question|random question|sounds like|magic wand|following up|circling back|touching base|bump(ing)? this|hope you're well|hope this finds you|last email|sorry to bother|closer|can we (talk|chat)|hop on a call|quick call|ever wish)\b/i;
+const BANNED = /\b(congrats|congratulations|curious|quietly|honestly|nudge|quick question|random question|sounds like|magic wand|following up|circling back|touching base|bump(ing)? this|how would you know when|hope you're well|hope this finds you|last email|sorry to bother|closer|can we (talk|chat)|hop on a call|quick call|ever wish)\b/i;
 const numbers = (s) => (s.match(/\d[\d,]*(?:\.\d+)?/g) || []).map((n) => n.replace(/,/g, '').replace(/\.0+$/, ''));
 const FINE = /^(I|I'm|I'll|I've|I'd|Hi|Mr|Ms|Dr|January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Thanksgiving|English|Q[1-4]|[A-Z]{2,5}s?)$/;
 // Names in the middle of a sentence have to come from the facts, too.
@@ -667,7 +674,8 @@ async function run(kind, work) {
 const strength = (x, n) => (x.mine || x.from ? 35 : [30, 28, 25, 22, 18, 15][n] ?? 12);
 const scoreOf = (c) => {
   if (!c.points) return null;
-  const days = Math.min(...c.why.map((w) => daysAgo(w.date))), two = list(c.signals).length > 1;
+  const now = current(c), days = Math.min(...(now.length ? now : c.why).map((w) => daysAgo(w.date))), two = list(c.signals).length > 1 && now.length > 1;
+  if (!now.length) return { flames: 1, says: 'Gone stale', n: 0, why: c.why.some((w) => w.closed) ? "that job isn't posted anymore" : `${days} days ago` };
   const fresh = days <= 7 ? 25 : days <= 14 ? 21 : days <= 30 ? 15 : days <= 45 ? 9 : 4, fit = c.fit === 'yes' ? 20 : c.fit === 'maybe' ? 10 : 5;
   const strong = c.points >= 28, good = c.fit === 'yes';
   const flames = good && (two || (strong && days <= 14)) ? 3 : !two && (c.points < 18 || !c.fit || (days > 30 && !(strong && good))) ? 1 : 2;
@@ -761,6 +769,7 @@ Something else big counts too, if it could plainly put the problem this seller w
 Leave an account out only if you saw one of these about it: ${p.avoid.join(' | ')}. The time of year is never a reason.
 ${me.rules ? `The seller's own rules, which come first: ${me.rules}\n` : ''}${told.length ? `They already know these, so only give something newer: ${told.join(' | ')}\n` : ''}
 Every event needs a page with a date from the last 60 days. Go by the day it happened. Make sure it's this company, and not another one with the same name. Most accounts will have nothing, and that's normal. Leave those out. Never stretch old or small news to fill the list. Use each account's name exactly as it's written above.
+${POSTS}
 
 ${VOICE}
 
@@ -873,20 +882,22 @@ ${HOUSE}`;
 }
 // A second look at the news, while they read. One company at a time. It only speaks up when something's wrong.
 let checks = Promise.resolve(); const checking = {};
-async function checkFacts(c) {
-  if (!c?.id || c.off || c.check || checking[c.id]) return; checking[c.id] = true; draw();
+async function checkFacts(c, again) {
+  if (!c?.id || c.off || (c.check && !again) || checking[c.id]) return; checking[c.id] = true; draw();
   try {
     const { data, seen } = await ask(`Today is ${today()}. You're the second pair of eyes. Somebody else wrote this about ${c.name}, and a seller is about to act on it. Search the web again from scratch. Don't take their word for it. Use up to three searches.\n${SAFE}
 
-${c.why.map((w, i) => `${i + 1}. ${[w.text, w.more].filter(Boolean).join(' ')} (they got it from ${w.url})`).join('\n')}
+${c.why.map((w, i) => `${i + 1}. ${[w.text, w.more].filter(Boolean).join(' ')} (they got it from ${w.url})${w.role ? ` This one is a job post: ${w.role}.` : ''}`).join('\n')}
 
 Give back only the ones where a page you found clearly says something different. If they all hold up, or you can't tell, give back an empty list. "says" is what the page really says, in one plain sentence. "fixed" is the whole corrected fact, as short as the first one.
+"closed" is only for job posts: the number of any job that a page you found says is filled, closed or no longer posted. If you can't tell, leave it out.
 
-{"wrong":[{"n":1,"says":"","fixed":"","url":"https://..."}]}`, { webSearch: true, rank: 3 });
+{"wrong":[{"n":1,"says":"","fixed":"","url":"https://..."}],"closed":[{"n":1,"url":"https://..."}]}`, { webSearch: true, rank: 3 });
     const wrong = list(data.wrong).map((x) => ({ i: Number(x?.n) - 1, says: brief(x?.says, 200), fixed: brief(x?.fixed, 260), url: str(x?.url, 600) })).filter((x) => c.why[x.i] && x.says && /^https:\/\//.test(x.url) && seen.has(cleanUrl(x.url)));
     const began = c.foundAt, change = { check: { at: new Date().toISOString(), wrong: wrong.map((x) => ({ was: c.why[x.i].text, says: x.says, url: x.url })), fixed: true } };
-    if (wrong.length) {
-      const why = c.why.map((w, i) => { const x = wrong.find((y) => y.i === i); return !x ? w : x.fixed ? { ...w, text: x.fixed, more: '', url: x.url, when: 'Source' } : null; }).filter(Boolean);
+    const gone = new Set(list(data.closed).filter((x) => c.why[Number(x?.n) - 1]?.role && seen.has(cleanUrl(str(x?.url, 600)))).map((x) => Number(x.n) - 1));
+    if (wrong.length || gone.size) {
+      const why = c.why.map((w, i) => { if (gone.has(i)) return { ...w, closed: true }; const x = wrong.find((y) => y.i === i); return !x ? w : x.fixed ? { ...w, text: x.fixed, more: '', url: x.url, when: 'Source' } : null; }).filter(Boolean);
       if (why.length) { change.why = why; change.short = ''; change.deck = []; change.plan = []; change.deckDone = false; delete desk[c.id]; if (wrong.some((x) => x.i === 0)) change.now = why[0].text; if (EMAILS) try { change.fits = await writeFits({ ...c, ...change }, await titles()); } catch { change.check.fixed = false; } } else change.check.fixed = false;
     }
     if (live(c).foundAt === began) { await save(live(c), change); if (!EMAILS && change.why) await explain(live(c)); }
@@ -903,7 +914,7 @@ async function explain(c) {
     const { data } = await ask(`Today is ${today()}. A seller found some news about ${c.name}. Write it up so a brand new rep gets it in ten seconds.
 ${seller(p)}
 ${spots(p)}
-The news: ${JSON.stringify(c.why.map((w) => ({ text: w.text, more: w.more, date: w.date })))}
+The news: ${JSON.stringify((current(c).length ? current(c) : c.why).map((w) => ({ text: w.text, more: w.more, date: w.date })))}
 
 ${VOICE}
 
@@ -925,7 +936,7 @@ const styleOf = (n) => STYLES.find((x) => same(x) === same(n));
 const lesson = (n) => { const a = RULES.slice(RULES.search(new RegExp(`^#### \\d+\\. ${n}$`, 'm'))), z = a.slice(5).search(/^#{3,4} /m); return z < 0 ? a : a.slice(0, z + 5); };
 const between = (a, z) => RULES.slice(RULES.indexOf(a), RULES.indexOf(z));
 const desk = {}; // what each open card is writing right now
-const stock = (c) => { const p = me.profile; return { company: c.name, whatChanged: c.why.map((w) => ({ text: w.text, more: w.more, date: w.date })), short: c.short, seller: { sells: p.what, problems: p.problems }, customers: list(p.stories).filter((x) => x.fresh).map(({ url, fresh, ...x }) => x) }; };
+const stock = (c) => { const p = me.profile; return { company: c.name, whatChanged: (current(c).length ? current(c) : c.why).map((w, i) => ({ n: i + 1, text: w.text, more: w.more, date: w.date, ...(w.role ? { jobPost: w.role } : {}) })), short: c.short, seller: { sells: p.what, problems: p.problems }, customers: list(p.stories).filter((x) => x.fresh).map(({ url, fresh, ...x }) => x) }; };
 const PERSON = ['title', 'feel', 'job', 'desk', 'askers'];
 const unsaid = (x) => x.replace(/\\n/g, '\n').replace(/\\u2014/g, ', ').replace(/\\(["\\/])/g, '$1');
 // Older notes on the customers don't say who was new to it. Read their stories again once, on its own.
@@ -972,6 +983,7 @@ The problems, strongest first:
 - Aim for three. Think of five first, then keep the three that feel least alike. Only stop at two if a third would be a stretch.
 ${twins.length ? `- Problem 1 is one a customer above had before they bought. Match on the problem, not the industry: a university and a hospital can have the same headache. Pick the customer whose story fits this person best. If none of them had a problem this person might have, put the strongest problem first.
 "customer": for problem 1 only, that customer's name exactly as written above. Empty if none fits, and empty for the others.` : ''}
+"news": the "n" of the ONE thing in whatChanged that this problem comes from. The strongest one goes with problem 1. If more than one thing changed, save the others for problems 2 and 3, as long as each one really gives this person a problem. Never blend two.
 "problem": how that person would say it. Plain words, under 9 words, like "I can't get everybody in one room."
 "fix": the one thing that would make it go away. Under 12 words. No two the same.
 "style": leave it empty for problem 1. For the others, how the email will be written, spelled exactly like one of these: ${ok.join(', ')}. Pick the one that suits the problem. A different one for each. The Dot needs a true number about them. The Thing They're Proud Of needs a real thing they made.
@@ -985,18 +997,20 @@ ${between('**Pick the one that fits**', '#### 1.')}
 
 Super plain English, like a text to a friend. Every fact, number and name comes from what you know above.
 
-{"title":"","feel":"","job":"","desk":"","askers":"","others":["",""],"problems":[{"problem":"","customer":"","fix":"","style":"","moment":"","question":"","worry":"","smile":""}]}`, { modelTier: 'default', effort: 'medium', rank: 0, typing: seen });
+{"title":"","feel":"","job":"","desk":"","askers":"","others":["",""],"problems":[{"news":1,"problem":"","customer":"","fix":"","style":"","moment":"","question":"","worry":"","smile":""}]}`, { modelTier: 'default', effort: 'medium', rank: 0, typing: seen });
   const who = { ...Object.fromEntries(PERSON.map((k) => [k, flat(d[k], 240)])), others: list(d.others).map((x) => flat(x, 80)).filter(Boolean).slice(0, 2) }, spare = ok.filter((n) => !['The Quick Note', 'The Dot', "The Thing They're Proud Of"].includes(n)), taken = new Set();
-  const picks = list(d.problems).slice(0, 3).map((x) => ({ problem: flat(x?.problem, 120).replace(/\.$/, ''), fix: str(x?.fix, 160), customer: '', style: styleOf(str(x?.style, 60)), moment: str(x?.moment, 240), question: str(x?.question, 240), worry: str(x?.worry, 200), smile: str(x?.smile, 240) })).filter((x) => x.problem && x.question);
+  const events = current(c).length ? current(c) : c.why;
+  const picks = list(d.problems).slice(0, 3).map((x) => ({ news: (events[Number(x?.news) - 1] || events[0]).url, problem: flat(x?.problem, 120).replace(/\.$/, ''), fix: str(x?.fix, 160), customer: '', style: styleOf(str(x?.style, 60)), moment: str(x?.moment, 240), question: str(x?.question, 240), worry: str(x?.worry, 200), smile: str(x?.smile, 240) })).filter((x) => x.problem && x.question);
   if (picks[0]) { picks[0].style = FIRST; taken.add(FIRST); picks[0].customer = twins.find((x) => same(x.customer) === same(str(list(d.problems)[0]?.customer, 80)))?.customer || ''; }
   for (const x of picks.slice(1)) { if (!ok.includes(x.style) || taken.has(x.style)) x.style = spare.find((n) => !taken.has(n) && !picks.some((y) => y.style === n)); taken.add(x.style); }
   if (!who.title || !picks.length) throw { say: "I couldn't work out who to email just now. Try again." };
   return { who, picks };
 }
-const SMALL = /^(its last line is one everybody|it never answers their no|the question needs|it never names)/;
+const GUESSES = /\b(salary|paying \$|backfill|just posted|new (opening|role|posting)|(struggling|having trouble|hard|tough) to (fill|hire|find)|short[- ]?(staffed|handed)|understaffed|stretched thin|since your last|(somebody|someone) (left|quit))\b/i;
+const SMALL = /^(it has to use the job title|its last line is one everybody|it never answers their no|the question needs|it never names)/;
 async function writeOne(c, who, pick, rest, on, n) {
   const close = closeFor(c, n);
-  const own = String(me.profile.seller || '').toLowerCase(), all = stock(c), peer = pick.style === FIRST, used = [pick, ...rest].find((x) => x.customer)?.customer, twin = peer && all.customers.find((x) => x.customer === pick.customer);
+  const own = String(me.profile.seller || '').toLowerCase(), full = stock(c), event = c.why.find((w) => w.url === pick.news) || current(c)[0] || c.why[0], role = str(event.role, 90).replace(/\s*\([^)]*\)/g, '').trim(), all = { ...full, whatChanged: [{ text: event.text, more: event.more, date: event.date, ...(role ? { jobPost: role } : {}) }], short: c.why.length > 1 ? '' : full.short }, peer = pick.style === FIRST, used = [pick, ...rest].find((x) => x.customer)?.customer, twin = peer && all.customers.find((x) => x.customer === pick.customer);
   // Email one gets its one customer. The others leave that customer alone.
   const facts = JSON.stringify({ ...all, usualWaysPeopleDoThisToday: list(me.profile.today), customers: peer ? (twin ? [twin] : []) : all.customers.filter((x) => x.customer !== used), person: who.title, theirJob: who.job }), others = list(who.others);
   const order = peer ? `
@@ -1025,6 +1039,9 @@ ${rest.length ? `Other emails cover these, so stay off them: ${rest.map((x) => `
 - Say what changed at the start, in one short line. Then the one neutral question, right after it. Every answer is fine. The Scene can open on its picture first.${peer ? ' This one says how people usually handle it before the question.' : ''}${pick.style === COVERED ? ' This style says what they probably have before the question, and only something the usual ways above back up.' : ''}
 - Every email answers their worry, even if the style leaves it out. One short line with "no" or "without" that speaks to that exact worry, and it has to be true. Don't repeat their worry back to them.
 ${peer ? '- This one is plain and warm, with one small smile in the last line and nowhere else.' : `- Every email has the smile in the body, even if the style leaves it out. If it needs explaining, use a different one. It's about the situation, never about them, and never about layoffs, closings, illness or money trouble.`}
+- Only one thing changed, as far as this email goes: the one in whatChanged. Write about the work it leaves somebody with, never the news itself.${role ? `
+- The news is a job post, and reading it is all the seller did. If you mention the job, call it exactly "${role}." Never guess the pay, the team size, why it's open or whether it's hard to fill. Never call it new or just posted. The question is about the work that still has to get done while the seat's open.` : ''}
+- One question about their work${peer ? '' : ', then the ending'}. No other questions.
 - Never name the seller or its product. If you say what it does, use plain words.
 - If you use a customer, name it or say what kind of company it is, use only what's written above, and only what its number really counts. Never say or guess that they told you anything.
 - One problem, and it's the one above. Don't bring up any other problem, even in passing. Never say they're doing it wrong, never say it will help, and never explain their own news to them.
@@ -1052,7 +1069,7 @@ ${rules}
 ${shape}`;
   const typing = (t) => { const part = (k) => { const x = t.match(new RegExp(`"${k}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)`)); return x ? unsaid(x[1]) : ''; }; on('Writing it', { subject: part('subject'), body: peer ? build(Object.fromEntries(['saw', 'usual', 'question', 'story', 'warm'].map((k) => [k, part(k)]))) : flat(part('body'), 1200) }); };
   const read = (y) => { const x = { ...y, body: str(peer ? build(y) : y.body, 1500).replace(/^(hi|hey|hello|dear)\b[^\n]{0,40}\n+/i, '') }; return { problem: pick.problem, style: pick.style, subject: str(x.subject, 80), body: OWN_END.includes(pick.style) ? flat(x.body, 1200) : endWith(c, n, flat(x.body, 1200)) }; }, allowed = `${facts} ${who.title}`;
-  const wrong = (e) => [...lint({ ...e, body: e.body.replace(/\b24(\/7| hours)\b/gi, 'all day'), kind: pick.style }, allowed), ...(/\b(but|love)\b/i.test(e.body) ? ['it uses "but" or "love"'] : []), ...(own && `${e.subject} ${e.body}`.toLowerCase().includes(own) ? ['it names the seller'] : []), ...(/\b(no|without|nobody)\b/i.test(e.body.replace(/no idea|no problem|no worries/gi, '')) ? [] : [`it never answers their no: "${pick.worry}" Add one short line with "no" or "without"`]), ...(peer && /settl(e|es|ing) in|good luck|goes (well|smoothly|great)|smooth (transition|start)/i.test(e.body) ? ['its last line is one everybody writes. Give it a small, silly wish from their own workday'] : []), ...(peer && !/how are you (making sure|keeping|ensuring)/i.test(e.body) ? ['the question needs "how are you making sure" or "how are you keeping" in it'] : []), ...(twin && !/unnamed/i.test(twin.customer) && !e.body.toLowerCase().includes(twin.customer.split(/[\s,]+/)[0].toLowerCase()) ? [`it never names ${twin.customer}`] : []), ...(/^(hi|hey|hello|dear)\b/i.test(e.body) ? ['it starts with a greeting'] : [])];
+  const wrong = (e) => [...lint({ ...e, body: e.body.replace(/\b24(\/7| hours)\b/gi, 'all day'), kind: pick.style }, allowed), ...(/\b(but|love)\b/i.test(e.body) ? ['it uses "but" or "love"'] : []), ...((e.body.replace(/["\u201c][^"\u201d]*["\u201d]/g, '').match(/\?+/g) || []).length > 2 ? ['it asks too many questions. Keep the one about their work and the ending'] : []), ...(role && GUESSES.test(e.body) ? ["it guesses about a job post. Say only what the post says"] : []), ...(role && /\b(seat|opening|hiring|job post|posting|role)\b/i.test(e.body) && !e.body.toLowerCase().includes(role.toLowerCase()) ? [`it has to use the job title as posted: ${role}`] : []), ...(own && `${e.subject} ${e.body}`.toLowerCase().includes(own) ? ['it names the seller'] : []), ...(/\b(no|without|nobody)\b/i.test(e.body.replace(/no idea|no problem|no worries/gi, '')) ? [] : [`it never answers their no: "${pick.worry}" Add one short line with "no" or "without"`]), ...(peer && /settl(e|es|ing) in|good luck|goes (well|smoothly|great)|smooth (transition|start)/i.test(e.body) ? ['its last line is one everybody writes. Give it a small, silly wish from their own workday'] : []), ...(peer && !/how are you (making sure|keeping|ensuring)/i.test(e.body) ? ['the question needs "how are you making sure" or "how are you keeping" in it'] : []), ...(twin && !/unnamed/i.test(twin.customer) && !e.body.toLowerCase().includes(twin.customer.split(/[\s,]+/)[0].toLowerCase()) ? [`it never names ${twin.customer}`] : []), ...(/^(hi|hey|hello|dear)\b/i.test(e.body) ? ['it starts with a greeting'] : [])];
   const repair = async (e, bad) => read((await ask(`Here's a cold email to the ${who.title} at ${c.name}, in the style called ${pick.style}.\n${about}\n${lesson(pick.style)}\n${rules}\n\nThe email: ${JSON.stringify({ subject: e.subject, body: e.body })}\nFix this and keep the rest: ${bad.join('; ')}.\n\n${shape}`, { modelTier: 'default', effort: 'low', rank: 0, start: () => on('Fixing a line') })).data);
   const clean = async (e) => { let bad = wrong(e); for (let n = 0; bad.length && n < 2; n++) { const e2 = await repair(e, bad), b2 = wrong(e2); if (b2.length <= bad.length) { e = e2; bad = b2; } } if (bad.length) on('', null, bad); return bad.some((x) => !SMALL.test(x)) ? null : e; };
   const go1 = async () => clean(read((await ask(base, { modelTier: 'default', effort: 'medium', rank: 0, start: () => on('Writing it'), typing })).data));
@@ -1060,6 +1077,8 @@ ${shape}`;
 }
 async function writeThree(c) {
   c = live(c); if (desk[c.id]?.busy) return;
+  // A job post can come down. If it's been a week since anybody looked, look again first.
+  if (!list(c.deck).length && c.check && current(c).some((w) => w.role) && Date.now() - Date.parse(c.check.at) > 6048e5) { if (checking[c.id]) return; await checkFacts(c, true); c = live(c); if (!current(c).length) { draw(); return; } }
   const old = c.deckV === 7 && list(c.plan).length ? c : null, d = desk[c.id] = { busy: true, began: Date.now(), who: old?.who || null, slots: [], said: '' }, news = JSON.stringify(c.why), began = c.foundAt;
   draw();
   const still = () => { const now = live(c); return desk[c.id] === d && now.foundAt === began && JSON.stringify(now.why) === news; };
@@ -1247,7 +1266,7 @@ function card(c) {
       busyWhy ? wait('Writing it up', busyWhy) : checking[c.id] ? h('p', { class: 'soft ui', role: 'status', style: 'margin-top:14px' }, 'Double-checking the news.') : good && c.check && !bad.length ? h('p', { class: 'soft ui', style: 'margin-top:14px' }, '\u2713 News checked twice.') : '',
       ...bad.map((x) => h('p', { class: 'say ui' }, h('b', {}, k.fixed ? 'I fixed a fact. ' : 'This looks off. '), x.says, ' ', link(x.url, 'Source'))),
       note[c.id] && !good ? h('p', { class: 'say ui', role: 'status' }, note[c.id]) : '', !busyWhy && !good && !hunt?.on ? bare('Try again', () => { delete note[c.id]; explain(c); }) : '',
-      good ? theDeck(c) : '');
+      good && !current(c).length ? h('p', { class: 'say ui' }, c.why.some((w) => w.closed) ? "That job isn't posted anymore, so I'd wait for something new there." : "This news is over 60 days old, so I'd wait for something new there.") : '', good && (current(c).length || list(c.deck).length) ? theDeck(c) : '');
   }
   return h('article', { class: 'co', id: `co-${c.id}` }, h('h2', {}, c.name, sc ? h('i', { class: 'flames', role: 'img', 'aria-label': `${sc.flames} of 3 flames` }, '\u{1F525}'.repeat(sc.flames)) : c.copied ? h('i', {}, 'Email copied') : isNew ? h('i', {}, 'New') : ''), sc ? h('p', { class: 'ui soft', style: 'margin-top:4px' }, h('b', {}, `${sc.says}. `), `${sc.why}.${c.copied ? ' Email copied.' : ''}`) : '', aboutOf(c) ? h('p', { class: 'soft ui', style: 'margin-top:4px' }, aboutOf(c)) : '',
     list(c.signals).length ? h('p', { class: 'lab', style: 'margin-top:12px' }, c.signals.join(' + ')) : '',
