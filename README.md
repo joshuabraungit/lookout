@@ -22,18 +22,47 @@ You don't have to connect anything. The emails paste into Gmail, Outlook or what
 
 **Can't add plugins?** Copy [this file](claude-skill/lookout/SKILL.md) into a Claude chat with web search on, and add your website. You get the accounts and the emails, ready to copy.
 
+## Just ask, in the chat
+
+Want an email right now? You don't need the app. Say what you sell, then do one of these:
+
+- **Name a company.** "I sell for yourcompany.com. Write to Harborline."
+- **Paste a list.** It checks up to 25, tells you which ones have something going on, and writes the email for the best one.
+- **Say "surprise me."** It finds three you haven't thought of, and writes the email for the best one.
+
+You get one email at a time, with links to the news and the real words it borrowed. Talk back to it: "shorter," "different joke," "do the next one." If nothing's going on at a company, it says so.
+
+No plugin? Copy [this file](claude-skill/lookout-chat/SKILL.md) into a Claude chat with web search on.
+
 ## The app
 
 - **Signals made for what you sell.** It reads your site and customer stories first, then shows you up to six things it'll look for, strongest first. Take out any that don't fit.
 - **One to three flames.** Three means start here. It goes by how strong the signal is, how fresh it is, and how well the company fits.
 - **Every company says what changed,** in plain words, with a dated link. It checks the news a second time.
-- **One problem per email.** It picks the person who'd feel the news most, finds up to three separate problems on their desk, and writes one email for each. Each one uses a different template from the [swipe file](rules/email-rules.md), and none is over 80 words.
+- **Real people's words.** Before it writes, it looks for people with the same job saying what's hard about it, and borrows a few of their words. [Here's how](#where-the-words-come-from).
+- **One problem per email.** It picks the person who'd feel the news most, finds up to three separate problems on their desk, and writes one email for each. Each one uses a different template from the [swipe file](rules/email-rules.md), and they run about 80 words.
 - **Watch your own accounts.** Paste a list or upload a spreadsheet, and see which ones have something going on.
 - **On a computer,** "Install as app" gives it its own window.
 
 It never sends anything. It uses your own Claude plan. To get the newest version later, say, "Update my Lookout app."
 
 **Rather do it in the chat?** Say, "Lookout, do it in the chat." You get the companies, the people and the emails in one long reply.
+
+## Where the words come from
+
+This is how the app does it.
+
+**Where it looks.** Software reviews, podcasts and interviews, and forums. It searches the way a frustrated person talks. It skips ads, and companies talking about themselves. People who run the team go first, since they see it happen to everybody.
+
+**How it checks.** It copies the words letter for letter, then goes back to the page and looks for them again. If they're not there, they're out. If it can't find good ones, it tells you and writes a plainer email. It never makes one up.
+
+**Why it matters.** Sell something long enough and you start talking like the brochure. People nod when they read words they might've said themselves. It reads like you've been in the room.
+
+**How they're used.** They help it pick the problems, so they shape the signals and the emails. Then a few of the words go right into the line that says what the news typically means. Somebody says, "The odd ones eat up my team's whole week." The email says, "That typically means a lot more invoices, and the odd ones eating up the team's whole week." There are no quotation marks, because nobody writes a friend, "A controller said." You see the whole quote, who said it and the link under "Real words in this email." If a line is somebody's own joke, Lookout leaves it alone. It's theirs.
+
+**What the email looks like.** What changed, and what that typically means, in words people with that job use. A picture from everyday life that explains the problem, like getting friends to pay you back for dinner. A customer who's been there. Then one easy question.
+
+**Got your own?** Paste in what you've heard under "What I look for." It helps pick the problems. Those words stay out of the emails, since Lookout can't check who said them.
 
 ## Send from the chat (optional)
 
@@ -76,7 +105,7 @@ A thin week gets a short note. It never pads the list. If something big happens 
 2. **Checks every day:** job posts, news, SEC filings, earnings calls, company websites, and what companies say about new laws, for new accounts and for the ones you upload.
 3. **Ranks what it finds.** Fresh beats old. Signals that stack beat one big one. An account you've seen only comes back if something new happened. The math is in [`lib/score.js`](lib/score.js), in plain sight.
 4. **Opens every source again** before an account makes your list. No link, no signal.
-5. **Writes three or four emails**, each with its own problem, sent to the person who lives with it. They're modeled on a [swipe file of 16 emails](rules/email-rules.md) that works, and a second reader checks each one before you see it.
+5. **Writes three or four emails**, each with its own problem, sent to the person who lives with it. They're modeled on a [swipe file of 17 emails](rules/email-rules.md) that works, and a second reader checks each one before you see it.
 6. **Learns.** Reply "not a fit" or "stop showing me banks" and it remembers.
 
 It also posts to Slack, HubSpot, Salesforce or any webhook, has a small API, and plugs into Claude so you can ask, "Who should I contact today?"

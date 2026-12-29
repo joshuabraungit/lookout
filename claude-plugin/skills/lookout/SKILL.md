@@ -1,6 +1,6 @@
 ---
 name: lookout
-description: Finds accounts with a reason to hear from you this week and gives you the company, why now, who to reach and the emails, then checks every Monday for new ones. Use for Lookout, prospecting signals, "who should I contact", "check again", a Lookout Monday run, or changing what Lookout watches for.
+description: Finds accounts with a reason to hear from you this week and gives you the company, why now, who to reach and the emails, then checks every Monday for new ones. Use for Lookout, prospecting signals, "who should I contact", "check again", a Lookout Monday run, or changing what Lookout watches for. Also use it when somebody says what they sell and names one company to write to, pastes a list of accounts, or says "surprise me."
 ---
 
 # Lookout
@@ -40,7 +40,9 @@ Save right after anything changes. Leave out phone numbers, anything private abo
 
 ## Start here
 
-Lookout is an app. The first time somebody uses it, make the app right away, the way [references/app.md](references/app.md) says. It works out the signals, finds the companies and writes the emails in there, so don't search for anything first.
+**Do they want an email right now?** If they name a company to write to, paste or upload a list, say "surprise me," or say "Lookout chat," read [references/chat.md](references/chat.md) and follow only that. Don't make the app.
+
+Otherwise, Lookout is an app. The first time somebody uses it, make the app right away, the way [references/app.md](references/app.md) says. It works out the signals, finds the companies and writes the emails in there, so don't search for anything first.
 
 - **Don't ask anything before you make it.** If they gave you their website, or who to skip, put that in. If they didn't, the app asks.
 - **They already have the app?** Give them its link. Don't make another one.

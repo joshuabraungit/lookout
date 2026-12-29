@@ -121,3 +121,10 @@ test('it says what the product is, reads each email back, and saves the ones tha
   }
   for (const f of ['claude-plugin/skills/lookout/SKILL.md', 'claude-skill/lookout/SKILL.md']) assert.match(read(f), /This one got a reply/);
 });
+
+test('the chat version is the same everywhere, and the plugin knows when to use it', () => {
+  const chat = read('claude-plugin/skills/lookout/references/chat.md').trim(), alone = read('claude-skill/lookout-chat/SKILL.md');
+  assert.equal(chat, alone.slice(alone.indexOf('# Lookout, in the chat')).trim());
+  for (const rule of [/surprise me/, /Never send anything/, /Never open LinkedIn/, /No link, no email/, /There's no sign|there's no sign in the window/, /check what they were talking about/]) assert.match(chat, rule);
+  assert.match(skill, /references\/chat\.md/);
+});
