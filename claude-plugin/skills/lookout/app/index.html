@@ -302,8 +302,10 @@ For all ten, "must" is what the page has to say before it counts, under 20 words
 
 // ---- 3. Find a why now ----
 const fresh = (day) => /^\d{4}-\d\d-\d\d$/.test(day) && daysAgo(day) >= 0 && daysAgo(day) <= 60;
+// A job that's open right now counts, even when the page doesn't say what day it went up. Lots of career pages don't.
+const counts = (c) => fresh(c.date) || (c.open === true && !!c.role && !c.date);
 async function lookFor(p, k, s, skip, signal, tell, wider = '', rank = 1) {
-  const { data: d, seen } = await ask(`Today is ${today()}. Search the web for companies where this just happened: ${s.name}. ${s.look} Use up to four searches. Search for the thing itself, not for "companies that need" anything.
+  const { data: d, seen } = await ask(`Today is ${today()}. Search the web for companies where this just happened: ${s.name}. ${s.look} Use up to four searches. Search for the thing itself, not for "companies that need" anything. When it's about what a job post says, put two or three words from the duties right next to a job title, like "ramp time new hires" with "sales enablement," since that finds the posts that talk about it.
 ${SAFE}
 The best ones look like ${k.customer}: ${k.kind || k.plan.like[0]} In this order: ${k.plan.like.join('; ')}. Try for about the same size, ${k.plan.size}. A different kind of company is fine, as long as it has the same work on somebody's desk. Skip giants and household names.
 What was hard for ${k.customer}: ${k.hard}. They said, "${k.pain}"
@@ -313,16 +315,16 @@ The very best ones still do it the way ${k.customer} used to: ${k.plan.old}. A p
 Somebody who sells this wants to write to them: ${p.what}
 Leave these out: ${skip.join(', ') || 'nobody yet'}. Leave out anybody who sells something close to what they sell, staffing agencies hiring for somebody else, and any company you can't name.${wider}
 
-The page has to show that very thing happening at that company, with a date from the last 60 days. Go by the day it happened, or the day the job was first posted. If the same job shows up somewhere with an older date, it's old, so leave it out. Leave out any job the page says is filled or closed. Give up to five, most like ${k.customer} first. Never pad with anything that isn't real or isn't dated.
+The page has to show that very thing happening at that company, with a date from the last 60 days. One exception: a job post that's open right now, on the company's own career page or its hiring page, with no date on it. Those often have none. Search once for the same job on another board to find the day it was posted. Still no date? Keep it, leave "date" empty and set "open" to true. Never guess a date. Go by the day it happened, or the day the job was first posted. If the same job shows up somewhere with an older date, it's old, so leave it out. Leave out any job the page says is filled or closed. Give up to five, most like ${k.customer} first. Never pad with anything that isn't real or isn't dated.
 "text": what happened, in one plain sentence under 22 words. "more": anything else the page says that matters, like who the job reports to and how they do this work today, under 40 words. "role": the job title exactly as it's posted, only for a job post. "source": what the page is, like "Job post" or "Press release."
 "alike": how much it looks like ${k.customer}. "yes" for the same kind and about the same size, "some" for a different kind about that size, "no" for anything else.
 
-{"companies":[{"name":"","text":"","more":"","role":"","url":"https://...","date":"YYYY-MM-DD","source":"","link":"","alike":""}]}`, { webSearch: true, signal, tell, rank });
+{"companies":[{"name":"","text":"","more":"","role":"","url":"https://...","date":"YYYY-MM-DD","open":false,"source":"","link":"","alike":""}]}`, { webSearch: true, signal, tell, rank });
   const out = new Set(skip.map(same));
-  return list(d.companies).map((x) => ({ name: str(x?.name, 80), text: brief(x?.text, 220), more: brief(x?.more, 320), link: brief(x?.link, 200), role: str(x?.role, 90).split(/\s*[|\u2013\u2014]\s*|\s+-\s+/)[0], url: str(x?.url, 600), date: str(x?.date, 10), source: str(x?.source, 40) || 'Source', alike: str(x?.alike, 10).toLowerCase() }))
-    .filter((x) => x.name && x.text && /^https:\/\//.test(x.url) && !/(^|\.)linkedin\.com\//.test(cleanUrl(x.url)) && fresh(x.date) && seen.has(cleanUrl(x.url)) && !out.has(same(x.name))).slice(0, 5);
+  return list(d.companies).map((x) => ({ name: str(x?.name, 80), text: brief(x?.text, 220), more: brief(x?.more, 320), link: brief(x?.link, 200), role: str(x?.role, 90).split(/\s*[|\u2013\u2014]\s*|\s+-\s+/)[0], url: str(x?.url, 600), date: /^\d{4}-\d\d-\d\d$/.test(str(x?.date, 10)) ? str(x.date, 10) : '', open: x?.open === true, source: str(x?.source, 40) || 'Source', alike: str(x?.alike, 10).toLowerCase() }))
+    .filter((x) => x.name && x.text && /^https:\/\//.test(x.url) && !/(^|\.)linkedin\.com\//.test(cleanUrl(x.url)) && counts(x) && seen.has(cleanUrl(x.url)) && !out.has(same(x.name))).slice(0, 5);
 }
-const score = (c) => 30 - ((c.at || 0) % 5) * 2 + (c.deep ? 8 : 0) + (c.alike === 'yes' ? 14 : 0) + (c.old ? 24 : 0) - (c.shaky ? 12 : 0) + (daysAgo(c.date) <= 14 ? 6 : daysAgo(c.date) <= 30 ? 3 : 0) + (list(c.signals).length > 1 ? 12 : 0);
+const score = (c) => 30 - ((c.at || 0) % 5) * 2 + (c.deep ? 8 : 0) + (c.alike === 'yes' ? 14 : 0) + (c.old ? 24 : 0) - (c.shaky ? 12 : 0) + (!c.date ? 0 : daysAgo(c.date) <= 14 ? 6 : daysAgo(c.date) <= 30 ? 3 : 0) + (list(c.signals).length > 1 ? 12 : 0);
 const sureOf = (c) => c.old && c.alike === 'yes' && !c.shaky;
 // One quick pass over a few companies at once, before anybody writes a word. The big question: are they still doing it the way that customer used to?
 async function sift(p, k, some, signal, tell) {
@@ -334,7 +336,7 @@ The customer they'd be compared to: ${caseOf(k)}
 How that customer did it before: ${k.plan.old}
 Tools that do this same job: ${k.plan.tools.join(', ') || 'you work it out'}, or any other one like them.
 
-${some.map((c, i) => `${i + 1}. ${c.name}. ${c.text}${c.more ? ` ${c.more}` : ''}${c.link ? `\nHow it might connect: this puts more of that same work on somebody's desk, because ${c.link.replace(/^(this puts.*?because|because)\s+/i, '')}` : ''}\nFrom ${c.url}, dated ${c.date}.${c.role ? ` It's a job post: ${c.role}.` : ''}`).join('\n\n')}
+${some.map((c, i) => `${i + 1}. ${c.name}. ${c.text}${c.more ? ` ${c.more}` : ''}${c.link ? `\nHow it might connect: this puts more of that same work on somebody's desk, because ${c.link.replace(/^(this puts.*?because|because)\s+/i, '')}` : ''}\nFrom ${c.url}, ${c.date ? `dated ${c.date}` : 'open when somebody looked, with no date on the page. Find the day it was first posted if you can'}.${c.role ? ` It's a job post: ${c.role}.` : ''}`).join('\n\n')}
 
 The most important question for each one: is this company still doing it the way ${k.customer} used to?
 "tool": the name of a tool they already use that does this same job, if a page shows it, like the tool company's own customer page or a job post that asks for it. "toolUrl" is that page. A website, a guide, a meeting or a spreadsheet isn't a tool that does this job. A job post that lists a few tools as nice to have doesn't prove they own one. Otherwise empty.
@@ -360,7 +362,7 @@ The most important question for each one: is this company still doing it the way
     if (str(x.wrong, 300) && saw(x.wrongUrl)) return { c, no: `It didn't hold up. ${brief(x.wrong, 140)}`, url: saw(x.wrongUrl) };
     if (x.same === false) return { c, no: "The news isn't about the same headache" };
     if (alike === 'no') return { c, no: `They're not enough like ${k.customer}` };
-    return { c: { ...c, alike: alike || c.alike, old: oldUrl ? brief(x.old, 120) : '', oldUrl, shaky: Boolean(tool || str(x.layoffs, 300)), date: fresh(day) ? day : c.date, okAt: new Date().toISOString() } }; });
+    return { c: { ...c, alike: alike || c.alike, old: oldUrl ? brief(x.old, 120) : '', oldUrl, shaky: Boolean(tool || str(x.layoffs, 300)), date: fresh(day) ? day : c.date, open: c.open === true, okAt: new Date().toISOString() } }; });
 }
 
 // ---- Who to send it to. The title comes from the case study, so there's nobody to look up ----
@@ -471,7 +473,7 @@ This is how plain:
 - "Look after big national grocery chains like Target and Walmart, planning promotions and growing sales with each one."
 - "Find and win new customers, mainly law firms and medical offices, by calling and emailing them. You'll find most of your own leads."`;
 async function write(p, k, c, past, signal, on) {
-  const facts = `The news at ${c.name}: ${c.text}${c.more ? ` ${c.more}` : ''}${c.role ? ` (a job post: ${c.role})` : ''} ${c.date} ${c.url}\nHow they do it today: ${c.old ? `${c.old} ${c.oldUrl}` : "we don't know. Don't write like we do"}
+  const facts = `The news at ${c.name}: ${c.text}${c.more ? ` ${c.more}` : ''}${c.role ? ` (a job post: ${c.role})` : ''} ${c.date || "(open now, and the page doesn't say when it went up, so don't say when)"} ${c.url}\nHow they do it today: ${c.old ? `${c.old} ${c.oldUrl}` : "we don't know. Don't write like we do"}
 
 The seller, and never name it: ${JSON.stringify({ makes: p.what, howItWorks: p.details, problems: p.problems })}
 The kind of solution it is: ${k.fears?.type || 'you work it out'}
@@ -592,7 +594,7 @@ function huntFor(p, k, j) {
   const signal = j.stop.signal, x = { k, ul: h('ul', { class: 'log' }), raw: [], ready: [], searching: 0, checking: 0, checked: 0, round: 0, most: 30, failed: null, live: false, firstRaw: 0, firstReady: 0, wake: () => {}, looked: false }; let quit = new AbortController();
   signal.addEventListener('abort', () => quit.abort());
   const known = (c) => [...x.raw, ...x.ready].find((y) => same(y.name) === same(c.name)), gone = (c) => [...list(me.used), ...j.nos.map((y) => y.name)].some((y) => same(y) === same(c.name)), names = () => [...new Set([...list(me.used), ...list(p.customers), p.seller, k.customer])];
-  for (const c of list(k.pool)) if (fresh(c.date) && !gone(c)) (c.okAt && daysOld(c.okAt) < 3 ? x.ready : x.raw).push(c);
+  for (const c of list(k.pool)) if (counts(c) && !gone(c)) (c.okAt && daysOld(c.okAt) < 3 ? x.ready : x.raw).push(c);
   if (x.raw.length + x.ready.length) { x.looked = true; x.firstRaw = x.firstReady = Date.now(); x.kept = [...x.ready, ...x.raw].map((c) => c.name); }
   x.plan = () => x.planning ||= (async () => { if (k.plan) return k.plan; let n = 0; k.plan = await think(p, k, signal, (t) => { n++; lineOf(x.ul, t, true); if (x.live) j.said = `Thinking about what would have to happen there. ${n} so far`; }); x.ul.replaceChildren(); return k.plan; })().catch((err) => { x.planning = null; x.ul.replaceChildren(); throw err; });
   // Round one is what you'd see from the street. Round two is what people there say about the headache. Round three is both, at any company with that same work on somebody's desk.
@@ -733,8 +735,8 @@ const curtain = (e) => { const f = e.from || {}, q = f.said; if (!q?.quote || !q
       part("It says what's better, and stops", after.join(' '), ['Where it came from: ', `${who} said, ${quoted(q.quote)}`], w.after || "A customer's words, not yours. There's no number, so there's nothing to argue with."),
       part("It's easy to say no", ps.at(-1), "It asks if they're open to it. That's all. When it's fine to say no, people relax.")),
     h('p', { class: 'ui soft' }, `What's not in there: your company, your product, or any math.${f.result?.text ? ` The number's here for when they ask: ${f.result.text.replace(/[.\s]+$/, '')}.` : ''}`))]; };
-const done1 = () => { const e = list(me?.emails).at(-1); if (!e) { screen = 'start'; return start1(); } const body = `Hi ${e.name ? firstOf(e.name) : '[first name]'},\n\n${e.body}`, n = e.news, old = daysAgo(n.date) > 60;
-  const note = (t, ...x) => [h('dt', {}, t), h('dd', {}, ...x)], cap = (t) => t[0].toUpperCase() + t.slice(1), src = [' ', link(n.url, `${n.source}, ${nice(n.date)}`), old ? ". It's getting old, so write a new one." : n.role ? ". Check that it's still up before you send this." : '.'];
+const done1 = () => { const e = list(me?.emails).at(-1); if (!e) { screen = 'start'; return start1(); } const body = `Hi ${e.name ? firstOf(e.name) : '[first name]'},\n\n${e.body}`, n = e.news, old = daysAgo(n.date || String(e.at).slice(0, 10)) > (n.date ? 60 : 30);
+  const note = (t, ...x) => [h('dt', {}, t), h('dd', {}, ...x)], cap = (t) => t[0].toUpperCase() + t.slice(1), src = [' ', link(n.url, n.date ? `${n.source}, ${nice(n.date)}` : `${n.source}, open when I checked`), old ? ". It's getting old, so write a new one." : n.role ? ". Check that it's still up before you send this." : '.'];
   return [h('h1', {}, "Here's your email."), saidNow ? h('p', { class: 'say ui note', role: 'status' }, saidNow) : '',
     h('dl', { class: 'dots' }, h('dt', {}, 'Company'), h('dd', { class: 'big' }, e.company), e.does ? h('dd', {}, `${cap(e.does)}.`) : '',
       h('dt', {}, 'Person'), h('dd', { class: 'big' }, `${e.name ? `${e.name}, ` : ''}${cap(e.person)}`), h('dd', {}, [e.looksAfter, e.whyThem, e.guess ? 'They might call that job something else.' : ''].filter(Boolean).join(' ')),

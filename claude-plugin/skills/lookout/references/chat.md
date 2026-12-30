@@ -43,6 +43,8 @@ Who else looks like that customer, before they bought? Look for the same kind of
 - A number that multiplies this exact work, like "hiring 40 salespeople" or "opening 12 clinics."
 - A clock that's ticking on it, like a tool that's being shut down, a rule with a start date, or a busy season.
 
+For the job post one, search two or three words from the duties next to a job title, like "ramp time new hires" with "sales enablement." An open job with no date on the page still counts. Look for the date on another job board, and if you can't find it, say so. Never guess.
+
 The page has to touch the headache itself. "They bought a company" isn't enough. "They bought a company, and its salespeople are joining the team" is. Never do the same search twice and call it looking harder. Try another kind of page, then another kind of company with that same work on somebody's desk, then another case study. Only then say there's nobody.
 
 Skip a company that:
