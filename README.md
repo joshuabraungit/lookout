@@ -18,7 +18,7 @@ Go to [joshbraun.com/lookout](https://joshbraun.com/lookout/), type in your webs
 
 One case study on your website where a customer says two things in their own words: what was hard before, and what's better now. They have to sound like a person talking. "It's user-friendly" doesn't count. "Instead of pinging us for numbers" does.
 
-If it can't find both in the same story, it tells you it can't write the email, and which half is missing. It won't water it down or make anything up.
+If it can't find both in the same story, it tells you it can't write the email, and which half is missing. It won't water it down or make anything up. If it missed one, paste the case study right in.
 
 ## What it does
 
