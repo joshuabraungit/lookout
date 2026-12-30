@@ -6,15 +6,11 @@ Your website in. One cold email out. Lookout starts with one of your case studie
 
 It's free and open source, for good. No trial and no paid version. You run it in your own accounts, and there's no Lookout server in the middle. Made by [Josh Braun](https://joshbraun.com).
 
-## Get it (a few minutes)
+## Use it (one step)
 
-No keys, no hosting. It runs in your own Claude account.
+Go to [joshbraun.com/lookout](https://joshbraun.com/lookout/), type in your website and tap **Write my email**. Claude opens. Paste, hit send, and your email comes back in a few minutes.
 
-1. Go to [joshbraun.com/lookout](https://joshbraun.com/lookout/#add), type in your website and tap **Copy the instructions**.
-2. Paste them into [Claude](https://claude.ai/new) and hit send. Claude makes a private app in your own account.
-3. Open it and tap **Write my email**.
-
-**New to this?** The [step-by-step guide](https://joshbraun.com/lookout/start/) has a picture for every step.
+**Using it a lot?** You can [keep it as an app](https://joshbraun.com/lookout/start/) in your own Claude account.
 
 **Rather add it as a plugin?** Open [Plugins](https://claude.ai/plugins), click **Add**, then **Add marketplace**, and paste `joshuabraungit/lookout`. Then say, "Lookout, my website is yourcompany.com."
 
@@ -26,12 +22,12 @@ If it can't find both in the same story, it tells you it can't write the email, 
 
 ## What it does
 
-1. **Analyzes your case studies.** It picks one where a customer says what was hard and what's better now, then goes back to the page to check the words.
+1. **Analyzes your case studies.** It lists every customer story on your website and reads them. It picks one where a customer says what was hard and what's better now, then goes back to the page to check the words.
 2. **Finds similar companies.** The kind that look like that customer did before they bought.
 3. **Finds a why now.** Something that just happened there, with a dated link. They changed how they charge, dropped a vendor, bought a company, or posted a job. It skips companies that already use you, already have a tool like yours, or had layoffs.
 4. **Writes the email.** One company, one job title, one email, about 80 words.
 
-Above the email, you get notes just for you: why now, why it might be a problem, how it connects to what you sell, and what they might worry about. Tap the button again and it starts from your next case study.
+Above the email, you get notes just for you: why now, why it might be a problem, how it connects to what you sell, and what they might worry about. Under it, **Behind the curtain** goes line by line: where each one came from in the case study, and what it's there to do. Ask for another and it starts from your next case study.
 
 It never sends anything. It uses your own Claude plan. To get the newest version later, say, "Update my Lookout app."
 
