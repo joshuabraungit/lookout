@@ -29,7 +29,13 @@ You want both of these, about the same thing, in the same story:
 
 The customer's own words are best. The story's description counts, too, when it says what people did. The seller's marketing about itself doesn't.
 
-**As soon as you find a good one, stop looking.** You're writing one email. Check the words against the page, letter for letter, and go. Give it about a minute or two of reading. If you've only found a so-so one by then, use the best one you've got, as long as it really has both.
+**As soon as you find a good one, stop looking.** You're writing one email. Check the words against the page, letter for letter, and go. 
+
+**Then pull out the gold.** Before you write a word, copy down the five most specific things in the story, exactly the way the page says them. A day of the week. How many people. How many hours. The thing they were holding. A nickname somebody at the customer uses, or something they said that made you smile. "For four hours every Thursday, a team of twenty" is gold. "It took hours" isn't. Can't find three? It isn't crispy, so go on to the next story.
+
+**The after has to be about the very same thing.** If the before is about adding a coupon, the page has to say what adding a coupon is like now. If you'd have to figure it out from something else on the page, that isn't it.
+
+Give all of this about a minute or two. If you've only found a so-so one by then, use the best one you've got, as long as it really has both.
 
 No customer stories on their website, or nothing with both after you've read them? Stop, and say how many stories you read and which ones, then: "I can't write this email. I need one that says what it was like before, and what's different now. If I missed a good one, paste it in. If there isn't one, ask a customer you like two things: 'What was it like before?' and 'What don't you have to do anymore?'"
 
@@ -49,12 +55,16 @@ Then pick one worry somebody in that job might have about changing how they do i
 Each part goes on its own line:
 
 1. **"We've never met, so this is a guess."** Always this line. They're already thinking it.
-2. **The scene.** One small moment from this person's week, when this very thing shows up. Could a director film it? It has a day and a clock time, one small detail, and somebody talking, or a text, or a screen. Pick the hour this really happens in their day. "You" are in it. Very short sentences, 20 to 36 words. It happens because of the way the job gets done, never because somebody messed up. The other person in it is likable, and gets a role, like "a new hire" or "the auditor," never a made-up name. Think of five and throw out the first, since everybody thinks of that one.
+2. **The scene.** One small moment from this person's week, when this very thing shows up. Could a director film it? It has a day and a clock time, one small detail, and somebody talking, or a text, or a screen. If the story gives you a day or a time, use it. If it doesn't, think about when this job really gets done, and pick that. Never a time that ends in 40, since those are the ones you'd pick without thinking. It doesn't always have to be somebody stopping by with a question. It could be a voicemail, a subject line, a sign, or a line on a form. "You" are in it. Very short sentences, 20 to 36 words. What goes wrong in it is what the story says went wrong, never a new problem you came up with. It happens because of the way the job gets done, never because somebody messed up. The other person in it is likable, and gets a role, like "a new hire" or "the auditor," never a made-up name. Think of five and throw out the first, since everybody thinks of that one.
 
    **Where the small detail comes from.** Go back to the before in the story and list three real things in it: a tool, a file, a form, a place, a screen, a piece of equipment. Pick the one that belongs to this job and hardly any other. That's your detail. If the before has nothing you could point to, use something people with this job touch every day that somebody in another job wouldn't. No food, drinks, lunch, phones, laptops, coffee cups or sticky notes, unless that's what the story is about. Those fit everybody, so everybody would end up with the same email.
-3. **The smile.** One line, under 14 words, about the moment. Something everybody with this job knows is true and nobody says. Never about the reader, their team, or how they do things. A play on words isn't it. Don't start with "Nobody has ever" or say something "has never once" happened. That's the first joke everybody writes.
-4. **Somebody like them.** Two sentences, under 30 words. What it was like for the customer before, with the best detail from the story. Then "Now" and one thing that's different, the one that takes care of the scene. If you picked a worry, the first sentence takes care of it without ever bringing it up. Say it flat, like you're telling a friend. Don't say how they did it. That's the part they'll wonder about.
-5. **The detail, fixed.** The small detail from the scene comes back, and now it's fine. Under 9 words.
+3. **The smile.** One line, under 14 words, about the moment. It says the thing everybody with this job thinks and nobody says out loud. Write five, and make each one work a different way. Then read them out loud and keep the one you'd get the first time you heard it, about the thing they're looking at right there in the scene. Clear beats clever, every time. If somebody at the customer already said something funny, that beats anything you'd make up.
+
+   - **It needs a surprise, and the surprise goes last.** "You can't say 'mostly' about a contract" has one. "Payday is the one date everybody knows" is true, and nobody smiles. True isn't enough.
+   - It's never about the reader, their team, or how they do things. If you have to think about it, it isn't one yet.
+   - Skip the ones everybody writes: "Nobody has ever...," "...has never once...," "The smaller the X, the bigger the Y," and things that can think, like a binder that knows you're in a hurry.
+4. **Somebody like them.** Two sentences, under 30 words. What it was like for the customer before, with the crispiest thing on your list, as close to the page's own words as you can get it. Here's the test. Swap in some other company's name. If the sentence could still be true, it isn't crispy, so go back to your list. Then "Now" and one thing that's different, the one that takes care of the scene. If you picked a worry, the first sentence takes care of it without ever bringing it up. Say it flat, like you're telling a friend. Don't say how they did it. That's the part they'll wonder about.
+5. **The detail, fixed.** The small detail from the scene comes back, and now it's fine. Under 9 words. It has to be something that was in the scene. Try not to end on "stays," since that's how the example does it.
 6. **"Open to seeing how they're doing it?"** Always this line, and nothing after it. When the customer is one person working alone, it's "Open to seeing how {first name} does it?"
 
 And:
@@ -69,7 +79,7 @@ And:
 - One word they use at work is plenty, and only if it's on a page you read.
 - Never use: but, love, congrats, quietly, nudge, curious, random question, sounds like, honestly, closer, quick question, just checking in, hope you're well, magic wand, seamless, game changer. No dashes.
 
-Then read it once as that busy person, in line for coffee. Did you see it? Did you smile? Would anybody feel picked on? Fix anything that needs a second read.
+Then read it once as that busy person, in line for coffee. Did you see it? Did you smile, or only agree? Could it have come from any other case study? Would anybody feel picked on? Fix anything that needs a second read.
 
 ## 4. Show it like this
 
