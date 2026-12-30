@@ -11,6 +11,6 @@ test('timing words that go stale get sent back', () => {
   for (const s of ['saw the Berlin office open in December.', 'saw the Berlin office open.']) assert.equal(stale(s).length, 0);
 });
 
-test('every version has the rule', () => {
-  for (const f of ['claude-skill/lookout/SKILL.md', 'claude-plugin/skills/lookout/references/chat.md', 'rules/email-rules.md']) assert.match(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), /It has to be true on the day it goes out/);
+test('the team version has the rule', () => {
+  for (const f of ['rules/email-rules.md']) assert.match(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), /It has to be true on the day it goes out/);
 });

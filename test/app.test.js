@@ -25,16 +25,14 @@ test('the app reads the website the instructions save', () => {
   assert.match(paste, /Save this as `settings\/now`/);
   assert.match(app, /db\.doc\('settings\/now'\)\.get\(\)/);
 });
-test('every email needs what was hard and what is better now, in a customer\'s words, or it stops', () => {
-  assert.match(app, /I can't write this email/);
-  assert.match(app, /const whole = \(x\) => x\.pain && x\.bit/);
-  assert.match(app, /!woven\([^\n]*m\.said\.pain\)/);
-  assert.match(app, /!woven\([^\n]*m\.said\.quote\)/);
-  assert.match(app, /it has quotation marks/);
-  for (const s of [paste]) assert.match(s, /Never water it down/);
+test('no before and after, no email', () => {
+  assert.match(app, /I don't want to water it down/);
+  assert.match(app, /x\.chore && x\.choreWords && x\.after && x\.afterWords/);
+  assert.match(app, /isn't in the story/);
+  assert.match(paste, /Never water it down/);
 });
 test('the app and the chat go by the same example', () => {
-  for (const line of ["there's a comp plan called final_v6", "accelerator didn't kick in", 'instead of pinging them for numbers', 'Open to hearing how?']) for (const s of [app, paste]) assert.ok(s.includes(line), line);
+  for (const line of ['The laptop stays closed.', "There's never been a quick one.", 'the spreadsheet went out to column DZ', "Open to seeing how they're doing it?"]) for (const s of [app, paste]) assert.ok(s.includes(line), line);
 });
 test('both versions make the app first, and fall back to the chat', () => {
   for (const s of [paste, read('claude-plugin/skills/lookout/SKILL.md')]) {
@@ -42,8 +40,12 @@ test('both versions make the app first, and fall back to the chat', () => {
     assert.match(s, /If you can't make it, say so in one line, and go straight to the chat/);
   }
 });
-test('it never names a worry, keeps the mystery, sounds like an insider, and the news is a mix', () => {
-  assert.match(app, /it names the worry/);
-  assert.match(app, /Two of the five can be job posts, at the most/);
-  for (const s of [paste]) for (const x of ['**Leave the mystery alone.**', '**Sound like an insider.**', '**Keep it flat.**']) assert.ok(s.includes(x), x);
+test('it never brings up the worry or says how they did it, and nobody goes looking for news', () => {
+  assert.match(app, /without ever bringing it up/);
+  assert.match(paste, /without ever bringing it up/);
+  assert.match(paste, /Don't say how they did it/);
+  for (const s of [app, paste]) assert.doesNotMatch(s, /60 days|Finding a why now/);
+});
+test("what the app saves can be changed after it's read back", () => {
+  assert.equal((app.match(/me = d\.data\(\)/g) || []).length, 0);
 });

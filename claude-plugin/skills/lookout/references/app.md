@@ -1,6 +1,6 @@
 # Put it in an app
 
-The app takes one website and gives back one email. It reads the seller's case studies, finds a company in the same spot one of their customers was in, finds a why now, picks the job title to write to, and writes one short email in a customer's own words. It lives in their own Claude account. Only they can see it, nobody hosts anything, and it never sends anything.
+The app takes one website and gives back one email. It reads the seller's case studies, stops at the first good before and after, works out the job title to write to, and writes one short email for everybody with that job at companies like that customer's. It lives in their own Claude account. Only they can see it, nobody hosts anything, and it never sends anything.
 
 ### Make it
 
@@ -26,9 +26,10 @@ Never share it. Don't add companies or emails to it yourself.
 ### After that
 
 - **Stuck, lost, or asking how something works?** Answer in a line or two. If they want pictures, joshbraun.com/lookout/start has them, with a "Stuck?" section at the bottom. Never tell them to email Josh.
-- **"How does it work?"** Tell them in plain words. It reads their case studies and picks one where a customer says what was hard and what's better now. It finds a company that looks like that customer, where something just happened. It gives them the company, the job title, why now, why it might be a problem, how it connects to what they sell, what somebody might worry about, one email, and "Behind the curtain," which shows where each line came from and what it's there to do. It takes a few minutes. Tap the button again and it starts from the next case study.
-- **"It says it can't write my email."** It couldn't find a case study where a customer says what was hard and what's better now, in their own words. It won't water it down, so it stops, and says which stories it read and which half is missing. If it missed one, they can paste the whole case study right into the app, in the box under the button. To fix it, they can ask a customer, "What was it like before?" and "What don't you have to do anymore?" and add the answers.
-- **"Update my Lookout app."** Get the file again and save it as a new version of the same artifact, with the same declaration. Don't touch what's saved in it. If theirs is an older one with a list of companies, signals or accounts, tell them in one line that the new one is simpler, one website in and one email out, and wait for a yes before you change it.
+- **"How does it work?"** Tell them in plain words. It reads their case studies until it finds one with a before and an after you can picture. It works out whose job that was, and what kind of company to look for. It writes one email, with a little scene from that person's week and what it was like for the customer. It shows the case study, the email, a reply for when somebody says yes, and "Behind the curtain," which shows where each line came from and what it does. It usually takes a couple of minutes. "Write another one" goes to the next case study.
+- **"Can I send it to more than one person?"** Yes. It's personal, not personalized. It's for everybody with that job at companies like the one in the story.
+- **"It says it can't write my email."** It couldn't find a story that says what it was like before and what's different now. It won't water it down, so it stops. If it missed one, they can tap "Paste in a case study instead." To fix it, they can ask a customer, "What was it like before?" and "What don't you have to do anymore?" and add the answers.
+- **"Update my Lookout app."** Get the file again and save it as a new version of the same artifact, with the same declaration. Don't touch what's saved in it. If theirs is an older one that looks for companies, signals or a why now, tell them in one line that the new one doesn't do that anymore, it writes one email from a case study for everybody with the same job, and wait for a yes before you change it.
 - **Something in the app looks wrong?** Read what's saved in it first. Fix only what they asked about.
 
 The email is ready to paste into Gmail, Outlook or anything else.

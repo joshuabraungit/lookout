@@ -31,13 +31,19 @@ test('every version has the same rules', () => {
 });
 
 test('the example email follows its own rules', () => {
-  const body = chat.split('## An example')[1].split("Don't reuse")[0].split('\n').filter((l) => /^> \w/.test(l)).map((l) => l.slice(2)).filter((l) => !/^Hi /.test(l)).join(' ');
+  const lines = chat.split('## An example')[1].split("Don't reuse")[0].split('\n').filter((l) => /^> \w/.test(l)).map((l) => l.slice(2)).filter((l) => !/^Hi /.test(l)), body = lines.join(' ');
+  assert.equal(lines.length, 6);
   assert.ok(body.split(/\s+/).length <= 85, body);
-  assert.match(body, /instead of pinging them for numbers\./);
-  assert.doesNotMatch(body, /["\u201c]/);
-  assert.match(body, /Open to hearing how\?$/);
-  assert.match(body, /no matter how often the plans change/);
-  assert.doesNotMatch(body, /(?<!_v)\d|%|if you're thinking|\u2014/);
+  assert.equal(lines[0], "We've never met, so this is a guess.");
+  assert.match(lines[1], /^\w+day, \d{1,2}:\d\d [ap]\.m\. .*".+"$/);
+  assert.match(lines[3], /\. Now /);
+  assert.equal(lines[5], "Open to seeing how they're doing it?");
+  assert.doesNotMatch(body, /%|\u2014|CaptivateIQ/);
+});
+
+test('the app and the chat open and close an email the same way', () => {
+  const app = read('claude-plugin/skills/lookout/app/index.html');
+  for (const line of ["We've never met, so this is a guess.", "Open to seeing how they're doing it?"]) { assert.ok(app.includes(line)); assert.ok(chat.includes(line)); }
 });
 
 test('it blames the change and never a person', () => {

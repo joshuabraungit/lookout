@@ -1,7 +1,7 @@
 {
   "name": "lookout",
-  "version": "3.1.0",
-  "description": "Turn your website into one cold email. It starts from one of your case studies, finds a company in the same spot, and writes a short email in that customer's own words.",
+  "version": "4.0.0",
+  "description": "Turn your case studies into one cold email. It finds a good before and after on your website, and writes one short email you can send to everybody with the same job.",
   "author": {
     "name": "Josh Braun",
     "url": "https://joshbraun.com"
@@ -12,7 +12,7 @@
   "keywords": [
     "sales",
     "prospecting",
-    "signals",
+    "case studies",
     "cold email"
   ]
 }

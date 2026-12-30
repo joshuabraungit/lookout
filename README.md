@@ -1,71 +1,76 @@
 # Lookout
 
-**Know who to email this week, and what to say.**
+**Your customers already wrote your cold email.**
 
-Your website in. One cold email out. Lookout starts with one of your case studies, finds a company in the same spot that customer was in, and writes one short email in that customer's own words. You copy it and send it.
+It's in your case studies. Lookout finds a good before and after on your website, and turns it into one short email you can send to everybody with the same job. You copy it and send it.
 
 It's free and open source, for good. No trial and no paid version. You run it in your own accounts, and there's no Lookout server in the middle. Made by [Josh Braun](https://joshbraun.com).
 
 ## Use it (type, paste, send)
 
-Go to [joshbraun.com/lookout](https://joshbraun.com/lookout/), type in your website and tap **Write my email**. Claude opens. Paste, hit send, and go get a coffee. It can take five minutes or more.
+Go to [joshbraun.com/lookout](https://joshbraun.com/lookout/), type in your website and tap **Write my email**. Claude opens. Paste, hit send, and give it a couple of minutes.
 
 **Using it a lot?** You can [keep it as an app](https://joshbraun.com/lookout/start/) in your own Claude account.
 
 **Rather add it as a plugin?** Open [Plugins](https://claude.ai/plugins), click **Add**, then **Add marketplace**, and paste `joshuabraungit/lookout`. Then say, "Lookout, my website is yourcompany.com."
 
+## Personal, not personalized
+
+Personalized is about one person. Where they went to school. You have to look it up, and you need a new email for everybody.
+
+Personal is about a problem a lot of people share. You don't have to look that up. A customer with the same job already told you. So you write one email, and send it to everybody with that job at companies like that one. Some of them won't have the problem. That's okay. The email says it's a guess.
+
 ## What you need
 
-One case study on your website where a customer says two things in their own words: what was hard before, and what's better now. They have to sound like a person talking. "It's user-friendly" doesn't count. "Instead of pinging us for numbers" does.
+One case study on your website with a before and an after you can picture. "Improved efficiency" is hard to picture. "The spreadsheet went out to column DZ" isn't.
 
-If it can't find both in the same story, it tells you it can't write the email, and which half is missing. It won't water it down or make anything up. If it missed one, paste the case study right in.
+If it can't find one, it tells you and stops. It won't water it down or make anything up. If it missed one, paste the case study right in.
 
 ## What it does
 
-1. **Analyzes your case studies.** It lists every customer story on your website and reads them. It picks one where a customer says what was hard and what's better now, then goes back to the page to check the words.
-2. **Finds similar companies.** The kind that look like that customer did before they bought.
-3. **Finds a why now.** Something that just happened there, with a dated link. They changed how they charge, dropped a vendor, bought a company, or posted a job. If that comes up short, it goes past the headlines: the duties in a job post, a leader on a podcast, what people say in reviews. It skips companies that already use you, already have a tool like yours, or had layoffs.
-4. **Writes the email.** One company, one job title, one email, about 80 words.
+1. **Reads your case studies.** As soon as it finds a good one, it stops looking.
+2. **Works out who it's for.** The job title, what else it might be called, and what kind of company to look for.
+3. **Writes one email.** Only the little scene and the joke are made up. Everything about the customer comes from the case study.
+4. **Shows its work.** You see the case study, the before, the now, and **Behind the curtain**, which goes line by line: where each one came from, and what it does.
 
-Above the email, you get notes just for you: why now, why it might be a problem, how it connects to what you sell, and what they might worry about. Under it, **Behind the curtain** goes line by line: where each one came from in the case study, and what it's there to do. Ask for another and it starts from your next case study.
+You get a reply for when somebody says yes, too, with the case study in it. The link isn't in the first email on purpose. If they can already see how, there's nothing to write back about.
 
 It never sends anything. It uses your own Claude plan. To get the newest version later, say, "Update my Lookout app."
 
 ## What the email looks like
 
-> **commission questions**
+> **october commissions**
 >
 > Hi [first name],
 >
-> Saw you started charging by usage this month. Somewhere, there's a comp plan called final_v6.
+> We've never met, so this is a guess.
 >
-> When a rep swears their accelerator didn't kick in, how often is the answer spread all over Google, Slack and Salesforce?
+> Thursday, 4:52 p.m. Your laptop's halfway closed. A rep leans in the door. "Quick one. What'd I make in October?"
 >
-> Skyler's in sales ops at Ramp. They found a way for the math to show up before the question, no matter how often the plans change. Now people look it up instead of pinging them for numbers.
+> There's never been a quick one. You open it back up.
 >
-> Open to hearing how?
+> Tipalti's comp plans were so complicated, the spreadsheet went out to column DZ. Now each rep has one page, and October's a click away.
+>
+> The laptop stays closed.
+>
+> Open to seeing how they're doing it?
 
-It's an example, if you sold for CaptivateIQ. Skyler and the words are real. They're from [their case study](https://www.captivateiq.com/customers/ramp).
+It's an example, if you sold for CaptivateIQ. The scene is made up. Tipalti is real, from [their case study](https://www.captivateiq.com/customers/tipalti).
 
-- **A joke you can't miss,** right in the first line.
-- **Credit for how they do it today,** when there's room, so they don't have to say, "We already have something."
-- **One question** they can answer from the gut.
-- **The problem in a customer's words.** "It was all over Google, Slack, Salesforce."
-- **What's better now, in a customer's words, too.** "Instead of pinging us for numbers." Worked right in, with no quotation marks. The full quotes are in your notes.
-- **One insider word.** "Accelerator" sounds like you've been in the room. It comes from a page Lookout read, and your notes say what it means.
-- **A mystery.** It never says how they did it. That's why people write back.
-- **No cheering.** It says what happened, and that's it.
-- **No math.** Facts don't convince people. If there's a number in the case study, it's in your notes.
+- **It says what they're thinking.** "Who is this?"
+- **It puts them in the room.** Nobody tells them they have a problem. They get to decide.
+- **It gets a smile.** About the moment, never about them.
+- **Somebody like them has been there.** Column DZ takes care of "our plans are too weird," and nobody has to bring it up.
+- **It fixes the little thing.** The laptop.
+- **It's easy to say no.** When it's fine to say no, people relax.
 
-## Already know who you want to write to?
+## Rather do it in a chat?
 
-Do it right in the chat. Say, "Lookout, I sell for yourcompany.com. Write to Harborline." If nothing's going on there, it says so.
-
-No plugin? Copy [this file](claude-skill/lookout-chat/SKILL.md) into a Claude chat with web search on.
+Copy [this file](claude-skill/lookout-chat/SKILL.md) into a Claude chat with web search on, and tell it your website.
 
 ## Run it for a team (about an hour)
 
-This is a separate, bigger one. It checks every day, writes a few emails for each account in its own style, sends same-day alerts, works for several reps, and posts to Slack, HubSpot or Salesforce. It helps to have someone technical around.
+This is a separate, bigger one, and it works differently. It looks for news. It checks every day, writes a few emails for each account in its own style, sends same-day alerts, works for several reps, and posts to Slack, HubSpot or Salesforce. It helps to have someone technical around.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fjoshuabraungit%2Flookout&project-name=lookout&repository-name=lookout&env=ANTHROPIC_API_KEY,RESEND_API_KEY,FROM_EMAIL,SETUP_PASSWORD,CRON_SECRET&envDescription=Steps%201%20to%203%20of%20the%20setup%20guide%20show%20where%20each%20one%20comes%20from&envLink=https%3A%2F%2Fgithub.com%2Fjoshuabraungit%2Flookout%2Fblob%2Fmain%2Fdocs%2FSETUP.md&stores=%5B%7B%22type%22%3A%22integration%22,%22integrationSlug%22%3A%22supabase%22,%22productSlug%22%3A%22supabase%22,%22protocol%22%3A%22storage%22%7D%5D)
 

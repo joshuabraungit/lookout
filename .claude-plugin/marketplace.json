@@ -1,6 +1,6 @@
 {
   "name": "joshbraun-lookout",
-  "description": "Lookout for Claude, by Josh Braun. Your website in, one cold email out.",
+  "description": "Lookout for Claude, by Josh Braun. Your case studies in, one cold email out.",
   "owner": {
     "name": "Josh Braun"
   },
@@ -8,7 +8,7 @@
     {
       "name": "lookout",
       "source": "./claude-plugin",
-      "description": "Turn your website into one cold email. It starts from one of your case studies, finds a company in the same spot, and writes a short email in that customer's own words."
+      "description": "Turn your case studies into one cold email. It finds a good before and after on your website, and writes one short email you can send to everybody with the same job."
     }
   ]
 }
