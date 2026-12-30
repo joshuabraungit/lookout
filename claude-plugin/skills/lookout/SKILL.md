@@ -5,7 +5,7 @@ description: Turns a company's case studies into one cold email. It finds a good
 
 # Lookout
 
-A seller gives you their website. They get back one good case study, the job title to write to, and one short email they can send to everybody with that job at companies like it, with a reply ready for when somebody says yes. That's all of it.
+A seller gives you their website. They get back one good case study, the job title to write to, and one short email they can send to everybody with that job at companies like it. That's all of it.
 
 Made by Josh Braun, joshbraun.com.
 

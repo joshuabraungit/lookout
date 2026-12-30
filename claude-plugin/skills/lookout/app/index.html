@@ -46,6 +46,11 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:8px}.help{di
 .study{margin-top:18px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px 18px}.study h3,.reply h3{margin:0;font-size:22px;font-weight:500;line-height:1.25}.study dl{margin:14px 0 16px}.study dt{font:600 14px/1.4 Inter,sans-serif}.study dd{margin:2px 0 12px}.study dd p{font-size:18px;line-height:1.4}.study small{font:400 14px/1.4 Inter,sans-serif;color:var(--soft)}.reply{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.reply h3+p{margin-top:4px}.reply .body{font-size:18px}
 .letter .curtain{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}.letter .curtain summary{font:500 22px/1.2 Newsreader,Georgia,serif;color:var(--ink);text-decoration:none;min-height:52px;margin:0;justify-content:space-between}.letter .curtain summary::after{content:"Show";font:500 14.5px Inter,sans-serif;color:var(--soft);text-decoration:underline;text-underline-offset:3px}.letter .curtain[open] summary::after{content:"Hide"}
 .letter .curtain ol{margin:14px 0 6px}.letter .curtain li{padding:18px 0}.letter .curtain li p.ln{color:#2D2C2B;font-size:18px}.letter .curtain strong{font-weight:600;color:var(--ink)}.letter .curtain>p+p,.letter .curtain ol+p{margin-top:12px}
+mark{background:#F6D9A6;color:#2D2C2B;border-radius:3px;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mailer{margin-top:10px}.mailer h3{margin:4px 0 0;font-size:24px;font-weight:500;line-height:1.2}.mailer>.ui{margin-top:6px}.mailer .for{margin:14px 0 0;padding:0;border:0}.dn{font:400 34px/1 Inter,sans-serif;color:#D98A1F;margin-left:26px}.mailer>.row{margin:18px 0 14px}
+.pt{position:relative;margin-top:16px}.em2{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 20px;font-size:19px;line-height:1.48;overflow-wrap:anywhere}.em2 p+p{margin-top:15px}.em2 .sj{font:600 16px/1.4 Inter,sans-serif;border-bottom:1px solid var(--line);padding-bottom:12px}
+.nb{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#2D2C2B;font:600 12.5px/22px Inter,sans-serif;text-align:center;vertical-align:2px}.nts{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:n}.nts li{counter-increment:n;position:relative;padding-left:38px}.nts li::before{content:counter(n);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;background:var(--gold);color:#2D2C2B;font:600 13.5px/25px Inter,sans-serif;text-align:center}.nts b{display:block;font-weight:500;font-size:19px;line-height:1.25}.nts span{display:block;font-size:17px;line-height:1.4;color:var(--soft);margin-top:2px}.pt>svg{display:none}
+@media(min-width:1160px){.pt{display:grid;grid-template-columns:480px 340px;gap:0 90px;width:910px}.nb,.nts li::before{display:none}.nts{margin:0;padding:58px 0 0;justify-content:space-between}.nts li{padding:0}.pt>svg{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#D98A1F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
 </style></head><body>
 <header><p class="logo">Lookout</p><button id="install" hidden>Install as app</button></header>
 <main id="view"><p class="soft">Getting ready.</p></main>
@@ -279,6 +284,8 @@ Never name this: ${x.product}`;
 const tidy = (d) => ({ subject: str(d.subject, 80).replace(/[.!?]+$/, '').toLowerCase(), lines: [d.scene, d.smile, d.customer, d.fixed].map((y) => flat(y, 320).replace(/^\d\.\s*/, '')) });
 const WSHAPE = '{"none":"","subject":"","scene":"","smile":"","customer":"","fixed":""}';
 async function write(x, seller, scenes, signal) {
+  // Left alone, it picks the same few times over and over.
+  const MIN = String(1 + Math.floor(Math.random() * 58)).padStart(2, '0');
   const avoid = () => (scenes.length ? `\nThese scenes are taken, so use a different place, time, detail and joke:\n${scenes.map((y) => `- ${y}`).join('\n')}\n` : '');
   const { data: d } = await ask(`Write one short cold email. It's personal, not personalized: it's for anybody with this job at a company like this one, since they're probably doing it the same way.
 
@@ -288,6 +295,7 @@ ${RULES}
 
 ${SHOWS}
 ${avoid()}
+For the clock time, any hour that fits, and make the minutes :${MIN}.
 Come up with five scenes before you pick one. Throw out the first, since everybody thinks of that one.
 If you'd have to make something up about the customer to get there, say why in "none," in one plain sentence, and leave the rest empty. That's a good answer.
 "scene" is part 1, "smile" is part 2, "customer" is part 3, "fixed" is part 4.
@@ -335,7 +343,7 @@ async function explain(e, mine) {
 3. ${e.lines[2]}
 4. ${e.lines[3]}
 ${e.worry ? `The worry part 3 takes care of: "${e.worry}"\n` : ''}
-For each one, one or two short sentences, under 30 words. Call the reader "they." Be specific to this line and this job, not cold emails in general. Name the actual detail that does the work. Plain words, like you're explaining it to a friend over coffee. It's about letting them decide for themselves, never about tricking or pushing anybody. No jargon, no dashes, no praise for the email.
+For each one, one short sentence, under 16 words. It goes in the margin next to the line, so every word counts. Call the reader "they." Be specific to this line and this job, not cold emails in general. Name the actual detail that does the work. Plain words, like you're explaining it to a friend over coffee. It's about letting them decide for themselves, never about tricking or pushing anybody. No jargon, no dashes, no praise for the email.
 
 {"scene":"","smile":"","customer":"","fixed":""}`, { rank: 2 });
     const why = {}; for (const k of ['scene', 'smile', 'customer', 'fixed']) why[k] = flat(d[k], 260); e.why = why;
@@ -471,39 +479,33 @@ const start1 = () => [h('h1', {}, 'Turn a case study into a cold email.'), h('p'
   h('form', { noValidate: true, onsubmit: (ev) => { ev.preventDefault(); go('new'); } }, h('label', { htmlFor: 'site' }, "What's your company's website?"), h('input', { id: 'site', placeholder: 'yourcompany.com', inputMode: 'url', autocapitalize: 'none', autocomplete: 'url', value: typed, oninput: (ev) => { typed = ev.target.value; } }), h('p', { class: 'ui soft', style: 'margin-top:8px' }, "You'll need case studies on it that say what people did before, and what's different now. If I can't find that, I'll tell you."), h('div', { class: 'row' }, h('button', { class: 'go', type: 'submit' }, 'Write my email'))), pasteBox(),
   page()?.emails?.length ? h('p', { class: 'ui' }, plain(`See what I wrote for ${me.site}`, () => { screen = 'page'; saidNow = ''; redraw(); scrollTo(0, 0); })) : ''];
 const cap = (t) => t[0].toUpperCase() + t.slice(1), end = (t) => t.replace(/[.\s]+$/, '');
-const card = (e) => { const body = bodyOf(e), first = page()?.emails.at(-1) === e; return h('article', { class: 'letter pop' },
-  h('p', { class: 'for' }, h('b', {}, 'Send it to: '), e.kind ? `${cap(e.kind)}.` : `Companies like ${e.customer}.`, e.boss && !same2(e.boss, e.title) ? ` The email's about the ${e.title}'s day. If somebody else has to say yes, it might be the ${e.boss}.` : ''),
-  h('p', { class: 'lt' }, h('span', {}, 'Subject'), copier('Copy subject', e.subject)), h('p', { class: 'subj' }, e.subject), h('p', { class: 'body' }, body), h('div', { class: 'row' }, copier('Copy email', body, 'go')),
-  reply(e), curtain(e, first)); };
+// Gold shows what came straight from the case study, in the story and in the email.
+const rootOf = (w) => w.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/(ing|ed|es|s)$/, '');
+const goldIn = (t, other) => { const have = new Set(other.split(/\s+/).map(rootOf).filter(Boolean)), bits = t.split(/(\s+)/), hit = bits.map((w) => { const k = rootOf(w); return !!k && !TINY.has(w.toLowerCase().replace(/[^a-z']/g, '')) && !/^(she|he|him|his|hers|now|would|could|did|does|do|i|we|us|our|my|me)$/.test(k) && (k.length > 2 || /\d/.test(k) || /^[^a-z]*[A-Z]{2}/.test(w)) && have.has(k); }), out = [];
+  for (let n = 0; n < bits.length;) { if (!hit[n]) { out.push(bits[n++]); continue; } let to = n; for (let m = n + 2; m < bits.length && m - to <= 4; m += 2) if (hit[m]) to = m; const run = bits.slice(n, to + 1).join(''), end2 = /[.,;:!?"\u201d]+$/.exec(run)?.[0] || ''; out.push(h('mark', {}, end2 ? run.slice(0, -end2.length) : run), end2); n = to + 1; }
+  return out.filter((x) => x !== ''); };
+const fromPage = (e) => `${e.choreWords} ${e.afterWords} ${list(e.gold).join(' ')}`;
+const poss = (n) => (/s$/i.test(n) ? `${n}'` : `${n}'s`);
+const arrows = (pt) => { const svg = pt.querySelector('svg'); if (!pt.isConnected) return; const o = pt.getBoundingClientRect(); svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`); svg.replaceChildren(); if (getComputedStyle(svg).display === 'none') return;
+  for (const n of pt.querySelectorAll('[data-n]')) { const line = pt.querySelector(`[data-l="${n.dataset.n}"]`), g = document.createRange(); g.selectNodeContents(line); const edge = Math.max(...[...g.getClientRects()].map((x) => x.right)) - o.left + 10, b = line.getBoundingClientRect(), y2 = (b.top + b.bottom) / 2 - o.top, q = n.getBoundingClientRect(), x1 = q.left - o.left - 12, y1 = q.top - o.top + 13, m = (x1 + edge) / 2, p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${edge} ${y2}M${edge + 8} ${y2 - 5}L${edge} ${y2}L${edge + 8} ${y2 + 5}`); svg.append(p); } };
+addEventListener('resize', () => document.querySelectorAll('.pt').forEach(arrows));
+// The whole email in one piece, with a note pointing at each line.
+const card = (e) => { const body = bodyOf(e), w = e.why || {}, all = [OPEN, ...e.lines, closeOf(e)], word = e.insider && e.insiderMeans && inRow(e.insider, e.lines.join(' '));
+  const notes = [["It says what they're thinking.", '"Who is this?" You said it first.'], ['It puts them in the room.', w.scene || 'Nobody told them they have a problem. They get to decide.'], ['It gets a smile.', w.smile || "It's about the moment, never about them."], ['Somebody like them has been there.', `${w.customer || "It says what's different and leaves out how. That's the part they'll wonder about."}${e.worry ? ` It takes care of "${end(e.worry).toLowerCase().replace(/^i\b/, 'I')}," and you never bring it up.` : ''}`], ['It fixes the little thing.', w.fixed || 'They feel the difference. Nobody made a claim.'], ["It's easy to say no.", "When it's fine to say no, people relax."]];
+  const num = (n) => h('i', { class: 'nb', 'aria-hidden': 'true' }, String(n)), pt = h('div', { class: 'pt' }, h('div', { class: 'em2' }, h('p', { class: 'sj' }, e.subject), h('p', {}, 'Hi [first name],'), ...all.map((l, n) => h('p', { 'data-l': String(n + 1) }, ...(n === 3 ? goldIn(l, fromPage(e)) : [l]), '\u00a0', num(n + 1)))), h('ol', { class: 'nts' }, ...notes.map(([a, b], n) => h('li', { 'data-n': String(n + 1) }, h('b', {}, a), h('span', {}, b)))));
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('aria-hidden', 'true'); pt.append(svg); setTimeout(() => arrows(pt), 60); document.fonts?.ready.then(() => arrows(pt));
+  return h('article', { class: 'mailer pop', 'data-id': e.id }, h('div', { class: 'dn', 'aria-hidden': 'true' }, '\u2193'), h('h3', {}, 'The email I wrote from it'), h('p', { class: 'ui soft' }, 'Anything in ', h('mark', {}, 'gold'), ` came from ${poss(e.customer)} case study.`),
+    h('p', { class: 'for' }, h('b', {}, 'Send it to: '), e.kind ? `${cap(e.kind)}.` : `Companies like ${e.customer}.`, e.boss && !same2(e.boss, e.title) ? ` The email's about the ${e.title}'s day. If somebody else has to say yes, it might be the ${e.boss}.` : ''),
+    pt, h('div', { class: 'row' }, copier('Copy email', body, 'go'), copier('Copy subject', e.subject)),
+    h('p', { class: 'ui soft' }, `I made up the little scene and the joke. Everything about ${e.customer} is from their case study.${word ? ` ${quoted(cap(e.insider))} is a word they use at work. It means ${end(e.insiderMeans.replace(/^(means|it means) /i, '')).replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())}.` : ''}${e.titleSeen ? '' : " The story doesn't give the job title, so that's my best guess."}`),
+    e.how ? h('p', { class: 'ui soft' }, h('strong', {}, 'If they ask how: '), e.how) : ''); };
 const same2 = (a, b) => same(a) === same(b);
-const shut = new Set();
-// Every line, where it came from, and what it's there to do.
-const curtain = (e, first) => { const w = e.why || {}, named = (by) => (/^the (story|page|writer|article)/i.test(by) || !by ? 'the story says' : `${end(by.split(',')[0])} said`), q = (t) => quoted(/[.!?]["\u201d]?$/.test(t) ? t : /["\u201d]$/.test(t) ? t.replace(/(["\u201d])$/, '.$1') : `${t}.`), word = e.insider && e.insiderMeans && inRow(e.insider, e.lines.join(' '));
-  const part = (t, line, from, why, ...more) => h('li', {}, h('b', {}, t), h('p', { class: 'ln' }, line), h('p', {}, h('strong', {}, 'Where it came from: '), from), h('p', {}, h('strong', {}, "What it does: "), why), ...more.filter(Boolean).map((x) => h('p', {}, x)));
-  const d = h('details', { class: 'curtain', 'data-id': e.id }, h('summary', {}, 'Behind the curtain'), h('p', { class: 'ui soft' }, `How the ${e.customer} story turned into this email, line by line.`),
-    h('ol', {},
-      part('It says what they\'re thinking', OPEN, 'Nowhere fancy. It\'s just true.', "They're already wondering, \"Who is this?\" You said it first. And a guess can be wrong, so there's nothing to push back on."),
-      part('It puts them in the room', e.lines[0], `About how it used to be, ${named(e.choreBy)}, ${q(e.choreWords)} I made up the moment around that.`, w.scene || "They see themselves in it. Nobody told them they have a problem. They get to decide."),
-      part('It gets a smile', e.lines[1], 'I made it up. It\'s about the moment, never about them.', w.smile || "They've been there, and you get it. It's hard to have your guard up while you're smiling."),
-      part('Somebody like them has been there', e.lines[2], `About how it is now, ${named(e.afterBy)}, ${q(e.afterWords)}`, w.customer || "Somebody with their job had this, too. It says what's different and leaves out how. That's the part they'll wonder about.", e.worry ? `They might be thinking, ${q(e.worry)} You never bring it up. The story takes care of it: ${q(e.worryWords)}` : '', word ? `${quoted(cap(e.insider))} is a word they use at work. It means ${end(e.insiderMeans.replace(/^(means|it means) /i, '')).replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())}.` : ''),
-      part('It fixes the little thing', e.lines[3], 'The scene, up top.', w.fixed || "They feel the difference instead of reading a claim about it."),
-      part("It's easy to say no", closeOf(e), `${e.customer}. You're offering a look at what ${e.solo ? `${e.customer.split(' ')[0]} did` : 'they did'}.`, "It isn't asking for their time, and it isn't about you. When it's fine to say no, people relax.")),
-    h('p', { class: 'ui soft' }, h('strong', {}, "What's not in there: "), 'your company, your product, or a percent. If they want to know, they\'ll ask.'),
-    e.how ? h('p', { class: 'ui soft' }, h('strong', {}, 'When they ask, "How?" '), e.how) : '', e.titleSeen ? '' : h('p', { class: 'ui soft' }, h('strong', {}, 'The job title: '), "the story doesn't say, so that's my best guess."));
-  d.open = first && !shut.has(e.id); d.addEventListener('toggle', () => { if (d.isConnected) d.open ? shut.delete(e.id) : shut.add(e.id); }); return d; };
 const clip = (t, n = 30) => { const w = t.trim().split(/\s+/); return w.length <= n ? t.trim() : `${w.slice(0, n).join(' ').replace(/[,;:(\u2013-]+$/, '')}...`; };
 const by = (t) => (/^the (story|page|writer|article)/i.test(t) || !t ? 'How the story tells it' : end(t));
 // The story comes first, so you can see what the email grew out of.
-const study = (e) => { const old = e.year && new Date().getFullYear() - Number(e.year) > 3; return h('article', { class: 'study' }, h('p', { class: 'ui soft' }, 'The case study'), h('h3', {}, e.customer), e.who ? h('p', { class: 'ui soft' }, `${e.who}${e.titleSeen ? `, ${e.title}` : ''}`) : '',
-  h('dl', {}, h('dt', {}, 'Before'), h('dd', {}, h('p', {}, quoted(clip(e.choreWords))), h('small', {}, by(e.choreBy))), h('dt', {}, 'Now'), h('dd', {}, h('p', {}, quoted(clip(e.afterWords))), h('small', {}, by(e.afterBy)))),
-  h('a', { class: 'in', href: e.url, target: '_blank', rel: 'noopener' }, 'Read the whole story'), old ? h('p', { class: 'ui soft', style: 'margin-top:10px' }, `It's from ${e.year}, so make sure it's still true.`) : ''); };
-// For when they say yes. The link goes here, never in the first email.
-const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const RE1 = 'Here you go. ', RE2 = "If it's not your world, no worries at all.", reLink = (e) => `This is how ${e.customer} did it.`;
-// Copies it with the link behind the words. Where that's not possible, the address goes on its own line.
-const copyLinked = (e) => h('button', { type: 'button', onclick: async (ev) => { const b = ev.currentTarget, text = `${RE1}${reLink(e)}\n${e.url}\n\n${RE2}`, html = `<p>${RE1}<a href="${esc(e.url)}">${esc(reLink(e))}</a></p><p>${RE2}</p>`;
-  try { try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]); } catch { await navigator.clipboard.writeText(text); } b.textContent = 'Copied'; } catch { b.textContent = 'Press and hold to copy it'; } setTimeout(() => { b.textContent = 'Copy reply'; }, 2000); } }, 'Copy reply');
-const reply = (e) => h('div', { class: 'reply' }, h('h3', {}, 'When they say yes'), h('p', { class: 'ui soft' }, "The link isn't in the first email on purpose. If they can already see how, there's nothing to write back about. Send it when they ask."), h('p', { class: 'body' }, RE1, link(e.url, reLink(e)), `\n\n${RE2}`), h('div', { class: 'row' }, copyLinked(e)));
+const study = (e) => { const old = e.year && new Date().getFullYear() - Number(e.year) > 3; return h('article', { class: 'study' }, h('p', { class: 'ui soft' }, `The case study on ${me?.site || 'your website'}`), h('h3', {}, e.customer), e.who ? h('p', { class: 'ui soft' }, `${e.who}${e.titleSeen ? `, ${e.title}` : ''}`) : '',
+  h('dl', {}, h('dt', {}, 'Before'), h('dd', {}, h('p', {}, '\u201c', ...goldIn(clip(e.choreWords), e.lines[2]), '\u201d'), h('small', {}, by(e.choreBy))), h('dt', {}, 'Now'), h('dd', {}, h('p', {}, '\u201c', ...goldIn(clip(e.afterWords), e.lines[2]), '\u201d'), h('small', {}, by(e.afterBy)))),
+  h('a', { class: 'in', href: e.url, target: '_blank', rel: 'noopener' }, `Read ${poss(e.customer)} case study`), old ? h('p', { class: 'ui soft', style: 'margin-top:10px' }, `It's from ${e.year}, so make sure it's still true.`) : ''); };
 const groups = () => { const out = []; for (const e of [...list(page()?.emails)].reverse()) { const g = out.find((x) => same(x.title) === same(e.title)); if (g) { g.emails.push(e); for (const t of e.also) if (g.also.length < 3 && !g.also.some((y) => same(y) === same(t))) g.also.push(t); } else out.push({ title: e.title, also: [...e.also], emails: [e] }); } return out; };
 const page1 = () => { const p = page(), on = job?.on, gs = groups(), n = list(p?.emails).length, left = list(p?.left).filter((x, i, a) => a.findIndex((y) => same(y.customer) === same(x.customer)) === i && !p.emails.some((y) => same(y.customer) === same(x.customer)));
   return [h('h1', {}, on ? (n ? 'Working on another one.' : 'Finding a good story.') : n === 1 ? "Here's your email." : `Here are your ${n} emails.`),
@@ -520,7 +522,8 @@ const foot = () => h('footer', { class: 'soft ui' }, h('div', { class: 'help' },
 let ready = false; const shown = new Set();
 // New emails land below the ones that are there, and anything that's open stays open.
 function redraw() { if (!ready) return; const v = $('view'), open2 = new Set([...v.querySelectorAll('details[open]')].map((x) => x.dataset.id)), y = scrollY; v.replaceChildren(...(screen === 'page' && (page() || job?.on) ? page1() : start1()).filter((x) => x !== ''), foot());
-  for (const d of v.querySelectorAll('details')) { if (open2.has(d.dataset.id)) d.open = true; const c = d.closest('.letter'); if (c) { if (shown.has(d.dataset.id)) c.classList.remove('pop'); shown.add(d.dataset.id); } } if (Math.abs(scrollY - y) > 1) scrollTo(0, y); }
+  for (const c of v.querySelectorAll('.mailer')) { if (shown.has(c.dataset.id)) c.classList.remove('pop'); shown.add(c.dataset.id); }
+  for (const d of v.querySelectorAll('details')) { if (open2.has(d.dataset.id)) d.open = true;  } if (Math.abs(scrollY - y) > 1) scrollTo(0, y); }
 const draw = () => { if (job?.on) job.creep(); };
 setInterval(draw, 500);
 function icon() { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#F6B04E'; x.beginPath(); x.roundRect(12, 12, 232, 232, 54); x.fill(); x.fillStyle = '#2D2C2B'; x.fillRect(58, 74, 140, 112); x.fillStyle = '#F7F1E8'; x.fillRect(68, 84, 120, 92); x.fillStyle = '#2D2C2B'; x.fillRect(123, 84, 10, 92); x.fillRect(68, 125, 120, 10); x.fillStyle = '#fff'; x.fillRect(76, 141, 40, 26); x.fillStyle = '#2D2C2B'; x.fillRect(82, 148, 28, 4); x.fillRect(82, 157, 20, 4); return c.toDataURL('image/png'); }

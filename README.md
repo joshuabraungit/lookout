@@ -31,9 +31,7 @@ If it can't find one, it tells you and stops. It won't water it down or make any
 1. **Reads your case studies.** As soon as it finds a good one, it stops looking.
 2. **Works out who it's for.** The job title, what else it might be called, and who they might report to, and what kind of company to look for.
 3. **Writes one email.** Only the little scene and the joke are made up. Everything about the customer comes from the case study.
-4. **Shows its work.** You see the case study, the before, the now, and **Behind the curtain**, which goes line by line: where each one came from, and what it does.
-
-You get a reply for when somebody says yes, too, with the case study in it. The link isn't in the first email on purpose. If they can already see how, there's nothing to write back about.
+4. **Shows its work.** You see the case study and the whole email that came from it, with the matching words highlighted in both. Then **Behind the curtain** tells you what each line does.
 
 It never sends anything. It uses your own Claude plan. To get the newest version later, say, "Update my Lookout app."
 
