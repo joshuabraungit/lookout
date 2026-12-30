@@ -146,7 +146,7 @@ BEFORE. How somebody at the customer got a job done before, or how it felt. Any 
 - Something a person said that you can hear: "Excel Olympics." "I couldn't be in 10 meetings at once." "I didn't feel as looped in on the deals."
 It doesn't need a number, and it doesn't need a list of steps. One good detail is plenty. Read the whole story, since the good part is hardly ever near the top, and it's often tucked inside a sentence about something else.
 Only "inefficient," "manual processes," "lacked visibility" and words like that? Then there's no before.
-AFTER. What's different now about that same thing, in words you'd say out loud. "Within their first two weeks." "Each rep has one page." "It lands in Salesforce by itself." "I start my mornings with it." It doesn't need a number. A percent isn't an after, and neither is "saved time," "more efficient" or "better visibility." When that's all the headline has, look further down for how it works now, since that's usually where the real after is.
+AFTER. What's different now about that same thing, in words you'd say out loud. "Within their first two weeks." "Each rep has one page." "It lands in Salesforce by itself." "I start my mornings with it." It doesn't need a number. A percent isn't an after, and neither is "saved time," "more efficient," "way better" or "better visibility." If it was only a test or a trial, it isn't an after yet. When that's all the headline has, look further down for how it works now, since that's usually where the real after is.
 WHERE THE WORDS COME FROM. The customer's own quote is best. The story's own description counts too, when it says what people did. Marketing about ${seller} never counts.
 
 Most stories have one if you read all the way down. Some have two that are about different things, so give each its own item. If a story really doesn't have both sides, put it in "left" with the reason, under 12 words. Never stretch one or make it up.
@@ -154,8 +154,10 @@ Most stories have one if you read all the way down. Some have two that are about
 For each item:
 "customer": the company's name. "url": the page you read it on.
 "product": what the customer used, the way people say it, like "${seller}" or the name of the product.
-"title": the job title of the person who had this on their desk, short, the way it's on a business card, without the company's own team names. If the story names the person who did it, use theirs. If somebody's boss is the one talking about it, use the title of whoever did it, or whoever runs that team. "titleSeen": true if that title is on the page.
+"title": the job title of the person who had this on their desk, short, the way it's on a business card, without the company's own team names. If the story names the person who did it, use theirs. If somebody's boss is the one talking about it, use the title of whoever did it, or whoever runs that team. It has to be somebody who could also say, "Let's take a look at this," like a manager, a director or a head of something. If a rep, an analyst, an agent or a coordinator did it, use the title of the person they work for. "titleSeen": true if that title is on the page.
 "also": two other titles for the same job at other companies.
+"boss": the title they'd most likely report to, in case that's who decides. Use the one in the story if it's there. Empty if you can't tell.
+"solo": true only if the customer is one person working on their own, like a freelancer. Then "customer" is their full name.
 "who": the name of the person in the story, if there is one.
 "kind": what kind of company would be doing this the same way, going by this customer's size and business, under 14 words, like "software companies with 100 or more salespeople." Start with the plural kind of company.
 "chore": the before, in plain words, under 25 words, with the real number if there is one.
@@ -166,9 +168,9 @@ For each item:
 "how": how that works now, one or two plain sentences, only what the page says. It's for when somebody writes back and asks.
 "year": the year of the story, only if the page shows it.
 "crisp": 1 to 5. 5 is "I can see it, and I've been there." 3 is a plain before and after. 1 is something you'd read in a brochure.`;
-const SHAPE = `{"items":[{"customer":"","url":"https://...","product":"","title":"","titleSeen":true,"also":["",""],"who":"","kind":"","chore":"","choreWords":"","choreBy":"","after":"","afterWords":"","afterBy":"","worry":"","worryWords":"","insider":"","insiderMeans":"","how":"","year":"","crisp":3}],"left":[{"customer":"","why":""}]}`;
+const SHAPE = `{"items":[{"customer":"","url":"https://...","product":"","title":"","titleSeen":true,"also":["",""],"boss":"","solo":false,"who":"","kind":"","chore":"","choreWords":"","choreBy":"","after":"","afterWords":"","afterBy":"","worry":"","worryWords":"","insider":"","insiderMeans":"","how":"","year":"","crisp":3}],"left":[{"customer":"","why":""}]}`;
 const VAGUE = /\b(visibility|efficien\w*|streamlin\w*|optimi[sz]\w*|leverag\w*|manual(ly)? process\w*|save[sd]? time|time back|hours? back|productivity|seamless\w*|single source of truth|more time|insights?)\b|%|\bpercent\b/i;
-const items = (d, url) => list(d.items).map((x) => ({ customer: str(x?.customer, 80), url: url || str(x?.url, 600), product: str(x?.product, 60), title: str(x?.title, 80).replace(/^(the|a|an) /i, ''), titleSeen: x?.titleSeen === true, also: list(x?.also).map((y) => str(y, 60)).filter(Boolean).slice(0, 2), who: str(x?.who, 60), kind: flat(x?.kind, 140).replace(/\.$/, ''), chore: flat(x?.chore, 220), choreWords: bare2(str(x?.choreWords, 420)), choreBy: str(x?.choreBy, 80), after: flat(x?.after, 220), afterWords: bare2(str(x?.afterWords, 420)), afterBy: str(x?.afterBy, 80), worry: str(x?.worryWords, 420) ? flat(x?.worry, 120) : '', worryWords: str(x?.worry, 120) ? bare2(str(x?.worryWords, 420)) : '', insider: str(x?.insider, 50), insiderMeans: flat(x?.insiderMeans, 160), how: flat(x?.how, 420), year: /^20\d\d$/.test(str(String(x?.year || ''), 4)) ? String(x.year) : '', crisp: Math.min(5, Math.max(1, Number(x?.crisp) || 1)) }))
+const items = (d, url) => list(d.items).map((x) => ({ customer: str(x?.customer, 80), url: url || str(x?.url, 600), product: str(x?.product, 60), title: str(x?.title, 80).replace(/^(the|a|an) /i, ''), titleSeen: x?.titleSeen === true, also: list(x?.also).map((y) => str(y, 60)).filter(Boolean).slice(0, 2), boss: str(x?.boss, 80).replace(/^(the|a|an) /i, ''), solo: x?.solo === true, who: str(x?.who, 60), kind: flat(x?.kind, 140).replace(/\.$/, ''), chore: flat(x?.chore, 220), choreWords: bare2(str(x?.choreWords, 420)), choreBy: str(x?.choreBy, 80), after: flat(x?.after, 220), afterWords: bare2(str(x?.afterWords, 420)), afterBy: str(x?.afterBy, 80), worry: str(x?.worryWords, 420) ? flat(x?.worry, 120) : '', worryWords: str(x?.worry, 120) ? bare2(str(x?.worryWords, 420)) : '', insider: str(x?.insider, 50), insiderMeans: flat(x?.insiderMeans, 160), how: flat(x?.how, 420), year: /^20\d\d$/.test(str(String(x?.year || ''), 4)) ? String(x.year) : '', crisp: Math.min(5, Math.max(1, Number(x?.crisp) || 1)) }))
   .filter((x) => x.customer && x.product && x.title && x.chore && x.choreWords && x.after && x.afterWords);
 const weak = (x) => (x.crisp < 2 ? 'Nothing in it you could picture.' : '');
 async function readSome(site, seller, some, signal, tell) {
@@ -204,8 +206,8 @@ Whose job it was: ${x.title}
 const OPEN = "We've never met, so this is a guess.", CLOSE = "Open to seeing how they're doing it?";
 const RULES = `The email starts with "${OPEN}" and ends with "${CLOSE}" Those two are added for you. You write the four parts in between.
 
-1. THE SCENE. The guess. One small moment from this person's week, when this very thing shows up. Could a director film it? It has a day and a clock time, a place or an object, one small detail, and somebody talking (or a screen, or a text). Very short sentences. "You" are in it. Like "Thursday, 4:52 p.m. Your laptop's halfway closed. A rep leans in the door. 'Quick one. What'd I make in October?'" Pick something that could happen any week of the year, and that happens because of the way the job gets done, never because somebody messed up. The other person in it is likable. 20 to 36 words. The spoken part goes in double quotation marks.
-2. THE SMILE. One line, under 14 words, about the moment. It's something everybody with this job knows is true and nobody says. A play on words or a clever saying isn't it. Like "There's never been a quick one." The joke's on the moment. It's never on the reader, their team, or how they do things.
+1. THE SCENE. The guess. One small moment from this person's week, when this very thing shows up. Could a director film it? It has a day and a clock time, a place or an object, one small detail, and somebody talking (or a screen, or a text). Get the detail from the before in the story: a tool, a file, a form, a place, a screen, a piece of equipment. Pick the one that belongs to this job and hardly any other. If there's nothing there you could point to, use something people with this job touch every day that somebody in another job wouldn't. No food, drinks, phones, laptops, coffee or sticky notes, unless that's what the story is about. Those fit everybody, so everybody would end up with the same email. Very short sentences. "You" are in it. Like "Thursday, 4:52 p.m. Your laptop's halfway closed. A rep leans in the door. 'Quick one. What'd I make in October?'" Pick the hour this really happens in their day, and not one from the examples. Pick something that could happen any week of the year, and that happens because of the way the job gets done, never because somebody messed up. The other person in it is likable, and gets a role, like "a new hire" or "the auditor," never a made-up name. 20 to 36 words. The spoken part goes in double quotation marks.
+2. THE SMILE. One line, under 14 words, about the moment. It's something everybody with this job knows is true and nobody says. A play on words or a clever saying isn't it. Don't use "nobody has ever" or "has never." That's the first joke everybody writes. Like "There's never been a quick one." The joke's on the moment. It's never on the reader, their team, or how they do things.
 3. SOMEBODY LIKE THEM. Two sentences. First, what it was like for the customer before, with the best detail from the story. Then "Now" and ONE thing that's different, the one that takes care of the scene, flat, like you're telling a friend. Never a list of three. Say the customer's name plain, with no job title. When there's a worry to answer, the first sentence answers it without ever bringing it up. If they'd think "our plans are too weird," it's "Tipalti's comp plans were so complicated, the spreadsheet went out to column DZ." Only what the story says, and only its numbers. Never a percent, "saves time," "more efficient" or "visibility." If the worry won't fit without cramming, leave it out. Under 30 words.
 4. THE DETAIL, FIXED. The small detail from the scene comes back, and now it's fine. Under 9 words. Like "The laptop stays closed."
 
@@ -220,13 +222,15 @@ subject: october commissions
 3. Tipalti's comp plans were so complicated, the spreadsheet went out to column DZ. Now each rep has one page, and October's a click away.
 4. The laptop stays closed.
 
-subject: meeting notes
-1. Wednesday, 6:15 p.m. Dinner's on the table. You've got one more call to log, and the box on the screen says, "Next steps?"
-2. The next step is dinner.
-3. Reps at Jane Technologies lost 20 minutes after every meeting typing it all in. Now it lands in Salesforce by itself.
-4. The food's still hot.`;
+subject: saturday shifts
+1. Wednesday, 3:10 p.m. School's out. Your phone lights up. "Hey! Play practice moved to Saturdays." You peel Saturday's sticky note off the register.
+2. No calendar on earth can keep up with a sophomore.
+3. At Love Thy Nature, high schoolers meant the schedule was a pile of texts and sticky notes. Now the staff update it themselves.
+4. The sticky note stays put.`;
 const BANNED = /\b(congrats|congratulations|curious|quietly|honestly|nudge|quick question|random question|sounds like|magic wand|following up|circling back|touching base|hope you're well|closer|hop on a call|quick call|what if you|imagine|falls? through the cracks|game.?changer|life.?saver|amazing|incredible|awesome|seamless\w*|user.?friendly|intuitive|transform\w*|revolutioni[sz]\w*|supercharg\w*|unlock\w*|empower\w*|but|love)\b/i;
-const USED = /\blaptop|quick one|column dz|next steps?|dinner|still hot|4:52|6:15|excel olympics to/i;
+const USED = /\blaptop|quick one|column dz|sticky note|sophomore|play practice|4:52|3:10|excel olympics to/i;
+// Left alone, it always writes about lunch, and then everybody's email has a burrito in it.
+const FOOD = /\b(lunch|dinner|breakfast|brunch|snack|food|meal|burrito|sandwich|salad|soup|taco|pizza|muffin|bagel|donut|doughnut|pancake|waffle|cookie|cake|noodle|sushi|ramen|chips|coffee|latte|espresso|cappuccino|tea|cocoa|smoothie|mug|microwave|fork|spoon|bite|sip|eat|eating|ate|chew\w*)s?\b/i;
 const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, dozen: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100 };
 const numbers = (s) => { const t = String(s).toLowerCase(); return [...(t.match(/\d[\d,]*(?:\.\d+)?/g) || []).map((n) => Number(n.replace(/,/g, ''))), ...(t.match(/[a-z]+/g) || []).filter((w) => w in NUM && w !== 'one').map((w) => NUM[w])]; };
 const TINY = new Set('its like a an the and or of to in on at for with is are was were be been it this that when where who your you they their them every each just so from by as up out into than then all only get gets getting got going have has had not no without after before while about one'.split(' '));
@@ -241,6 +245,7 @@ function wrongWith(e, x, seller, scenes) {
   if (!/["\u201c].{2,}["\u201d]/.test(a)) bad.push('somebody in the scene has to say something, in double quotation marks');
   if (!/\byou('|r|rs)?\b/i.test(a)) bad.push('the reader has to be in the scene, as "you"');
   if (wordsIn(a) > 44) bad.push(`the scene is ${wordsIn(a)} words. Get it under 36`);
+  if (/\bnobody('s| has)? ever\b|\b(has|have|had|'s|'ve) never\b/i.test(b)) bad.push('the smile starts the way everybody\'s does. Leave out "nobody has ever" and "has never," and find a different truth');
   if (wordsIn(b) > 17) bad.push('the smile is too long. Get it under 14 words');
   if (!plainWords(c).includes(plainWords(x.customer)[0])) bad.push(`part 3 has to name the customer, ${x.customer}`);
   if (!/\bNow\b/.test(c)) bad.push('part 3 needs "Now" and what\'s different');
@@ -253,6 +258,7 @@ function wrongWith(e, x, seller, scenes) {
   const ban = all.match(BANNED); if (ban) bad.push(`it says "${ban[0]}"`);
   const vague = c.match(VAGUE); if (vague) bad.push(`"${vague[0]}" could be about anything. Say what you'd see`);
   const used = all.match(USED); if (used && !inRow(used[0], page2)) bad.push(`"${used[0]}" is from the example. Come up with your own`);
+  const food = `${a} ${b} ${d}`.match(FOOD); if (food && !FOOD.test(`${page2} ${x.kind} ${x.title} ${x.chore}`)) bad.push(`it has "${food[0]}" in it. No food or drinks. Use something from their work, and take it from the story if you can`);
   if (/[\u2014]|\s[\u2013-]\s/.test(all)) bad.push('it has a dash');
   const have = new Set(numbers(`${page2} ${x.customer}`)); for (const n of numbers(c)) if (!have.has(n)) bad.push(`the number ${n} isn't in the story`);
   if (wordsIn(e.subject) > 3) bad.push('the subject has to be three words or fewer');
@@ -331,7 +337,9 @@ For each one, one or two short sentences, under 30 words. Call the reader "they.
     await db.doc(`sites/${site2(mine.site)}`).set(copy(mine)); if (me === mine && screen === 'page') redraw();
   } catch { /* the plain version is already there */ }
 }
-const bodyOf = (e) => `Hi [first name],\n\n${[OPEN, ...e.lines, CLOSE].join('\n\n')}`;
+// "They" is odd when the customer's one person.
+const closeOf = (e) => (e.solo ? `Open to seeing how ${e.customer.split(' ')[0]} does it?` : CLOSE);
+const bodyOf = (e) => `Hi [first name],\n\n${[OPEN, ...e.lines, closeOf(e)].join('\n\n')}`;
 
 // ---- The whole job ----
 let me = null, screen = 'start', saidNow = '', typed = '', job = null, story = '', pasteOpen = false; // me is everything saved for the website they're on
@@ -459,9 +467,10 @@ const start1 = () => [h('h1', {}, 'Turn a case study into a cold email.'), h('p'
   page()?.emails?.length ? h('p', { class: 'ui' }, plain(`See what I wrote for ${me.site}`, () => { screen = 'page'; saidNow = ''; redraw(); scrollTo(0, 0); })) : ''];
 const cap = (t) => t[0].toUpperCase() + t.slice(1), end = (t) => t.replace(/[.\s]+$/, '');
 const card = (e) => { const body = bodyOf(e), first = page()?.emails.at(-1) === e; return h('article', { class: 'letter pop' },
-  h('p', { class: 'for' }, h('b', {}, 'Send it to: '), e.kind ? `${cap(e.kind)}.` : `Companies like ${e.customer}.`),
+  h('p', { class: 'for' }, h('b', {}, 'Send it to: '), e.kind ? `${cap(e.kind)}.` : `Companies like ${e.customer}.`, e.boss && !same2(e.boss, e.title) ? ` The email's about the ${e.title}'s day. If somebody else has to say yes, it might be the ${e.boss}.` : ''),
   h('p', { class: 'lt' }, h('span', {}, 'Subject'), copier('Copy subject', e.subject)), h('p', { class: 'subj' }, e.subject), h('p', { class: 'body' }, body), h('div', { class: 'row' }, copier('Copy email', body, 'go')),
   reply(e), curtain(e, first)); };
+const same2 = (a, b) => same(a) === same(b);
 const shut = new Set();
 // Every line, where it came from, and what it's there to do.
 const curtain = (e, first) => { const w = e.why || {}, named = (by) => (/^the (story|page|writer|article)/i.test(by) || !by ? 'the story says' : `${end(by.split(',')[0])} said`), q = (t) => quoted(/[.!?]["\u201d]?$/.test(t) ? t : /["\u201d]$/.test(t) ? t.replace(/(["\u201d])$/, '.$1') : `${t}.`), word = e.insider && e.insiderMeans && inRow(e.insider, e.lines.join(' '));
@@ -473,7 +482,7 @@ const curtain = (e, first) => { const w = e.why || {}, named = (by) => (/^the (s
       part('It gets a smile', e.lines[1], 'I made it up. It\'s about the moment, never about them.', w.smile || "They've been there, and you get it. It's hard to have your guard up while you're smiling."),
       part('Somebody like them has been there', e.lines[2], `About how it is now, ${named(e.afterBy)}, ${q(e.afterWords)}`, w.customer || "Somebody with their job had this, too. It says what's different and leaves out how. That's the part they'll wonder about.", e.worry ? `They might be thinking, ${q(e.worry)} You never bring it up. The story takes care of it: ${q(e.worryWords)}` : '', word ? `${quoted(cap(e.insider))} is a word they use at work. It means ${end(e.insiderMeans.replace(/^(means|it means) /i, '')).replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())}.` : ''),
       part('It fixes the little thing', e.lines[3], 'The scene, up top.', w.fixed || "They feel the difference instead of reading a claim about it."),
-      part("It's easy to say no", CLOSE, `${e.customer}. You're offering a look at what they did.`, "It isn't asking for their time, and it isn't about you. When it's fine to say no, people relax.")),
+      part("It's easy to say no", closeOf(e), `${e.customer}. You're offering a look at what ${e.solo ? `${e.customer.split(' ')[0]} did` : 'they did'}.`, "It isn't asking for their time, and it isn't about you. When it's fine to say no, people relax.")),
     h('p', { class: 'ui soft' }, h('strong', {}, "What's not in there: "), 'your company, your product, or a percent. If they want to know, they\'ll ask.'),
     e.how ? h('p', { class: 'ui soft' }, h('strong', {}, 'When they ask, "How?" '), e.how) : '', e.titleSeen ? '' : h('p', { class: 'ui soft' }, h('strong', {}, 'The job title: '), "the story doesn't say, so that's my best guess."));
   d.open = first && !shut.has(e.id); d.addEventListener('toggle', () => { if (d.isConnected) d.open ? shut.delete(e.id) : shut.add(e.id); }); return d; };

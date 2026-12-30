@@ -29,7 +29,7 @@ If it can't find one, it tells you and stops. It won't water it down or make any
 ## What it does
 
 1. **Reads your case studies.** As soon as it finds a good one, it stops looking.
-2. **Works out who it's for.** The job title, what else it might be called, and what kind of company to look for.
+2. **Works out who it's for.** The job title, what else it might be called, and who they might report to, and what kind of company to look for.
 3. **Writes one email.** Only the little scene and the joke are made up. Everything about the customer comes from the case study.
 4. **Shows its work.** You see the case study, the before, the now, and **Behind the curtain**, which goes line by line: where each one came from, and what it does.
 

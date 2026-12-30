@@ -46,6 +46,12 @@ test('it never brings up the worry or says how they did it, and nobody goes look
   assert.match(paste, /Don't say how they did it/);
   for (const s of [app, paste]) assert.doesNotMatch(s, /60 days|Finding a why now/);
 });
+test('no lunch, and only stories from their own website', () => {
+  assert.match(app, /const FOOD = /);
+  assert.match(app, /onSite\(x\.url, site\)/);
+  assert.match(paste, /No food, drinks, lunch/);
+  assert.match(paste, /Only stories on the seller's own website count/);
+});
 test("what the app saves can be changed after it's read back", () => {
   assert.equal((app.match(/me = d\.data\(\)/g) || []).length, 0);
 });
