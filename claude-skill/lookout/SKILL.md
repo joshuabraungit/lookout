@@ -99,6 +99,16 @@ Go back to the page and check that the words are there, letter for letter. Can't
 
 Who else looks like that customer, before they bought? Look for the same kind of company and about the same size, where something just happened that would bring on that same headache. Mix it up. It could be a new way of charging, a vendor or a plan they dropped, a company they bought, new locations, a new rule, a leader saying the headache out loud, or a job post for that exact work. Start with whatever was going on right before that customer went looking.
 
+**Then go deeper.** Those are what anybody could see from the street. If they don't turn up a good one, look for the headache itself, in somebody's words:
+
+- The duties in a job post, not the title, like "cut the time it takes new salespeople to get up to speed" or "move our tracking off spreadsheets."
+- A leader there saying it out loud on a podcast, a webinar, a company blog or an earnings call.
+- The people who live with it, in reviews with a date.
+- A number that multiplies this exact work, like "hiring 40 salespeople" or "opening 12 clinics."
+- A clock that's ticking on it, like a tool that's being shut down, a rule with a start date, or a busy season.
+
+The page has to touch the headache itself. "They bought a company" isn't enough. "They bought a company, and its salespeople are joining the team" is. Never do the same search twice and call it looking harder. Try another kind of page, then another kind of company with that same work on somebody's desk, then another case study. Only then say there's nobody.
+
 Skip a company that:
 
 - already uses the seller

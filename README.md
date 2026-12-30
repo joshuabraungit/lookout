@@ -24,7 +24,7 @@ If it can't find both in the same story, it tells you it can't write the email, 
 
 1. **Analyzes your case studies.** It lists every customer story on your website and reads them. It picks one where a customer says what was hard and what's better now, then goes back to the page to check the words.
 2. **Finds similar companies.** The kind that look like that customer did before they bought.
-3. **Finds a why now.** Something that just happened there, with a dated link. They changed how they charge, dropped a vendor, bought a company, or posted a job. It skips companies that already use you, already have a tool like yours, or had layoffs.
+3. **Finds a why now.** Something that just happened there, with a dated link. They changed how they charge, dropped a vendor, bought a company, or posted a job. If that comes up short, it goes past the headlines: the duties in a job post, a leader on a podcast, what people say in reviews. It skips companies that already use you, already have a tool like yours, or had layoffs.
 4. **Writes the email.** One company, one job title, one email, about 80 words.
 
 Above the email, you get notes just for you: why now, why it might be a problem, how it connects to what you sell, and what they might worry about. Under it, **Behind the curtain** goes line by line: where each one came from in the case study, and what it's there to do. Ask for another and it starts from your next case study.
