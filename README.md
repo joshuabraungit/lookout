@@ -6,9 +6,9 @@ Your website in. One cold email out. Lookout starts with one of your case studie
 
 It's free and open source, for good. No trial and no paid version. You run it in your own accounts, and there's no Lookout server in the middle. Made by [Josh Braun](https://joshbraun.com).
 
-## Use it (one step)
+## Use it (type, paste, send)
 
-Go to [joshbraun.com/lookout](https://joshbraun.com/lookout/), type in your website and tap **Write my email**. Claude opens. Paste, hit send, and your email comes back in a few minutes.
+Go to [joshbraun.com/lookout](https://joshbraun.com/lookout/), type in your website and tap **Write my email**. Claude opens. Paste, hit send, and go get a coffee. It can take five minutes or more.
 
 **Using it a lot?** You can [keep it as an app](https://joshbraun.com/lookout/start/) in your own Claude account.
 
