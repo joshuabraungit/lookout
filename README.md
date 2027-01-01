@@ -41,7 +41,7 @@ It never sends anything. It uses your own Claude plan. To get the newest version
 >
 > Hi [first name],
 >
-> We've never met, so this is a guess.
+> Not sure if this is you.
 >
 > Thursday, 4:52 p.m. Your laptop's halfway closed. A rep leans in the door. "Quick one. What'd I make in October?"
 >
@@ -55,7 +55,7 @@ It never sends anything. It uses your own Claude plan. To get the newest version
 
 It's an example, if you sold for CaptivateIQ. The scene is made up. Tipalti is real, from [their case study](https://www.captivateiq.com/customers/tipalti).
 
-- **It says what they're thinking.** "Who is this?"
+- **It doesn't assume.** "Is this me?"
 - **It puts them in the room.** Nobody tells them they have a problem. They get to decide.
 - **It gets a smile.** About the moment, never about them.
 - **Somebody like them has been there.** Column DZ takes care of "our plans are too weird," and nobody has to bring it up.

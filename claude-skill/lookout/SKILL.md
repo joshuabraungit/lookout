@@ -119,7 +119,7 @@ Then pick one worry somebody in that job might have about changing how they do i
 
 Each part goes on its own line:
 
-1. **"We've never met, so this is a guess."** Always this line. They're already thinking it.
+1. **"Not sure if this is you."** Always this line. It doesn't assume anything. They read on to find out if it's them.
 2. **The scene.** One small moment from this person's week, when this very thing shows up. Could a director film it? It has a day and a clock time, one small detail, and somebody talking, or a text, or a screen. If the story gives you a day or a time, use it. If it doesn't, think about when this job really gets done, and pick that. For the minutes, count the letters in the customer's name and multiply by three, so the times don't all come out the same. More than 59? Take away 60. It doesn't always have to be somebody stopping by with a question. It could be a voicemail, a subject line, a sign, or a line on a form. "You" are in it. Very short sentences, 20 to 36 words. What goes wrong in it is what the story says went wrong, never a new problem you came up with. It happens because of the way the job gets done, never because somebody messed up. The other person in it is likable, and gets a role, like "a new hire" or "the auditor," never a made-up name. Think of five and throw out the first, since everybody thinks of that one.
 
    **Where the small detail comes from.** Go back to the before in the story and list three real things in it: a tool, a file, a form, a place, a screen, a piece of equipment. Pick the one that belongs to this job and hardly any other. That's your detail. If the before has nothing you could point to, use something people with this job touch every day that somebody in another job wouldn't. No food, drinks, lunch, phones, laptops, coffee cups or sticky notes, unless that's what the story is about. Those fit everybody, so everybody would end up with the same email.
@@ -166,7 +166,7 @@ Then read it once as that busy person, in line for coffee. Did you see it? Did y
 >
 > **Behind the curtain**
 >
-> 1. **It says what they're thinking.** One short sentence.
+> 1. **It doesn't assume.** One short sentence.
 > 2. **It puts them in the room.** One short sentence.
 > 3. **It gets a smile.** One short sentence.
 > 4. **Somebody like them has been there.** One short sentence, and the worry it takes care of, if there is one.
@@ -196,7 +196,7 @@ They sell commission software. The story is about Tipalti. Before: a spreadsheet
 >
 > Hi [first name],
 >
-> We've never met, so this is a guess.
+> Not sure if this is you.
 >
 > Thursday, 4:52 p.m. Your laptop's halfway closed. A rep leans in the door. "Quick one. What'd I make in October?"
 >

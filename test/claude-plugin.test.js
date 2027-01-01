@@ -34,7 +34,7 @@ test('the example email follows its own rules', () => {
   const lines = chat.split('## An example')[1].split("Don't reuse")[0].split('\n').filter((l) => /^> \w/.test(l)).map((l) => l.slice(2)).filter((l) => !/^Hi /.test(l)), body = lines.join(' ');
   assert.equal(lines.length, 6);
   assert.ok(body.split(/\s+/).length <= 85, body);
-  assert.equal(lines[0], "We've never met, so this is a guess.");
+  assert.equal(lines[0], "Not sure if this is you.");
   assert.match(lines[1], /^\w+day, \d{1,2}:\d\d [ap]\.m\. .*".+"$/);
   assert.match(lines[3], /\. Now /);
   assert.equal(lines[5], "Open to seeing how they're doing it?");
@@ -43,7 +43,7 @@ test('the example email follows its own rules', () => {
 
 test('the app and the chat open and close an email the same way', () => {
   const app = read('claude-plugin/skills/lookout/app/index.html');
-  for (const line of ["We've never met, so this is a guess.", "Open to seeing how they're doing it?"]) { assert.ok(app.includes(line)); assert.ok(chat.includes(line)); }
+  for (const line of ["Not sure if this is you.", "Open to seeing how they're doing it?"]) { assert.ok(app.includes(line)); assert.ok(chat.includes(line)); }
 });
 
 test('it blames the change and never a person', () => {
