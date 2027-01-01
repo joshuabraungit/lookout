@@ -32,7 +32,7 @@ test('no before and after, no email', () => {
   assert.match(paste, /Never water it down/);
 });
 test('the app and the chat go by the same example', () => {
-  for (const line of ['The laptop stays closed.', "There's never been a quick one.", 'the spreadsheet went out to column DZ', "Open to seeing how they're doing it?"]) for (const s of [app, paste]) assert.ok(s.includes(line), line);
+  for (const line of ['No more trips to column DZ.', "There's never been a quick one.", 'all the way out at column DZ', "Open to seeing how they're doing it?"]) for (const s of [app, paste]) assert.ok(s.includes(line), line);
 });
 test('both versions make the app first, and fall back to the chat', () => {
   for (const s of [paste, read('claude-plugin/skills/lookout/SKILL.md')]) {
@@ -54,4 +54,12 @@ test('no lunch, and only stories from their own website', () => {
 });
 test("what the app saves can be changed after it's read back", () => {
   assert.equal((app.match(/me = d\.data\(\)/g) || []).length, 0);
+});
+test("the scene has the customer's own words in it", () => {
+  const cut = (a, b) => app.slice(app.indexOf(a), app.indexOf(b, app.indexOf(a)));
+  const borrowed = new Function(`${cut('const TINY', '\n')}\n${cut('const straight', '\n')}\n${cut('const rootOf', '\n')}\n${cut('const SMALL', '// What the page can check')}\nreturn borrowed;`)();
+  const words = (t, page) => borrowed(t, page).map(([a, b]) => t.slice(a, b)), page = 'We had to figure out who bought what, chase down receipts, and go back and forth at the door.';
+  assert.deepEqual(words("You're chasing down receipts, trying to figure out who bought what at a store in Tulsa.", page), ['chasing down receipts', 'figure out who bought what']);
+  assert.deepEqual(words('The auditor is at the door with a folder.', page), []);
+  assert.match(app, /the scene needs a few words in a row from the story/);
 });

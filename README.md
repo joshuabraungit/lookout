@@ -30,7 +30,7 @@ If it can't find one, it tells you and stops. It won't water it down or make any
 
 1. **Reads your case studies.** As soon as it finds a good one, it stops looking.
 2. **Works out who it's for.** The job title, what else it might be called, and who they might report to, and what kind of company to look for.
-3. **Writes one email.** Only the little scene and the joke are made up. Everything about the customer comes from the case study.
+3. **Writes one email.** The little scene is built around your customer's own words. The rest of the scene and the joke are made up. Everything about the customer comes from the case study.
 4. **Shows its work.** You see the case study and the whole email that came from it, with the matching words highlighted in both. Then **Behind the curtain** tells you what each line does.
 
 It never sends anything. It uses your own Claude plan. To get the newest version later, say, "Update my Lookout app."
@@ -39,27 +39,25 @@ It never sends anything. It uses your own Claude plan. To get the newest version
 
 > **october commissions**
 >
-> Hi [first name],
+> [First name], not sure if this is you.
 >
-> Not sure if this is you.
+> Thursday, 4:52 p.m. You're in the Excel sheet, all the way out at column DZ. A rep leans in the door. "Quick one. What'd I make in October?"
 >
-> Thursday, 4:52 p.m. Your laptop's halfway closed. A rep leans in the door. "Quick one. What'd I make in October?"
+> There's never been a quick one. Back to column A.
 >
-> There's never been a quick one. You open it back up.
+> Tipalti's comp plans were so complicated, they lived in a sheet like that. Now each rep has one page, and October's a click away.
 >
-> Tipalti's comp plans were so complicated, the spreadsheet went out to column DZ. Now each rep has one page, and October's a click away.
->
-> The laptop stays closed.
+> No more trips to column DZ.
 >
 > Open to seeing how they're doing it?
 
-It's an example, if you sold for CaptivateIQ. The scene is made up. Tipalti is real, from [their case study](https://www.captivateiq.com/customers/tipalti).
+It's an example, if you sold for CaptivateIQ. The scene is made up, except for column DZ. Tipalti is real, from [their case study](https://www.captivateiq.com/customers/tipalti).
 
 - **It doesn't assume.** "Is this me?"
 - **It puts them in the room.** Nobody tells them they have a problem. They get to decide.
 - **It gets a smile.** About the moment, never about them.
-- **Somebody like them has been there.** Column DZ takes care of "our plans are too weird," and nobody has to bring it up.
-- **It fixes the little thing.** The laptop.
+- **Somebody like them has been there.** "So complicated" takes care of "our plans are too weird," and nobody has to bring it up.
+- **It fixes the little thing.** Column DZ.
 - **It's easy to say no.** When it's fine to say no, people relax.
 
 ## Rather do it in a chat?
