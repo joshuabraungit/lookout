@@ -36,7 +36,7 @@ test('no before and after, no email', () => {
   assert.match(paste, /Never water it down/);
 });
 test('the app and the chat go by the same example', () => {
-  for (const line of ['No more trips to column DZ.', "There's never been a quick one.", 'all the way out at column DZ', "Open to seeing how they're doing it?"]) for (const s of [app, paste]) assert.ok(s.includes(line), line);
+  for (const line of ['No trips to DZ.', 'How often does that end with you', "There's never been a quick one.", 'all the way out at column DZ', "Open to seeing how they're doing it?"]) for (const s of [app, paste]) assert.ok(s.includes(line), line);
 });
 test('both versions make the app first, and fall back to the chat', () => {
   for (const s of [paste, read('claude-plugin/skills/lookout/SKILL.md')]) {
@@ -65,5 +65,23 @@ test("the scene has the customer's own words in it", () => {
   const words = (t, page) => borrowed(t, page).map(([a, b]) => t.slice(a, b)), page = 'We had to figure out who bought what, chase down receipts, and go back and forth at the door.';
   assert.deepEqual(words("You're chasing down receipts, trying to figure out who bought what at a store in Tulsa.", page), ['chasing down receipts', 'figure out who bought what']);
   assert.deepEqual(words('The auditor is at the door with a folder.', page), []);
-  assert.match(app, /the scene needs a few words in a row from the story/);
+  assert.match(app, /the question needs a few words in a row from the story/);
+});
+
+test('the email asks one question, in the customer\'s own words', () => {
+  const js = app.slice(app.indexOf('<script'), app.lastIndexOf('</script>')), cut = (a, b) => { const i = js.indexOf(a); assert.ok(i > 0, a); return js.slice(i, js.indexOf(b, i)); };
+  const helpers = ['straight', 'plainWords', 'wordsIn', 'list', 'str', 'same', 'inRow', 'rootOf', 'fromPage', 'slug'].map((n) => (js.match(new RegExp(`^const ${n} = .*$`, 'm')) || [''])[0]).filter((x) => x && !x.startsWith('const straight'));
+  const check = new Function(`${helpers.join('\n')}\n${(js.match(/^const VAGUE = .*$/m) || [''])[0]}\n${cut('const BANNED', '\n')}\n${cut('const USED', '\n')}\n${cut('const FOOD', 'const factsOf')}\nreturn wrongWith;`)();
+  const x = { customer: 'Best Quality Electric', product: 'ServiceTitan', title: 'office manager', kind: 'electrical companies', chore: '', choreWords: 'they would text the office the letter D and then the customer name. The office would take that message and enter that onto a whiteboard', afterWords: 'Techs click a button on their tablets', worryWords: '', gold: [] };
+  const good = { subject: 'dispatch board', lines: ['Seven trucks out, one whiteboard. Your phone buzzes. "On my way." Great. Who is this?', 'How many times a day does somebody take that message and enter it onto a whiteboard?', "Best Quality Electric's techs used to text the letter D, for departing. Now they tap a button. No whiteboard."] };
+  assert.deepEqual(check(good, x, 'ServiceTitan', []), []);
+  const swap = (n, t) => check({ ...good, lines: good.lines.map((l, i) => (i === n ? t : l)) }, x, 'ServiceTitan', []).join(' ');
+  assert.match(swap(1, 'How often does that end with a big mess for you?'), /few words in a row from the story/);
+  assert.match(swap(1, 'Somebody has to enter it onto a whiteboard.'), /one question/);
+  assert.match(swap(2, "Best Quality Electric's techs used to text the letter D. Now they tap a button."), /end on "No"/);
+  assert.match(swap(2, "Best Quality Electric's techs used to text 900 letters. Now they tap a button. No whiteboard."), /900 isn't in the story/);
+});
+test('an email saved by an older version still shows all its parts', () => {
+  assert.match(app, /const was4 = e\.lines\.length > 3/);
+  assert.match(app, /It fixes the little thing\./);
 });

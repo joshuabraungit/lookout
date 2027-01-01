@@ -32,12 +32,12 @@ test('every version has the same rules', () => {
 
 test('the example email follows its own rules', () => {
   const lines = chat.split('## An example')[1].split("Don't reuse")[0].split('\n').filter((l) => /^> [\w[]/.test(l)).map((l) => l.slice(2)).filter((l) => !/^Hi /.test(l)), body = lines.join(' ');
-  assert.equal(lines.length, 6);
+  assert.equal(lines.length, 5);
   assert.ok(body.split(/\s+/).length <= 85, body);
   assert.equal(lines[0], "[First name], not sure if this is you.");
-  assert.match(lines[1], /^\w+day, \d{1,2}:\d\d [ap]\.m\. .*".+"$/);
-  assert.match(lines[3], /\. Now /);
-  assert.equal(lines[5], "Open to seeing how they're doing it?");
+  assert.match(lines[2], /^How often .*\?$/);
+  assert.match(lines[3], /\. Now .*\. No [^.]+\.$/);
+  assert.equal(lines[4], "Open to seeing how they're doing it?");
   assert.doesNotMatch(body, /%|\u2014|CaptivateIQ/);
 });
 
@@ -59,4 +59,10 @@ test('each email in the team version swipe file follows the rules', () => {
     const [, subject, body] = e.match(/^Subject: (.*)\n+([\s\S]*)$/), kind = Object.keys(KINDS)[i];
     assert.deepEqual(lintEmails([{ kind, bit: kind === 'bit' ? 'x' : '', subject, body }], { style: 'shapes', facts: e }), [], kind);
   });
+});
+
+test('news is only for when they bring it, and it never opens both ways', () => {
+  assert.match(chat, /## If they've got news about one company\n\nOnly when they bring it up\./);
+  assert.match(chat, /Never use both/);
+  assert.match(chat, /That part has to be true, so ask them first/);
 });
