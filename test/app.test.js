@@ -26,7 +26,11 @@ test('the app reads the website the instructions save', () => {
   assert.match(app, /db\.doc\('settings\/now'\)\.get\(\)/);
 });
 test('no before and after, no email', () => {
-  assert.match(app, /I don't want to water it down/);
+  assert.match(app, /Couldn't find anything\./);
+  const weak = new Function(`${app.match(/^const weak = .*$/m)[0]}\nreturn weak;`)();
+  assert.ok(weak({ crisp: 5, picture: false }) && weak({ crisp: 2, picture: true }));
+  assert.equal(weak({ crisp: 3, picture: true }), '');
+  for (const s of [app, paste]) for (const line of ['drove efficiency across the team', 'typing in receipts at 9 at night', 'Nobody has ever seen an efficiency', 'Examples, not real customers']) assert.ok(s.includes(line), line);
   assert.match(app, /x\.chore && x\.choreWords && x\.after && x\.afterWords/);
   assert.match(app, /isn't in the story/);
   assert.match(paste, /Never water it down/);

@@ -27,7 +27,9 @@ You want both of these, about the same thing, in the same story:
 - **Before.** How somebody at the customer got it done, or how it felt. Something they did by hand: "a spreadsheet that went out to column DZ." A wait or a number you can feel: "20 minutes of typing after every meeting." Something a person said that you can hear: "I couldn't be in 10 meetings at once." One good detail is plenty. "Inefficient," "manual processes" and "lacked visibility" don't count.
 - **After.** What's different now, in words you'd say out loud: "Each rep has one page." A percent isn't an after. Neither is "saved time," "more efficient," "way better" or "better visibility." If it was only a test or a trial, it isn't an after yet, so pick another story.
 
-The customer's own words are best. The story's description counts, too, when it says what people did. The seller's marketing about itself doesn't.
+The customer's own words are best. The story's description counts, too, when it says what people did. The seller's marketing about itself doesn't. Something in quotation marks with a customer's name on it can still be marketing.
+
+**The quick test: can you picture it?** Read only the words for the before. "I had the bank up on one screen and the spreadsheet on the other" passes, since you can see the two screens. "The platform streamlined our process and drove efficiency" doesn't. If you can't see somebody doing something or hear them saying it, go on to the next story.
 
 **As soon as you find a good one, stop looking.** You're writing one email. Check the words against the page, letter for letter, and go. 
 
@@ -35,9 +37,21 @@ The customer's own words are best. The story's description counts, too, when it 
 
 **The after has to be about the very same thing.** If the before is about adding a coupon, the page has to say what adding a coupon is like now. If you'd have to figure it out from something else on the page, that isn't it.
 
-**Open five stories at the most.** After five, use the best one you've got, as long as it really has both. People are waiting, and the fifth one is usually as good as the fifteenth.
+**Open five stories at the most.** After five, use the best one you've got, as long as it really has both and you can picture it. People are waiting, and the fifth one is usually as good as the fifteenth.
 
-No customer stories on their website, or nothing with both after you've read them? Stop, and say how many stories you read and which ones, then: "I can't write this email. I need one that says what it was like before, and what's different now. If I missed a good one, paste it in. If there isn't one, ask a customer you like two things: 'What was it like before?' and 'What don't you have to do anymore?'"
+No customer stories on their website, or nothing with both after you've read them? Stop, and say how many stories you read and which ones, then tell them this, and don't write an email:
+
+> **Couldn't find anything.** I was looking for a customer describing what the job was like before, in their own words. It's usually the part in quotation marks.
+>
+> **Not this:** "The platform streamlined our expense process and drove efficiency across the team."
+>
+> **This:** "I had the bank up on one screen and the spreadsheet on the other, and I was typing in receipts at 9 at night."
+>
+> (Examples, not real customers.)
+>
+> **The quick test:** can you picture it? You can see the two screens. Nobody has ever seen an efficiency.
+>
+> Got a case study with a quote like that? Paste it in and I'll try again.
 
 ## 2. Work out who it's for
 

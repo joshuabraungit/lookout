@@ -40,6 +40,8 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:8px}.help{di
 
 .paste{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}.paste label{font:500 20px/1.3 Newsreader,Georgia,serif;display:block}.paste p{margin:6px 0 12px}.paste textarea{display:block;width:100%;box-sizing:border-box;font:400 16px/1.5 Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);resize:vertical}
 
+.none h2{font-size:28px;font-weight:500;line-height:1.2;margin-top:24px}.none strong{font-weight:600}.eg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:19px;line-height:1.4}.eg.yes{border:2px solid var(--gold)}.eg .lab{font:600 14px/1.4 Inter,sans-serif;color:var(--soft);margin-bottom:4px}.eg.yes .lab{color:var(--ink)}.none>.ui{margin-top:8px}
+
 .who2{margin-top:40px;scroll-margin-top:84px}.who2>h2{font-size:28px;font-weight:500;line-height:1.2}.who2>h2+p{margin-top:4px}.for{font:400 15px/1.45 Inter,sans-serif;color:var(--soft);padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line)}.for b{font-weight:600;color:var(--ink)}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.jump button{min-height:44px;font-size:14.5px;padding:8px 16px;border-width:1px;border-color:var(--line);background:var(--card);text-align:left;line-height:1.25}
 .more{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}.more button{margin-top:12px}.letter .row{margin-top:18px}.letter summary{margin-top:6px}.letter .dots{margin-top:8px}
@@ -173,12 +175,13 @@ For each item:
 "how": how that works now, one or two plain sentences, only what the page says. It's for when somebody writes back and asks.
 "gold": the three to five most specific things in the story about this, letter for letter, each under 15 words. A day of the week, how many people, how many hours, the thing they were holding, a nickname, something funny somebody said. "For four hours every Thursday, a team of twenty" is gold. "It took hours" isn't. Fewer than two means crisp is 2 at the most.
 "year": the year of the story, only if the page shows it.
-"crisp": 1 to 5. 5 is "I can see it, and I've been there." 3 is a plain before and after. 1 is something you'd read in a brochure.`;
-const SHAPE = `{"items":[{"customer":"","url":"https://...","product":"","title":"","titleSeen":true,"also":["",""],"boss":"","solo":false,"who":"","kind":"","chore":"","choreWords":"","choreBy":"","after":"","afterWords":"","afterBy":"","worry":"","worryWords":"","insider":"","insiderMeans":"","how":"","gold":["","",""],"year":"","crisp":3}],"left":[{"customer":"","why":""}]}`;
+"picture": the quick test. Read only "choreWords." Can you see somebody doing something, or hear them saying it? "I had the bank up on one screen and the spreadsheet on the other" is true. "The platform streamlined our process and drove efficiency" is false, even when it's in quotation marks with a customer's name on it, since that's marketing. When you're not sure, it's false.
+"crisp": 1 to 5. If picture is false, it's 1. 5 is "I can see it, and I've been there." 3 is a plain before and after. 1 is something you'd read in a brochure.`;
+const SHAPE = `{"items":[{"customer":"","url":"https://...","product":"","title":"","titleSeen":true,"also":["",""],"boss":"","solo":false,"who":"","kind":"","chore":"","choreWords":"","choreBy":"","after":"","afterWords":"","afterBy":"","worry":"","worryWords":"","insider":"","insiderMeans":"","how":"","gold":["","",""],"year":"","picture":true,"crisp":3}],"left":[{"customer":"","why":""}]}`;
 const VAGUE = /\b(visibility|efficien\w*|streamlin\w*|optimi[sz]\w*|leverag\w*|manual(ly)? process\w*|save[sd]? time|time back|hours? back|productivity|seamless\w*|single source of truth|more time|insights?)\b|%|\bpercent\b/i;
-const items = (d, url) => list(d.items).map((x) => ({ customer: str(x?.customer, 80), url: url || str(x?.url, 600), product: str(x?.product, 60), title: str(x?.title, 80).replace(/^(the|a|an) /i, ''), titleSeen: x?.titleSeen === true, also: list(x?.also).map((y) => str(y, 60)).filter(Boolean).slice(0, 2), boss: str(x?.boss, 80).replace(/^(the|a|an) /i, ''), solo: x?.solo === true, who: str(x?.who, 60), kind: flat(x?.kind, 140).replace(/\.$/, ''), chore: flat(x?.chore, 220), choreWords: bare2(str(x?.choreWords, 420)), choreBy: str(x?.choreBy, 80), after: flat(x?.after, 220), afterWords: bare2(str(x?.afterWords, 420)), afterBy: str(x?.afterBy, 80), worry: str(x?.worryWords, 420) ? flat(x?.worry, 120) : '', worryWords: str(x?.worry, 120) ? bare2(str(x?.worryWords, 420)) : '', insider: str(x?.insider, 50), insiderMeans: flat(x?.insiderMeans, 160), how: flat(x?.how, 420), gold: list(x?.gold).map((y) => bare2(str(y, 140))).filter(Boolean).slice(0, 5), year: /^20\d\d$/.test(str(String(x?.year || ''), 4)) ? String(x.year) : '', crisp: Math.min(5, Math.max(1, Number(x?.crisp) || 1)) }))
+const items = (d, url) => list(d.items).map((x) => ({ customer: str(x?.customer, 80), url: url || str(x?.url, 600), product: str(x?.product, 60), title: str(x?.title, 80).replace(/^(the|a|an) /i, ''), titleSeen: x?.titleSeen === true, also: list(x?.also).map((y) => str(y, 60)).filter(Boolean).slice(0, 2), boss: str(x?.boss, 80).replace(/^(the|a|an) /i, ''), solo: x?.solo === true, who: str(x?.who, 60), kind: flat(x?.kind, 140).replace(/\.$/, ''), chore: flat(x?.chore, 220), choreWords: bare2(str(x?.choreWords, 420)), choreBy: str(x?.choreBy, 80), after: flat(x?.after, 220), afterWords: bare2(str(x?.afterWords, 420)), afterBy: str(x?.afterBy, 80), worry: str(x?.worryWords, 420) ? flat(x?.worry, 120) : '', worryWords: str(x?.worry, 120) ? bare2(str(x?.worryWords, 420)) : '', insider: str(x?.insider, 50), insiderMeans: flat(x?.insiderMeans, 160), how: flat(x?.how, 420), gold: list(x?.gold).map((y) => bare2(str(y, 140))).filter(Boolean).slice(0, 5), year: /^20\d\d$/.test(str(String(x?.year || ''), 4)) ? String(x.year) : '', picture: x?.picture !== false, crisp: Math.min(5, Math.max(1, Number(x?.crisp) || 1)) }))
   .filter((x) => x.customer && x.product && x.title && x.chore && x.choreWords && x.after && x.afterWords);
-const weak = (x) => (x.crisp < 2 ? 'Nothing in it you could picture.' : '');
+const weak = (x) => (x.picture === false || x.crisp < 3 ? 'Nothing in it you could picture.' : '');
 async function readSome(site, seller, some, signal, tell) {
   const { data: d, seen } = await ask(`Today is ${today()}. Read these customer stories on ${site}. Look each one up by name, together with "${seller}," and read the whole thing. Only pages on ${site} count.
 ${some.map((x) => `- ${x.customer}${x.title ? `, "${x.title}"` : ''}${x.url ? `, ${x.url}` : ''}`).join('\n')}
@@ -371,7 +374,7 @@ const closeOf = (e) => (e.solo ? `Open to seeing how ${e.customer.split(' ')[0]}
 const bodyOf = (e) => `${[OPEN, ...e.lines, closeOf(e)].join('\n\n')}`;
 
 // ---- The whole job ----
-let me = null, screen = 'start', saidNow = '', typed = '', job = null, story = '', pasteOpen = false; // me is everything saved for the website they're on
+let me = null, screen = 'start', saidNow = '', none = false, typed = '', job = null, story = '', pasteOpen = false; // me is everything saved for the website they're on
 const page = () => (me?.page?.v === PAGE_V ? me.page : null);
 // What comes out of the database is locked, so changes to it don't stick. Always work on a copy.
 const copy = (x) => JSON.parse(JSON.stringify(x));
@@ -436,11 +439,14 @@ async function writeOne(p, site, j) {
     }
   } finally { stop(); signal.removeEventListener('abort', stop); }
 }
-const NONE = (s) => `I couldn't find any case studies on ${s}. If you've got one, paste it in below and I'll start there. These are built on what really happened for your customers, and I won't make that up.`;
-const NOTHING = (s, n) => `I read ${n === 1 ? 'one story' : `${n} stories`} on ${s}, and I can't write these. I need a story that says what it was like before, like "20 minutes of typing after every meeting," and what's different now. I didn't find that, and I don't want to water it down. If I missed a good one, paste it in below. If there isn't one, ask a customer you like two things: "What did you do before?" and "What don't you have to do anymore?"`;
+// When there's nothing good enough, it says so and shows what good looks like. It never fills in the gap.
+const WANT = 'a customer describing what the job was like before, in their own words';
+const NONE = (s) => `I looked for case studies on ${s} and didn't see any. I need one with ${WANT}. It's usually the part in quotation marks.`;
+const NOTHING = (s, n) => `I read ${n > 1 ? `${n} case studies` : n ? 'a case study' : 'the case studies'} on ${s}, looking for ${WANT}. It's usually the part in quotation marks.`;
+const PASTED = `I read the one you pasted in, looking for ${WANT}. It's usually the part in quotation marks.`;
 async function go(kind, pasted = '') {
   if (job?.on) return;
-  const site = kind === 'more' ? me.site : host(typed.trim()), hint = kind === 'more' ? '' : linkIn(typed); saidNow = '';
+  const site = kind === 'more' ? me.site : host(typed.trim()), hint = kind === 'more' ? '' : linkIn(typed); saidNow = ''; none = false;
   if (!isSite(site)) { saidNow = 'Type in your website, like yourcompany.com.'; redraw(); return; }
   if (pasted && wordsIn(pasted) < 60) { saidNow = "That's a little short. Paste in the whole case study."; redraw(); return; }
   document.activeElement?.blur(); const j = job = newJob(), signal = j.stop.signal; screen = 'page'; let awake = null, p = null;
@@ -460,7 +466,7 @@ async function go(kind, pasted = '') {
       const got = items(d, url).filter((x) => [x.choreWords, x.afterWords, x.worryWords].every((y) => y.split(/\.{3}|\u2026/).filter((z) => plainWords(z).length).every((z) => inRow(z, pasted)))), good2 = got.filter((x) => !weak(x));
       l.done(good2.length ? `Found something in ${good2[0].customer}'s story` : 'Nothing crispy enough in this one', good2.length > 0); j.to(95, 25, 'Writing it');
       for (const x of got.sort((a, b) => b.crisp - a.crisp)) { await make(x, p, site, j, true); if (p.emails.length > had) break; }
-      if (p.emails.length === had) throw { say: "I read it, and I can't write one from this. I need it to say what it was like before, and what's different now. Got another one?", nofit: true };
+      if (p.emails.length === had) throw { say: PASTED, nofit: true };
     } else {
       if (kind !== 'more' && !hint) {
         const l = j.line(`Looking for customer stories on ${site}`); j.to(25, 20, 'Finding your case studies'); const known = new Set();
@@ -477,7 +483,7 @@ async function go(kind, pasted = '') {
     }
     story = ''; pasteOpen = false;
   } catch (err) {
-    saidNow = oops(err); if (err?.nofit) pasteOpen = true; j.stop.abort();
+    saidNow = oops(err); if (err?.nofit) { pasteOpen = true; none = true; } j.stop.abort();
     if (!page()?.emails.length) { screen = 'start'; typed = site; if (err?.nofit !== true && me) me.page = null; }
   } finally {
     if (!page() && !saidNow) { saidNow = 'Something went wrong on my end, and I lost what I wrote. Try it again.'; screen = 'start'; }
@@ -489,8 +495,13 @@ async function go(kind, pasted = '') {
 // ---- What's on the screen ----
 const plain = (t, f) => h('button', { class: 'bare', type: 'button', onclick: f }, t);
 const copier = (label, text, cls = 'bare') => h('button', { class: cls, type: 'button', onclick: async (ev) => { const b = ev.currentTarget; try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Press and hold to copy it'; } setTimeout(() => { b.textContent = label; }, 2000); } }, label);
-const pasteBox = () => !pasteOpen ? h('p', { class: 'ui', style: 'margin-top:16px' }, plain('Paste in a case study instead', () => { pasteOpen = true; redraw(); $('story')?.focus(); })) : h('form', { class: 'paste', noValidate: true, onsubmit: (ev) => { ev.preventDefault(); if (page() && !typed) typed = me.site; go('paste', story.trim().slice(0, 30000)); } }, h('label', { htmlFor: 'story' }, 'Got a good one? Paste it in.'), h('p', { class: 'ui soft' }, 'Open the case study, copy the whole page and paste it here.'), h('textarea', { id: 'story', rows: 7, placeholder: 'Paste the whole case study', value: story, oninput: (ev) => { story = ev.target.value; } }), h('div', { class: 'row' }, h('button', { type: 'submit' }, 'Write from this')));
-const start1 = () => [h('h1', {}, 'Turn a case study into a cold email.'), h('p', { class: 'say' }, 'Paste in your website. I\'ll find a good story from one of your customers, write the email, and tell you who to send it to.'),
+const pasteBox = () => !pasteOpen ? h('p', { class: 'ui', style: 'margin-top:16px' }, plain('Paste in a case study instead', () => { pasteOpen = true; redraw(); $('story')?.focus(); })) : h('form', { class: 'paste', noValidate: true, onsubmit: (ev) => { ev.preventDefault(); if (page() && !typed) typed = me.site; go('paste', story.trim().slice(0, 30000)); } }, h('label', { htmlFor: 'story' }, none ? 'Got a case study with a quote like that?' : 'Got a good one? Paste it in.'), h('p', { class: 'ui soft' }, none ? "Copy the whole page, paste it in and I'll try again." : 'Open the case study, copy the whole page and paste it here.'), h('textarea', { id: 'story', rows: 7, placeholder: 'Paste the whole case study', value: story, oninput: (ev) => { story = ev.target.value; } }), h('div', { class: 'row' }, h('button', { type: 'submit' }, 'Write from this')));
+const noneBox = (tag) => h('section', { class: 'none', role: 'status' }, h(tag, {}, "Couldn't find anything."), h('p', { class: 'say' }, saidNow),
+  h('div', { class: 'eg' }, h('p', { class: 'lab' }, 'Not this'), h('p', {}, '\u201cThe platform streamlined our expense process and drove efficiency across the team.\u201d')),
+  h('div', { class: 'eg yes' }, h('p', { class: 'lab' }, 'This'), h('p', {}, '\u201cI had the bank up on one screen and the spreadsheet on the other, and I was typing in receipts at 9 at night.\u201d')),
+  h('p', { class: 'ui soft' }, 'Examples, not real customers.'),
+  h('p', { class: 'say' }, h('strong', {}, 'The quick test: '), 'can you picture it? You can see the two screens. Nobody has ever seen an efficiency.'));
+const start1 = () => none && saidNow ? [noneBox('h1'), pasteBox(), h('div', { class: 'row' }, plain('Use a different website', () => { typed = ''; saidNow = ''; none = false; pasteOpen = false; redraw(); scrollTo(0, 0); $('site')?.focus(); }))] : [h('h1', {}, 'Turn a case study into a cold email.'), h('p', { class: 'say' }, 'Paste in your website. I\'ll find a good story from one of your customers, write the email, and tell you who to send it to.'),
   saidNow ? h('p', { class: 'say ui note', role: 'status' }, saidNow) : '',
   h('form', { noValidate: true, onsubmit: (ev) => { ev.preventDefault(); go('new'); } }, h('label', { htmlFor: 'site' }, "What's your company's website?"), h('input', { id: 'site', placeholder: 'yourcompany.com', inputMode: 'url', autocapitalize: 'none', autocomplete: 'url', value: typed, oninput: (ev) => { typed = ev.target.value; } }), h('p', { class: 'ui soft', style: 'margin-top:8px' }, "You'll need case studies on it that say what people did before, and what's different now. If I can't find that, I'll tell you."), h('div', { class: 'row' }, h('button', { class: 'go', type: 'submit' }, 'Write my email'))), pasteBox(),
   page()?.emails?.length ? h('p', { class: 'ui' }, plain(`See what I wrote for ${me.site}`, () => { screen = 'page'; saidNow = ''; redraw(); scrollTo(0, 0); })) : ''];
@@ -526,7 +537,7 @@ const study = (e) => { const old = e.year && new Date().getFullYear() - Number(e
 const groups = () => { const out = []; for (const e of [...list(page()?.emails)].reverse()) { const g = out.find((x) => same(x.title) === same(e.title)); if (g) { g.emails.push(e); for (const t of e.also) if (g.also.length < 3 && !g.also.some((y) => same(y) === same(t))) g.also.push(t); } else out.push({ title: e.title, also: [...e.also], emails: [e] }); } return out; };
 const page1 = () => { const p = page(), on = job?.on, gs = groups(), n = list(p?.emails).length, left = list(p?.left).filter((x, i, a) => a.findIndex((y) => same(y.customer) === same(x.customer)) === i && !p.emails.some((y) => same(y.customer) === same(x.customer)));
   return [h('h1', {}, on ? (n ? 'Working on another one.' : 'Finding a good story.') : n === 1 ? "Here's your email." : `Here are your ${n} emails.`),
-    on ? h('div', { class: 'top' }, job.bar, job.now) : '', saidNow && !on ? h('p', { class: 'say ui note', role: 'status' }, saidNow) : '',
+    on ? h('div', { class: 'top' }, job.bar, job.now) : '', saidNow && !on ? (none ? noneBox('h2') : h('p', { class: 'say ui note', role: 'status' }, saidNow)) : '',
     n ? h('p', { class: 'say' }, "It's personal, not personalized. Find somebody with the same job at a similar company. There's a good chance they're doing it the same way, and \"Not sure if this is you\" leaves the door open if they're not.") : h('p', { class: 'say soft' }, 'I stop as soon as I find a good one. Keep this open while I look.'),
     gs.length > 1 ? h('nav', { class: 'jump ui', 'aria-label': 'Job titles' }, ...gs.map((g) => h('button', { type: 'button', onclick: () => $(`t-${slug(g.title)}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) }, `${g.title}${g.emails.length > 1 ? ` (${g.emails.length})` : ''}`))) : '',
     ...gs.flatMap((g, i) => [h('section', { class: 'who2', id: `t-${slug(g.title)}` }, h('h2', {}, g.title), g.also.length ? h('p', { class: 'ui soft' }, `Might also be called ${g.also.length > 1 ? `${g.also.slice(0, -1).join(', ')} or ${g.also.at(-1)}` : g.also[0]}.`) : '', ...g.emails.flatMap((e) => [study(e), card(e)]), g.emails.length > 1 ? h('p', { class: 'ui soft say' }, 'Sending more than one to the same person? Wait a few days in between.') : ''),
